@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODR - Inventário do Personagem</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/inventario.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Blaka&family=Cinzel+Decorative:wght@700;900&family=Grenze+Gotisch:wght@600;700;800;900&family=IM+Fell+English:ital@0;1&family=MedievalSharp&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+</head>
+<body class="odr-inv-body">
+
+    <!-- Camada decorativa de rachaduras/fissuras de pergaminho antigo (idêntica à Ficha) -->
+    <div class="parchment-decor" aria-hidden="true">
+        <svg class="parchment-cracks" viewBox="0 0 650 920" preserveAspectRatio="xMaxYMid slice">
+            <g fill="none" stroke="#e4cda3" stroke-linecap="round" stroke-linejoin="round" transform="translate(2, 1.5)">
+                <path d="M650,175 L565,228 L515,295 L460,330 L422,375" stroke-width="2" opacity="0.55"/>
+                <path d="M515,295 L538,365 L506,438 L544,512 L524,598 L568,678 L534,770 L588,865" stroke-width="2.2" opacity="0.58"/>
+                <path d="M524,598 L452,662 L402,738 L370,822 L334,910" stroke-width="1.8" opacity="0.52"/>
+            </g>
+            <g fill="none" stroke="#4a341e" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M650,175 L565,228 L515,295 L460,330 L422,375" stroke-width="2.7" opacity="0.72"/>
+                <path d="M460,330 L438,312 L412,318" stroke-width="1.4" opacity="0.52"/>
+                <path d="M515,295 L538,365 L506,438 L544,512 L524,598 L568,678 L534,770 L588,865" stroke-width="3" opacity="0.78"/>
+                <path d="M506,438 L472,456 L448,448" stroke-width="1.5" opacity="0.55"/>
+                <path d="M544,512 L612,540 L650,558" stroke-width="2.2" opacity="0.68"/>
+                <path d="M524,598 L452,662 L402,738 L370,822 L334,910" stroke-width="2.6" opacity="0.74"/>
+                <path d="M402,738 L358,748 L328,772" stroke-width="1.4" opacity="0.52"/>
+                <path d="M452,662 L480,722 L462,785 L476,835" stroke-width="1.8" opacity="0.6"/>
+                <path d="M568,678 L615,702 L650,718" stroke-width="2.2" opacity="0.68"/>
+                <path d="M565,228 L602,162 L588,98" stroke-width="1.9" opacity="0.58"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CABEÇALHO (TOP BAR — IDÊNTICO À FICHA)     -->
+    <!-- ========================================== -->
+    <header class="navbar">
+        <div class="nav-left">
+            <button type="button" class="menu-icon" id="btn-menu-nav" aria-label="Abrir menu de navegação" aria-expanded="false">
+                <span>&#9776;</span>
+            </button>
+            <nav class="nav-dropdown" id="nav-dropdown" aria-label="Navegação principal" hidden>
+                <a href="index.html" class="nav-dropdown-link">Menu Principal</a>
+                <a href="personagens.html" class="nav-dropdown-link">Personagens</a>
+                <a href="ficha.html" class="nav-dropdown-link" data-keep-query="true">Ficha do Personagem</a>
+                <a href="inventario.html" class="nav-dropdown-link is-current" data-keep-query="true">Inventário</a>
+            </nav>
+        </div>
+
+        <div class="logo-container" onclick="window.location.href='index.html'" title="Voltar ao Menu Principal">
+            <img src="../../assets/castle.png" alt="Logo Dragão" class="logo-img">
+            <h1 class="logo-text" aria-label="ODR - Ordem da Renascença">
+                <svg class="odr-runic-logo" viewBox="0 0 132 44" aria-hidden="true">
+                    <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M24,6 L38,22 L24,38 L10,22 Z"/>
+                        <circle cx="6" cy="35" r="1.3" fill="currentColor" stroke="none"/>
+                        <path d="M50,8 L50,36 M48,8 C66,7 74,14 74,22 C74,31 65,37 48,36"/>
+                        <path d="M88,8 L88,36 M87,9 C103,7 110,11 110,17 C110,22 101,25 88,24 M97,24 L117,35"/>
+                    </g>
+                </svg>
+                <span class="sr-only">ODR</span>
+            </h1>
+        </div>
+
+        <div class="user-profile">
+            <img src="../../assets/account.png" alt="Ícone Usuário" class="user-icon">
+            <span class="username">suzy</span>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- CONTEÚDO PRINCIPAL DO INVENTÁRIO           -->
+    <!-- ========================================== -->
+    <main class="inv-main">
+
+        <!-- A. LINHA SUPERIOR: MOEDAS (ESQUERDA) E CARGA (DIREITA) -->
+        <section class="inv-top-row" aria-label="Moedas e Capacidade de Carga">
+            <div class="coins-group">
+                <label for="inv-moedas" class="inv-heading-label">Moedas:</label>
+                <div class="coins-box-frame" title="Moedas de Ouro (M.O) do personagem">
+                    <input
+                        type="number"
+                        id="inv-moedas"
+                        name="moedas"
+                        min="0"
+                        step="1"
+                        value="0"
+                        placeholder="0"
+                        class="coins-input"
+                        aria-label="Quantidade de moedas"
+                    >
+                </div>
+            </div>
+
+            <div class="load-group">
+                <span class="inv-heading-label">Carga:</span>
+                <div class="load-squares">
+                    <div
+                        class="load-square load-current"
+                        id="carga-atual-box"
+                        title="Carga Atual: somada automaticamente com base no peso dos itens no inventário"
+                        aria-live="polite"
+                    >
+                        <span id="inv-carga-atual">0</span>
+                    </div>
+                    <div
+                        class="load-square load-max"
+                        id="carga-max-box"
+                        title="Carga Máxima: baseada no Corpo + bônus de mochilas equipadas (clique para ajustar a capacidade base)"
+                    >
+                        <input
+                            type="number"
+                            id="inv-carga-max"
+                            name="carga_maxima"
+                            min="0"
+                            step="0.5"
+                            value="14"
+                            class="load-max-input"
+                            aria-label="Carga Máxima"
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- B. SEGUNDA LINHA: PROFICIÊNCIAS (ESQUERDA) E NOVO ITEM (DIREITA) -->
+        <section class="inv-second-row" aria-label="Proficiências e Categorias de Novo Item">
+            <div class="proficiencies-group">
+                <label for="inv-proficiencias" class="inv-heading-label">Proficiências:</label>
+                <div class="prof-line-wrap">
+                    <input
+                        type="text"
+                        id="inv-proficiencias"
+                        name="proficiencias"
+                        placeholder="Armas simples, marciais, escudos..."
+                        class="prof-line-input"
+                    >
+                </div>
+            </div>
+
+            <div class="new-item-group">
+                <span class="inv-heading-label">Novo Item:</span>
+                <div class="new-item-buttons" role="group" aria-label="Adicionar item por categoria">
+                    <button type="button" class="cat-btn" data-category="Arma">Arma</button>
+                    <button type="button" class="cat-btn" data-category="Armadura">Armadura</button>
+                    <button type="button" class="cat-btn" data-category="Acessório">Acessório</button>
+                    <button type="button" class="cat-btn" data-category="Munição">Munição</button>
+                    <button type="button" class="cat-btn" data-category="Consumível">Consumível</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- C. LISTA DE ITENS (CARDS EXPANSÍVEIS EM ACORDEÃO) -->
+        <section class="inv-items-section" aria-label="Lista de Equipamentos e Itens">
+            <div class="inv-list-scroll" id="inv-list-scroll">
+
+                <!-- Estado Vazio (exibido quando não há itens cadastrados) -->
+                <div class="inv-empty-state" id="inv-empty-state">
+                    <div class="inv-empty-ornament" aria-hidden="true">&#9876;</div>
+                    <h3 class="inv-empty-title">Sua bolsa de equipamentos está vazia</h3>
+                    <p class="inv-empty-desc">
+                        Selecione uma categoria em <strong>Novo Item</strong> acima para escolher armas, armaduras, acessórios, munições ou consumíveis oficiais do livro <em>Ordem da Renascença</em> — ou forjar um item personalizado.
+                    </p>
+                </div>
+
+                <!-- Pilha Vertical de Cards de Inventário -->
+                <div class="inv-cards-stack" id="inv-items-list" hidden></div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- MODAL ESTILIZADO: CATÁLOGO OFICIAL ODR / ITEM CUSTOMIZADO  -->
+    <!-- ========================================================== -->
+    <div class="inv-modal-backdrop" id="inv-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inv-modal-title" hidden>
+        <div class="inv-modal-card">
+            <header class="inv-modal-header">
+                <div class="inv-modal-title-wrap">
+                    <span class="inv-modal-kicker" id="inv-modal-kicker">Catálogo de Equipamentos ODR</span>
+                    <h2 class="inv-modal-title" id="inv-modal-title">Adicionar Arma</h2>
+                </div>
+                <button type="button" class="inv-modal-close" id="btn-close-modal" aria-label="Fechar janela">&times;</button>
+            </header>
+
+            <form class="inv-modal-form" id="inv-item-form">
+                <input type="hidden" id="item-edit-id" value="">
+
+                <!-- Seletor do Catálogo Oficial do Livro ODR -->
+                <div class="catalog-picker-box" id="catalog-picker-box">
+                    <div class="catalog-picker-top">
+                        <label for="catalog-select" class="modal-field-label">Escolher do Livro de Regras ODR ou Personalizar</label>
+                        <span class="catalog-price-tag" id="catalog-price-hint" hidden>Preço livro: 0 M.O</span>
+                    </div>
+                    <div class="catalog-search-row">
+                        <input
+                            type="search"
+                            id="catalog-search"
+                            placeholder="Filtrar catálogo por nome (ex: Rapieira, Cota, Grimório, Poção...)"
+                            class="modal-input catalog-search-input"
+                            autocomplete="off"
+                        >
+                        <select id="catalog-select" class="modal-select catalog-select" aria-label="Itens oficiais do sistema ODR">
+                            <option value="__custom__">&#10022; Criar item personalizado (em branco)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Linha 1: Nome, Categoria e Subtipo/Classificação -->
+                <div class="modal-grid modal-grid-3">
+                    <div class="modal-field modal-col-span-1">
+                        <label for="item-name" class="modal-field-label">Nome do Item *</label>
+                        <input type="text" id="item-name" class="modal-input" maxlength="70" placeholder="Ex: Rapieira, Couraça..." required>
+                    </div>
+
+                    <div class="modal-field">
+                        <label for="item-category" class="modal-field-label">Categoria</label>
+                        <select id="item-category" class="modal-select">
+                            <option value="Arma">Arma</option>
+                            <option value="Armadura">Armadura</option>
+                            <option value="Acessório">Acessório</option>
+                            <option value="Munição">Munição</option>
+                            <option value="Consumível">Consumível</option>
+                        </select>
+                    </div>
+
+                    <div class="modal-field">
+                        <label for="item-subtype" class="modal-field-label">Classificação / Tipo</label>
+                        <input type="text" id="item-subtype" class="modal-input" maxlength="45" placeholder="Ex: Arma marcial, Armadura leve...">
+                    </div>
+                </div>
+
+                <!-- Linha 2: Atributos Mecânicos Dinâmicos por Categoria -->
+                <div class="modal-grid modal-grid-4">
+                    <div class="modal-field" id="field-wrap-dano">
+                        <label for="item-damage" class="modal-field-label" id="label-item-damage">Dano / Efeito</label>
+                        <input type="text" id="item-damage" class="modal-input" maxlength="40" placeholder="Ex: 2d8+2 ou 2d12">
+                    </div>
+
+                    <div class="modal-field" id="field-wrap-weight">
+                        <label for="item-weight" class="modal-field-label">Peso (Carga)</label>
+                        <input type="number" id="item-weight" class="modal-input" min="0" max="99" step="0.5" value="1">
+                    </div>
+
+                    <div class="modal-field" id="field-wrap-dmg-type">
+                        <label for="item-dmg-type" class="modal-field-label" id="label-item-dmg-type">Tipo de Dano</label>
+                        <input type="text" id="item-dmg-type" class="modal-input" list="odr-damage-types" maxlength="40" placeholder="Ex: Perfurante, Corte...">
+                    </div>
+
+                    <div class="modal-field" id="field-wrap-atk-roll">
+                        <label for="item-atk-roll" class="modal-field-label" id="label-item-atk-roll">Rolagem Atq</label>
+                        <input type="text" id="item-atk-roll" class="modal-input" maxlength="35" placeholder="Ex: 6d6+3">
+                    </div>
+                </div>
+
+                <!-- Linha Extra: Defesa / RD / Alcance / Quantidade / Bônus de Carga (exibidos conforme categoria) -->
+                <div class="modal-grid modal-grid-3" id="modal-extra-stats-row">
+                    <div class="modal-field" id="field-wrap-def" hidden>
+                        <label for="item-def" class="modal-field-label">Defesa (Def)</label>
+                        <input type="text" id="item-def" class="modal-input" maxlength="25" placeholder="Ex: +3">
+                    </div>
+
+                    <div class="modal-field" id="field-wrap-rd" hidden>
+                        <label for="item-rd" class="modal-field-label">Redução de Dano (RD)</label>
+                        <input type="text" id="item-rd" class="modal-input" maxlength="30" placeholder="Ex: +2 ou +4 Fis/Mag">
+                    </div>
+
+                    <div class="modal-field" id="field-wrap-qty" hidden>
+                        <label for="item-qty" class="modal-field-label">Quantidade / Usos</label>
+                        <input type="text" id="item-qty" class="modal-input" maxlength="30" placeholder="Ex: 10x, 4 Usos, Uso Único">
+                    </div>
+
+                    <div class="modal-field" id="field-wrap-bonus-load" hidden>
+                        <label for="item-bonus-load" class="modal-field-label">Bônus de Espaços (Mochila)</label>
+                        <input type="number" id="item-bonus-load" class="modal-input" min="0" max="50" step="1" value="0" placeholder="Ex: 4, 7, 10, 15">
+                    </div>
+
+                    <div class="modal-field modal-col-grow" id="field-wrap-properties">
+                        <label for="item-properties" class="modal-field-label">Alcance / Propriedades Extras</label>
+                        <input type="text" id="item-properties" class="modal-input" maxlength="70" placeholder="Ex: Corpo · Versátil 2d12+2d8">
+                    </div>
+                </div>
+
+                <!-- Modificações Oficiais do Livro ODR (Chips clicáveis + edição livre) -->
+                <div class="modal-mods-block" id="modal-mods-block">
+                    <div class="modal-mods-header">
+                        <label for="item-mods" class="modal-field-label">Modificações</label>
+                        <span class="modal-mods-hint" id="modal-mods-hint">Clique nas modificações oficiais do livro para adicionar/remover:</span>
+                    </div>
+                    <div class="official-mods-chips" id="official-mods-chips"></div>
+                    <input
+                        type="text"
+                        id="item-mods"
+                        class="modal-input"
+                        maxlength="120"
+                        placeholder="Ex: Obra-prima, de guerra (ou deixe vazio se não possuir)"
+                    >
+                </div>
+
+                <!-- Descrição Completa -->
+                <div class="modal-field">
+                    <label for="item-desc" class="modal-field-label">Descrição do Item</label>
+                    <textarea
+                        id="item-desc"
+                        rows="3"
+                        class="modal-textarea"
+                        placeholder="Descreva a história, funcionamento mecânico, efeitos especiais ou observações do item..."
+                    ></textarea>
+                </div>
+
+                <!-- Rodapé do Modal: Equipado + Botões -->
+                <div class="modal-footer-bar">
+                    <label class="modal-equip-check">
+                        <input type="checkbox" id="item-equipped">
+                        <span class="modal-equip-box" aria-hidden="true"></span>
+                        <span class="modal-equip-label">Marcar como equipado</span>
+                    </label>
+
+                    <div class="modal-action-btns">
+                        <button type="button" class="modal-btn-cancel" id="btn-cancel-modal">Cancelar</button>
+                        <button type="submit" class="modal-btn-save" id="btn-save-modal">Salvar Item</button>
+                    </div>
+                </div>
+
+                <!-- Lista oficial de Tipos de Dano do livro ODR (págs. 41-42) -->
+                <datalist id="odr-damage-types">
+                    <option value="Perfurante"></option>
+                    <option value="Corte"></option>
+                    <option value="Impacto"></option>
+                    <option value="Corte / Perfurante"></option>
+                    <option value="Impacto / Perfurante"></option>
+                    <option value="Mágico"></option>
+                    <option value="Flamejante"></option>
+                    <option value="Congelante"></option>
+                    <option value="Ácido"></option>
+                    <option value="Venenoso"></option>
+                    <option value="Elétrico"></option>
+                    <option value="Mental"></option>
+                    <option value="Divino"></option>
+                    <option value="Amaldiçoado"></option>
+                    <option value="Necrótico"></option>
+                    <option value="Trevas"></option>
+                </datalist>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- RODAPÉ: PÍLULA DE NAVEGAÇÃO (CANTO INF. DIR.) -->
+    <!-- ========================================== -->
+    <footer class="sheet-footer">
+        <div class="footer-tabs-wrap">
+            <div class="segmented-tabs" role="tablist" aria-label="Alternar entre Ficha e Inventário">
+                <button type="button" role="tab" aria-selected="false" class="seg-tab" data-view="ficha" id="btn-go-ficha">Ficha</button>
+                <button type="button" role="tab" aria-selected="true" class="seg-tab is-active" data-view="inventario" id="btn-go-inventario">Inventário</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notificação sutil (Toast) -->
+    <div class="odr-toast" id="odr-toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Marca d'água preservada -->
+    <img src="../../assets/ODR_2m.png" alt="Logo ODR Lobo" class="watermark-logo">
+
+    <script src="../../backend/js/inventario.js"></script>
+</body>
+</html>

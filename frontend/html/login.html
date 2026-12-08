@@ -6,45 +6,49 @@
     <title>ODR - Login</title>
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/login.css">
-    <link href="https://fonts.googleapis.com/css2?family=Blaka&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Blaka&family=Cinzel+Decorative:wght@700;900&family=Grenze+Gotisch:wght@600;700;800;900&family=IM+Fell+English:ital@0;1&family=MedievalSharp&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 </head>
 <body class="login-body">
 
     <main class="login-container">
-        
-        <!-- Metade Esquerda: Fundo de papel e Formulário -->
-        <section class="login-left">
+
+        <!-- Moldura externa bege/creme envolvendo o cartão de pergaminho -->
+        <section class="login-card-mat" aria-label="Acesso ao sistema ODR">
             <div class="login-box">
                 <img src="../../assets/ODR3.png" alt="Logo ODR" class="login-logo">
+
                 <h1 class="login-title">
                     <span class="destaque-titulo">B</span>em-vindo ao<br>sistema <span class="destaque-titulo">ODR</span>
                 </h1>
                 <p class="login-subtitle">Faça login para acessar suas campanhas</p>
-                
-                <!-- O botão de entrar redireciona pro index.html -->
+
+                <!-- Formulário de autenticação preservando action, IDs e validações -->
                 <form action="index.html" class="login-form">
                     <div class="input-group">
-                        <label for="email">E-MAIL DO JOGADOR</label>
-                        <input type="email" id="email" class="ribbon-input" required>
+                        <label for="email">USUÁRIO</label>
+                        <div class="ribbon-wrap">
+                            <input type="text" id="email" name="usuario" class="ribbon-input" placeholder="Seu usuário ou e-mail..." autocomplete="username" required>
+                        </div>
                     </div>
-                    
+
                     <div class="input-group">
                         <label for="senha">SENHA</label>
-                        <input type="password" id="senha" class="ribbon-input" required>
+                        <div class="ribbon-wrap">
+                            <input type="password" id="senha" name="senha" class="ribbon-input" placeholder="••••••••" autocomplete="current-password" required>
+                        </div>
                     </div>
-                    
+
                     <button type="submit" class="login-btn">ENTRAR NA TAVERNA</button>
                 </form>
-                
+
                 <div class="login-links">
-                    <a href="#">Esqueci a senha</a> . <a href="#">Criar conta</a>
+                    <a href="#">Esqueci a senha</a>
+                    <span class="links-sep" aria-hidden="true">&middot;</span>
+                    <a href="#">Criar conta</a>
                 </div>
             </div>
-        </section>
-
-        <!-- Metade Direita: desenho july -->
-        <section class="login-right">
-            <!--controlado pelo CSS -->
         </section>
 
     </main>

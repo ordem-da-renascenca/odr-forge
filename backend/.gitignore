@@ -1,0 +1,15 @@
+# Ambiente virtual do Python
+.venv/
+
+# Arquivos gerados pelo Python
+__pycache__/
+*.pyc
+
+# Cache dos testes
+.pytest_cache/
+
+# Banco de dados local
+data/
+
+# Configurações locais (cada um tem o seu)
+.env

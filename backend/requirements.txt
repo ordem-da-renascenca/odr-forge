@@ -1,0 +1,16 @@
+# Framework da API
+fastapi==0.165.*
+# Servidor que roda a API
+uvicorn[standard]==0.56.*
+# Validação dos dados que entram e saem
+pydantic==2.*
+# Lê as configurações do arquivo .env
+pydantic-settings==2.*
+# Banco de dados SQLite sem travar a API
+aiosqlite==0.22.*
+# Hash das senhas (Argon2)
+argon2-cffi==25.*
+
+# Testes
+pytest==8.*
+httpx2==2.*

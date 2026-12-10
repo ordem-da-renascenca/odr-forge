@@ -6,20 +6,61 @@
     <title>ODR - Menu Principal</title>
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/personagens.css">
-    <!-- Fontes Medievais -->
-    <link href="https://fonts.googleapis.com/css2?family=Blaka&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Blaka&family=Cinzel+Decorative:wght@700;900&family=Grenze+Gotisch:wght@600;700;800;900&family=IM+Fell+English:ital@0;1&family=MedievalSharp&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="odr-hub-body">
 
-    <!-- Barra de Navegação -->
+    <!-- Camada decorativa de rachaduras/fissuras de pergaminho antigo -->
+    <div class="parchment-decor" aria-hidden="true">
+        <svg class="parchment-cracks" viewBox="0 0 650 920" preserveAspectRatio="xMaxYMid slice">
+            <g fill="none" stroke="#e4cda3" stroke-linecap="round" stroke-linejoin="round" transform="translate(2, 1.5)">
+                <path d="M650,175 L565,228 L515,295 L460,330 L422,375" stroke-width="2" opacity="0.5"/>
+                <path d="M515,295 L538,365 L506,438 L544,512 L524,598 L568,678 L534,770 L588,865" stroke-width="2.2" opacity="0.52"/>
+                <path d="M524,598 L452,662 L402,738 L370,822 L334,910" stroke-width="1.8" opacity="0.48"/>
+            </g>
+            <g fill="none" stroke="#4a341e" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M650,175 L565,228 L515,295 L460,330 L422,375" stroke-width="2.5" opacity="0.62"/>
+                <path d="M460,330 L438,312 L412,318" stroke-width="1.3" opacity="0.45"/>
+                <path d="M515,295 L538,365 L506,438 L544,512 L524,598 L568,678 L534,770 L588,865" stroke-width="2.8" opacity="0.68"/>
+                <path d="M544,512 L612,540 L650,558" stroke-width="2" opacity="0.58"/>
+                <path d="M524,598 L452,662 L402,738 L370,822 L334,910" stroke-width="2.4" opacity="0.64"/>
+                <path d="M452,662 L480,722 L462,785" stroke-width="1.6" opacity="0.5"/>
+                <path d="M568,678 L615,702 L650,718" stroke-width="2" opacity="0.58"/>
+                <path d="M565,228 L602,162 L588,98" stroke-width="1.7" opacity="0.48"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CABEÇALHO PADRONIZADO (IDÊNTICO À FICHA)   -->
+    <!-- ========================================== -->
     <header class="navbar">
-        <div class="menu-icon">
-            <span>&#9776;</span>
+        <div class="nav-left">
+            <button type="button" class="menu-icon" id="btn-menu-nav" aria-label="Abrir menu de navegação" aria-expanded="false">
+                <span>&#9776;</span>
+            </button>
+            <nav class="nav-dropdown" id="nav-dropdown" aria-label="Navegação principal" hidden>
+                <a href="index.html" class="nav-dropdown-link is-current">Menu Principal</a>
+                <a href="personagens.html" class="nav-dropdown-link">Personagens</a>
+                <a href="ficha.html" class="nav-dropdown-link">Ficha de Personagem</a>
+            </nav>
         </div>
-        
-        <div class="logo-container">
+
+        <div class="logo-container" onclick="window.location.href='index.html'" title="Menu Principal">
             <img src="../../assets/castle.png" alt="Logo Dragão" class="logo-img">
-            <h1 class="logo-text">ODR</h1>
+            <h1 class="logo-text" aria-label="ODR - Ordem da Renascença">
+                <svg class="odr-runic-logo" viewBox="0 0 132 44" aria-hidden="true">
+                    <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M24,6 L38,22 L24,38 L10,22 Z"/>
+                        <circle cx="6" cy="35" r="1.3" fill="currentColor" stroke="none"/>
+                        <path d="M50,8 L50,36 M48,8 C66,7 74,14 74,22 C74,31 65,37 48,36"/>
+                        <path d="M88,8 L88,36 M87,9 C103,7 110,11 110,17 C110,22 101,25 88,24 M97,24 L117,35"/>
+                    </g>
+                </svg>
+                <span class="sr-only">ODR</span>
+            </h1>
         </div>
 
         <div class="user-profile">
@@ -28,41 +69,103 @@
         </div>
     </header>
 
-    <!-- Conteúdo Principal -->
+    <!-- ========================================== -->
+    <!-- CONTEÚDO PRINCIPAL (MENU PRINCIPAL)        -->
+    <!-- ========================================== -->
     <main class="main-content">
-        <h2 class="page-title">MENU PRINCIPAL</h2>
+        <header class="hub-heading">
+            <span class="hub-kicker">Ordem da Renascença RPG</span>
+            <h2 class="page-title">MENU PRINCIPAL</h2>
+            <div class="title-ornament" aria-hidden="true">
+                <span class="ornament-line"></span>
+                <span class="ornament-gem"></span>
+                <span class="ornament-line"></span>
+            </div>
+        </header>
 
         <div class="cards-container">
-            
+
             <!-- Cartão 1: Personagens -->
             <article class="card">
+                <span class="card-corner corner-tl" aria-hidden="true"></span>
+                <span class="card-corner corner-tr" aria-hidden="true"></span>
+                <span class="card-corner corner-bl" aria-hidden="true"></span>
+                <span class="card-corner corner-br" aria-hidden="true"></span>
+
                 <div class="card-icon">
                     <img src="../../assets/danger.png" alt="Ícone Personagens">
                 </div>
-                
+
                 <h3 class="card-title">PERSONAGENS</h3>
+                <div class="card-divider" aria-hidden="true"><span></span></div>
                 <p class="card-desc">Faça novos heróis, edite seus atributos e organize o inventário.</p>
-                
-                <button class="card-btn" onclick="window.location.href='personagens.html'">ABRIR FICHAS</button>
+
+                <button type="button" class="card-btn" onclick="window.location.href='personagens.html'">ABRIR FICHAS</button>
             </article>
 
             <!-- Cartão 2: Campanhas -->
             <article class="card">
+                <span class="card-corner corner-tl" aria-hidden="true"></span>
+                <span class="card-corner corner-tr" aria-hidden="true"></span>
+                <span class="card-corner corner-bl" aria-hidden="true"></span>
+                <span class="card-corner corner-br" aria-hidden="true"></span>
+
                 <div class="card-icon">
                     <img src="../../assets/castle.png" alt="Ícone Campanhas">
                 </div>
-                
+
                 <h3 class="card-title">CAMPANHAS</h3>
+                <div class="card-divider" aria-hidden="true"><span></span></div>
                 <p class="card-desc">Consulte suas campanhas, anotações de missões e seu progresso.</p>
-                
-                <button class="card-btn">ABRIR CAMPANHAS</button>
+
+                <button type="button" class="card-btn" id="btn-abrir-campanhas">ABRIR CAMPANHAS</button>
             </article>
 
         </div>
     </main>
 
-    <!-- Logo no canto inferior -->
+    <!-- Notificação sutil (Toast) -->
+    <div class="odr-toast" id="odr-toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Logo marca d'água no canto inferior direito -->
     <img src="../../assets/ODR_2m.png" alt="Logo ODR Lobo" class="watermark-logo">
 
+    <script>
+        (function () {
+            const menuBtn = document.getElementById('btn-menu-nav');
+            const menuDropdown = document.getElementById('nav-dropdown');
+            if (menuBtn && menuDropdown) {
+                menuBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const isOpen = !menuDropdown.hasAttribute('hidden');
+                    if (isOpen) {
+                        menuDropdown.setAttribute('hidden', '');
+                        menuBtn.setAttribute('aria-expanded', 'false');
+                    } else {
+                        menuDropdown.removeAttribute('hidden');
+                        menuBtn.setAttribute('aria-expanded', 'true');
+                    }
+                });
+                document.addEventListener('click', function () {
+                    menuDropdown.setAttribute('hidden', '');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                });
+            }
+
+            const btnCampanhas = document.getElementById('btn-abrir-campanhas');
+            const toast = document.getElementById('odr-toast');
+            let toastTimer = null;
+            if (btnCampanhas && toast) {
+                btnCampanhas.addEventListener('click', function () {
+                    toast.textContent = 'O salão de Campanhas será aberto nas próximas etapas.';
+                    toast.removeAttribute('hidden');
+                    clearTimeout(toastTimer);
+                    toastTimer = setTimeout(function () {
+                        toast.setAttribute('hidden', '');
+                    }, 2600);
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

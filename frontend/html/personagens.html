@@ -6,17 +6,61 @@
     <title>ODR - Personagens</title>
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/personagens.css">
-    <link href="https://fonts.googleapis.com/css2?family=Blaka&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Blaka&family=Cinzel+Decorative:wght@700;900&family=Grenze+Gotisch:wght@600;700;800;900&family=IM+Fell+English:ital@0;1&family=MedievalSharp&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="odr-hub-body odr-chars-body">
+
+    <!-- Camada decorativa de rachaduras/fissuras de pergaminho antigo -->
+    <div class="parchment-decor" aria-hidden="true">
+        <svg class="parchment-cracks" viewBox="0 0 650 920" preserveAspectRatio="xMaxYMid slice">
+            <g fill="none" stroke="#e4cda3" stroke-linecap="round" stroke-linejoin="round" transform="translate(2, 1.5)">
+                <path d="M650,175 L565,228 L515,295 L460,330 L422,375" stroke-width="2" opacity="0.5"/>
+                <path d="M515,295 L538,365 L506,438 L544,512 L524,598 L568,678 L534,770 L588,865" stroke-width="2.2" opacity="0.52"/>
+                <path d="M524,598 L452,662 L402,738 L370,822 L334,910" stroke-width="1.8" opacity="0.48"/>
+            </g>
+            <g fill="none" stroke="#4a341e" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M650,175 L565,228 L515,295 L460,330 L422,375" stroke-width="2.5" opacity="0.62"/>
+                <path d="M460,330 L438,312 L412,318" stroke-width="1.3" opacity="0.45"/>
+                <path d="M515,295 L538,365 L506,438 L544,512 L524,598 L568,678 L534,770 L588,865" stroke-width="2.8" opacity="0.68"/>
+                <path d="M544,512 L612,540 L650,558" stroke-width="2" opacity="0.58"/>
+                <path d="M524,598 L452,662 L402,738 L370,822 L334,910" stroke-width="2.4" opacity="0.64"/>
+                <path d="M452,662 L480,722 L462,785" stroke-width="1.6" opacity="0.5"/>
+                <path d="M568,678 L615,702 L650,718" stroke-width="2" opacity="0.58"/>
+                <path d="M565,228 L602,162 L588,98" stroke-width="1.7" opacity="0.48"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CABEÇALHO PADRONIZADO (IDÊNTICO À FICHA)   -->
+    <!-- ========================================== -->
     <header class="navbar">
-        <div class="menu-icon">
-            <span>&#9776;</span>
+        <div class="nav-left">
+            <button type="button" class="menu-icon" id="btn-menu-nav" aria-label="Abrir menu de navegação" aria-expanded="false">
+                <span>&#9776;</span>
+            </button>
+            <nav class="nav-dropdown" id="nav-dropdown" aria-label="Navegação principal" hidden>
+                <a href="index.html" class="nav-dropdown-link">Menu Principal</a>
+                <a href="personagens.html" class="nav-dropdown-link is-current">Personagens</a>
+                <a href="ficha.html" class="nav-dropdown-link">Ficha de Personagem</a>
+            </nav>
         </div>
-        
-        <div class="logo-container">
+
+        <div class="logo-container" onclick="window.location.href='index.html'" title="Voltar ao Menu Principal">
             <img src="../../assets/castle.png" alt="Logo Dragão" class="logo-img">
-            <h1 class="logo-text">ODR</h1>
+            <h1 class="logo-text" aria-label="ODR - Ordem da Renascença">
+                <svg class="odr-runic-logo" viewBox="0 0 132 44" aria-hidden="true">
+                    <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M24,6 L38,22 L24,38 L10,22 Z"/>
+                        <circle cx="6" cy="35" r="1.3" fill="currentColor" stroke="none"/>
+                        <path d="M50,8 L50,36 M48,8 C66,7 74,14 74,22 C74,31 65,37 48,36"/>
+                        <path d="M88,8 L88,36 M87,9 C103,7 110,11 110,17 C110,22 101,25 88,24 M97,24 L117,35"/>
+                    </g>
+                </svg>
+                <span class="sr-only">ODR</span>
+            </h1>
         </div>
 
         <div class="user-profile">
@@ -25,40 +69,119 @@
         </div>
     </header>
 
-    <!-- conteúdo da page de fichas -->
+    <!-- ========================================== -->
+    <!-- CONTEÚDO DA PÁGINA DE PERSONAGENS          -->
+    <!-- ========================================== -->
     <main class="main-content">
-        <h2 class="page-title">PERSONAGENS</h2>
+        <header class="hub-heading">
+            <span class="hub-kicker">Ordem da Renascença RPG</span>
+            <h2 class="page-title">PERSONAGENS</h2>
+            <div class="title-ornament" aria-hidden="true">
+                <span class="ornament-line"></span>
+                <span class="ornament-gem"></span>
+                <span class="ornament-line"></span>
+            </div>
+        </header>
 
-        <!-- container dos card de personagem -->
-        <div class="char-cards-container">
-            
+        <!-- Grid responsivo dos cards de personagem -->
+        <div class="char-cards-container" id="char-cards-container">
+
             <!-- CARD 1: Personagem Existente -->
             <article class="char-card">
+                <span class="card-corner corner-tl" aria-hidden="true"></span>
+                <span class="card-corner corner-tr" aria-hidden="true"></span>
+                <span class="card-corner corner-bl" aria-hidden="true"></span>
+                <span class="card-corner corner-br" aria-hidden="true"></span>
+
                 <div class="char-avatar">
-                    <img src="../../assets/account.png" alt="Avatar Personagem">
+                    <img
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23dfd0b5'/%3E%3Ccircle cx='80' cy='86' r='64' fill='%23d3c09d' opacity='0.45'/%3E%3Cg stroke='%231a1512' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6,160 C9,125 22,106 47,98 L80,118 L113,98 C138,106 151,125 154,160 Z' fill='%23d5c29f' stroke-width='3.5'/%3E%3Cpath d='M45,99 L63,146 M115,99 L97,146' fill='none' stroke-width='2.7'/%3E%3Cpath d='M23,121 C20,135 18,147 16,160 M35,112 C34,130 32,145 30,160 M137,121 C140,135 142,147 144,160 M125,112 C126,130 128,145 130,160' fill='none' stroke-width='2.1'/%3E%3Cpath d='M47,42 C35,57 31,80 32,106 C39,104 46,102 52,98 C50,78 51,58 55,43 Z' fill='%23e8dbc3' stroke-width='2.9'/%3E%3Cpath d='M113,42 C125,57 129,80 128,106 C121,104 114,102 108,98 C110,78 109,58 105,43 Z' fill='%23e8dbc3' stroke-width='2.9'/%3E%3Cpath d='M41,51 C37,69 37,86 38,103 M47,55 C45,71 45,85 46,100 M119,51 C123,69 123,86 122,103 M113,55 C115,71 115,85 114,100' fill='none' stroke-width='1.6'/%3E%3Cpath d='M54,43 L55,75 L105,75 L106,43 Z' fill='%23e6d6b9' stroke-width='2.5'/%3E%3Cpath d='M58,51 C64,48 71,50 75,53 M102,51 C96,48 89,50 85,53' fill='none' stroke-width='2.9'/%3E%3Cellipse cx='66' cy='56.5' rx='4.2' ry='2.3' fill='%231a1512'/%3E%3Cellipse cx='94' cy='56.5' rx='4.2' ry='2.3' fill='%231a1512'/%3E%3Cpath d='M61,60.5 Q66,62.5 71,60.5 M89,60.5 Q94,62.5 99,60.5' fill='none' stroke-width='1.3'/%3E%3Cpath d='M80,52 L77,67 C78,70 82,70 84,67' fill='none' stroke-width='2.3'/%3E%3Cpath d='M53,70 C49,90 53,115 66,135 C72,143 77,149 80,152 C83,149 88,143 94,135 C107,115 111,90 107,70 Z' fill='%23efe3cc' stroke-width='3.2'/%3E%3Cpath d='M80,71 C70,69 61,74 55,84 C63,83 72,79 80,76.5 C88,79 97,83 105,84 C99,74 90,69 80,71 Z' fill='%23e3d3b6' stroke-width='2.4'/%3E%3Cpath d='M75,81 Q80,84 85,81' fill='none' stroke-width='2.1'/%3E%3Cpath d='M62,85 C60,102 64,119 71,136 M71,83 C70,104 73,124 77,144 M80,84 L80,149 M89,83 C90,104 87,124 83,144 M98,85 C100,102 96,119 89,136' fill='none' stroke-width='1.7'/%3E%3Cpath d='M47,41 C54,26 63,14 77,8 C84,5 94,7 103,13 C94,13.5 88,16 84,20 C94,25 104,32 113,41 Z' fill='%231a1512' stroke-width='2.8'/%3E%3Cpath d='M48,39 Q80,33 112,39 L114,43 Q80,37 46,43 Z' fill='%23c8a365' stroke-width='2'/%3E%3Cpath d='M14,47 C45,35 115,35 146,45 C120,42 98,42 80,43 C58,44 36,45 14,47 Z' fill='%231a1512' stroke-width='3.2'/%3E%3C/g%3E%3C/svg%3E"
+                        alt="Avatar Personagem"
+                    >
                 </div>
-                
+
                 <h3 class="char-name">XXXX XX XXXXX</h3>
+                <div class="card-divider" aria-hidden="true"><span></span></div>
                 <p class="char-class">XXXXX XXXXX XXX</p>
-                
-                <button class="card-btn">ABRIR FICHA</button>
+
+                <button type="button" class="card-btn" onclick="window.location.href='ficha.html'">ABRIR FICHA</button>
             </article>
 
             <!-- CARD 2: Nova Ficha -->
-            <article class="char-card new-char">
-                <div class="char-avatar faded">
+            <article class="char-card new-char" onclick="window.location.href='ficha.html'" title="Criar nova ficha de personagem">
+                <span class="card-corner corner-tl" aria-hidden="true"></span>
+                <span class="card-corner corner-tr" aria-hidden="true"></span>
+                <span class="card-corner corner-bl" aria-hidden="true"></span>
+                <span class="card-corner corner-br" aria-hidden="true"></span>
+
+                <div class="char-avatar faded" aria-hidden="true">
                     <img src="../../assets/account.png" alt="Novo Personagem">
                 </div>
-                
-                <div class="new-char-plus">+</div>
-                
-                <button class="card-btn" onclick="window.location.href='ficha.html'">NOVA FICHA</button>
+
+                <div class="new-char-plus" aria-hidden="true">+</div>
+
+                <h3 class="char-name new-char-title">NOVO HERÓI</h3>
+                <div class="card-divider" aria-hidden="true"><span></span></div>
+                <p class="char-class new-char-desc">Forje uma nova ficha para suas próximas aventuras.</p>
+
+                <button type="button" class="card-btn new-char-btn" onclick="event.stopPropagation(); window.location.href='ficha.html'">NOVA FICHA</button>
             </article>
 
         </div>
     </main>
 
+    <!-- Marca d'água preservada no canto inferior direito -->
     <img src="../../assets/ODR_2m.png" alt="Logo ODR Lobo" class="watermark-logo">
 
+    <script>
+        (function () {
+            // Menu hambúrguer de navegação
+            const menuBtn = document.getElementById('btn-menu-nav');
+            const menuDropdown = document.getElementById('nav-dropdown');
+            if (menuBtn && menuDropdown) {
+                menuBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const isOpen = !menuDropdown.hasAttribute('hidden');
+                    if (isOpen) {
+                        menuDropdown.setAttribute('hidden', '');
+                        menuBtn.setAttribute('aria-expanded', 'false');
+                    } else {
+                        menuDropdown.removeAttribute('hidden');
+                        menuBtn.setAttribute('aria-expanded', 'true');
+                    }
+                });
+                document.addEventListener('click', function () {
+                    menuDropdown.setAttribute('hidden', '');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                });
+            }
+
+            // Placeholder oficial do Mago para cards dinâmicos sem foto cadastrada
+            const WIZARD_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23dfd0b5'/%3E%3Ccircle cx='80' cy='86' r='64' fill='%23d3c09d' opacity='0.45'/%3E%3Cg stroke='%231a1512' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6,160 C9,125 22,106 47,98 L80,118 L113,98 C138,106 151,125 154,160 Z' fill='%23d5c29f' stroke-width='3.5'/%3E%3Cpath d='M45,99 L63,146 M115,99 L97,146' fill='none' stroke-width='2.7'/%3E%3Cpath d='M23,121 C20,135 18,147 16,160 M35,112 C34,130 32,145 30,160 M137,121 C140,135 142,147 144,160 M125,112 C126,130 128,145 130,160' fill='none' stroke-width='2.1'/%3E%3Cpath d='M47,42 C35,57 31,80 32,106 C39,104 46,102 52,98 C50,78 51,58 55,43 Z' fill='%23e8dbc3' stroke-width='2.9'/%3E%3Cpath d='M113,42 C125,57 129,80 128,106 C121,104 114,102 108,98 C110,78 109,58 105,43 Z' fill='%23e8dbc3' stroke-width='2.9'/%3E%3Cpath d='M41,51 C37,69 37,86 38,103 M47,55 C45,71 45,85 46,100 M119,51 C123,69 123,86 122,103 M113,55 C115,71 115,85 114,100' fill='none' stroke-width='1.6'/%3E%3Cpath d='M54,43 L55,75 L105,75 L106,43 Z' fill='%23e6d6b9' stroke-width='2.5'/%3E%3Cpath d='M58,51 C64,48 71,50 75,53 M102,51 C96,48 89,50 85,53' fill='none' stroke-width='2.9'/%3E%3Cellipse cx='66' cy='56.5' rx='4.2' ry='2.3' fill='%231a1512'/%3E%3Cellipse cx='94' cy='56.5' rx='4.2' ry='2.3' fill='%231a1512'/%3E%3Cpath d='M61,60.5 Q66,62.5 71,60.5 M89,60.5 Q94,62.5 99,60.5' fill='none' stroke-width='1.3'/%3E%3Cpath d='M80,52 L77,67 C78,70 82,70 84,67' fill='none' stroke-width='2.3'/%3E%3Cpath d='M53,70 C49,90 53,115 66,135 C72,143 77,149 80,152 C83,149 88,143 94,135 C107,115 111,90 107,70 Z' fill='%23efe3cc' stroke-width='3.2'/%3E%3Cpath d='M80,71 C70,69 61,74 55,84 C63,83 72,79 80,76.5 C88,79 97,83 105,84 C99,74 90,69 80,71 Z' fill='%23e3d3b6' stroke-width='2.4'/%3E%3Cpath d='M75,81 Q80,84 85,81' fill='none' stroke-width='2.1'/%3E%3Cpath d='M62,85 C60,102 64,119 71,136 M71,83 C70,104 73,124 77,144 M80,84 L80,149 M89,83 C90,104 87,124 83,144 M98,85 C100,102 96,119 89,136' fill='none' stroke-width='1.7'/%3E%3Cpath d='M47,41 C54,26 63,14 77,8 C84,5 94,7 103,13 C94,13.5 88,16 84,20 C94,25 104,32 113,41 Z' fill='%231a1512' stroke-width='2.8'/%3E%3Cpath d='M48,39 Q80,33 112,39 L114,43 Q80,37 46,43 Z' fill='%23c8a365' stroke-width='2'/%3E%3Cpath d='M14,47 C45,35 115,35 146,45 C120,42 98,42 80,43 C58,44 36,45 14,47 Z' fill='%231a1512' stroke-width='3.2'/%3E%3C/g%3E%3C/svg%3E";
+
+            function applyWizardFallback(root) {
+                if (!root) return;
+                root.querySelectorAll('.char-card:not(.new-char) .char-avatar img').forEach(function (img) {
+                    const src = img.getAttribute('src') || '';
+                    if (!src.trim() || src.indexOf('account.png') !== -1) {
+                        img.setAttribute('src', WIZARD_PLACEHOLDER);
+                    }
+                    img.addEventListener('error', function () {
+                        if (img.getAttribute('src') !== WIZARD_PLACEHOLDER) {
+                            img.setAttribute('src', WIZARD_PLACEHOLDER);
+                        }
+                    }, { once: true });
+                });
+            }
+
+            const cardsContainer = document.getElementById('char-cards-container');
+            applyWizardFallback(cardsContainer);
+            if (cardsContainer && typeof MutationObserver !== 'undefined') {
+                new MutationObserver(function () {
+                    applyWizardFallback(cardsContainer);
+                }).observe(cardsContainer, { childList: true, subtree: true });
+            }
+        })();
+    </script>
 </body>
 </html>

@@ -1,6 +1,279 @@
-/* =========================================
-   CONTEÚDO PRINCIPAL (HUB DE PERSONAGENS)
-   ========================================= */
+/* ==========================================================================
+   ODR FORGE — MENU PRINCIPAL & HUB DE PERSONAGENS (personagens.css)
+   Identidade Visual Padronizada com ficha.css:
+   Pergaminho Medieval / Grimório Ilustrado em Nanquim, Ouro e Carmesim
+   ========================================================================== */
+
+:root {
+    /* Paleta — Pergaminho & Superfícies */
+    --odr-parchment-light: #d7be93;
+    --odr-parchment-base: #c9ac7e;
+    --odr-parchment-mid: #be9e6e;
+    --odr-parchment-dark: #b08d5b;
+    --odr-parchment-tag: #e2d1b0;
+    --odr-parchment-card: #e5d4b4;
+
+    /* Paleta — Nanquim & Elementos Escuros */
+    --odr-ink: #1a1512;
+    --odr-charcoal: #1a1817;
+    --odr-graphite: #252220;
+    --odr-brown-dark: #362518;
+    --odr-brown-muted: #533d2b;
+
+    /* Paleta — Ouro / Âmbar */
+    --odr-gold-bright: #f8c65c;
+    --odr-gold-primary: #f2a93b;
+    --odr-gold-deep: #d98818;
+    --odr-gold-tan: #d6b074;
+
+    /* Paleta — Carmesim */
+    --odr-crimson-bright: #b82525;
+    --odr-crimson-base: #8b1e1e;
+    --odr-crimson-deep: #5c1010;
+
+    /* Tipografia Medieval Padronizada com ficha.css */
+    --font-gothic: 'UnifrakturMaguntia', 'Grenze Gotisch', serif;
+    --font-medieval: 'MedievalSharp', 'Cinzel Decorative', serif;
+    --font-medieval-deco: 'Cinzel Decorative', 'MedievalSharp', serif;
+    --font-values: 'Almendra', 'IM Fell English', Georgia, serif;
+    --font-body: 'IM Fell English', 'Almendra', Georgia, serif;
+
+    /* Dimensões & Sombras */
+    --navbar-height: 56px;
+    --shadow-ink-sm: 0 2px 6px rgba(15, 10, 6, 0.34);
+    --shadow-ink-md: 0 8px 22px rgba(15, 10, 6, 0.44);
+    --shadow-card: 0 10px 26px rgba(22, 15, 9, 0.36), 0 2px 6px rgba(22, 15, 9, 0.24);
+    --shadow-card-hover: 0 18px 36px rgba(22, 15, 9, 0.48), 0 0 18px rgba(242, 169, 59, 0.24);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================================================
+   FUNDO DE PERGAMINHO ENVELHECIDO & ENQUADRAMENTO 100VH (MENU PRINCIPAL)
+   ========================================================================== */
+body.odr-hub-body {
+    background-color: var(--odr-parchment-base);
+    background-image:
+        radial-gradient(ellipse at 50% 45%, rgba(232, 211, 176, 0.48) 0%, rgba(201, 172, 126, 0.12) 60%, rgba(110, 80, 44, 0.44) 100%),
+        linear-gradient(180deg, var(--odr-parchment-base) 0%, var(--odr-parchment-mid) 82%, #ab8755 100%);
+    color: var(--odr-ink);
+    font-family: var(--font-values);
+    height: 100vh;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+body.odr-hub-body::before {
+    background-image: url('../../assets/paperfundo.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+.parchment-decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.parchment-cracks {
+    position: absolute;
+    top: var(--navbar-height);
+    right: 0;
+    height: calc(100vh - var(--navbar-height));
+    width: min(48vw, 680px);
+    opacity: 0.85;
+}
+
+.odr-hub-body .watermark-logo {
+    position: fixed;
+    bottom: 22px;
+    right: 28px;
+    height: 82px;
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ==========================================================================
+   A. CABEÇALHO ESCURO RÚNICO (100% IDÊNTICO AO DA FICHA)
+   ========================================================================== */
+.odr-hub-body .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--navbar-height);
+    min-height: var(--navbar-height);
+    flex-shrink: 0;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--odr-charcoal);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='56' viewBox='0 0 520 56'%3E%3Cg fill='none' stroke='%23c8963e' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round' opacity='0.32'%3E%3Cpath d='M18,12 L18,46 L62,46 L62,22 L34,22 L34,36 L48,36'/%3E%3Cpath d='M86,10 L144,10 L144,44 L98,44 L98,24 L126,24'/%3E%3Cpath d='M168,14 L208,14 L208,42 L176,42 L176,28 L194,28'/%3E%3Cpath d='M224,18 L244,18 M234,18 L234,42'/%3E%3Cpath d='M276,12 L276,44 M292,14 L334,14 L334,44 L302,44 L302,26 L320,26'/%3E%3Cpath d='M356,38 L398,38 L398,12 L364,12'/%3E%3Cpath d='M422,44 L422,12 L486,12 L486,44 L444,44 L444,26 L468,26'/%3E%3Cpath d='M504,14 L504,44'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: center;
+    border-bottom: 3px solid #0f0d0c;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.odr-hub-body .nav-left {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.odr-hub-body .menu-icon {
+    background: transparent;
+    border: none;
+    padding: 4px 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.odr-hub-body .menu-icon span {
+    font-size: 27px;
+    line-height: 1;
+    color: var(--odr-gold-primary);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.odr-hub-body .menu-icon:hover {
+    background-color: rgba(242, 169, 59, 0.12);
+}
+
+.odr-hub-body .menu-icon:hover span,
+.odr-hub-body .menu-icon span:hover {
+    color: var(--odr-gold-bright);
+    transform: scale(1.06);
+}
+
+.odr-hub-body .nav-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    min-width: 205px;
+    background: var(--odr-charcoal);
+    border: 2.5px solid #c49b52;
+    outline: 2px solid var(--odr-ink);
+    border-radius: 6px;
+    padding: 6px;
+    box-shadow: var(--shadow-ink-md);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 160;
+}
+
+.odr-hub-body .nav-dropdown[hidden] {
+    display: none;
+}
+
+.odr-hub-body .nav-dropdown-link {
+    color: var(--odr-parchment-tag);
+    text-decoration: none;
+    font-family: var(--font-medieval);
+    font-size: 15px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.odr-hub-body .nav-dropdown-link:hover,
+.odr-hub-body .nav-dropdown-link.is-current {
+    background-color: rgba(242, 169, 59, 0.18);
+    color: var(--odr-gold-bright);
+}
+
+.odr-hub-body .logo-container {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 14px;
+    background-color: var(--odr-charcoal);
+    cursor: pointer;
+}
+
+.odr-hub-body .logo-img {
+    display: none;
+}
+
+.odr-hub-body .logo-text {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    color: var(--odr-gold-bright);
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85));
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.odr-hub-body .logo-container:hover .logo-text {
+    color: #ffd370;
+    transform: scale(1.03);
+}
+
+.odr-hub-body .odr-runic-logo {
+    height: 34px;
+    width: auto;
+    display: block;
+}
+
+.odr-hub-body .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 4px 6px;
+}
+
+.odr-hub-body .user-icon {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    object-fit: contain;
+    filter: invert(79%) sepia(46%) saturate(695%) hue-rotate(348deg) brightness(101%) contrast(95%);
+}
+
+.odr-hub-body .username {
+    font-family: var(--font-medieval);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ecd7ad;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/* ==========================================================================
+   B. CONTEÚDO PRINCIPAL E TÍTULO COM ORNAMENTO MEDIEVAL
+   ========================================================================== */
 .main-content {
     flex: 1;
     display: flex;
@@ -9,17 +282,88 @@
     padding: 40px 20px;
 }
 
+.odr-hub-body .main-content {
+    position: relative;
+    z-index: 2;
+    height: calc(100vh - var(--navbar-height));
+    justify-content: center;
+    padding: clamp(14px, 2.5vh, 30px) 28px clamp(18px, 3.2vh, 36px);
+}
+
+.hub-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: clamp(18px, 3.4vh, 38px);
+}
+
+.hub-kicker {
+    font-family: var(--font-values);
+    font-size: clamp(13px, 1.65vh, 15.5px);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: var(--odr-brown-muted);
+    margin-bottom: 3px;
+}
+
 .page-title {
     font-family: 'Blaka', cursive;
     font-size: 60px;
     color: #583720;
     letter-spacing: 3px;
     margin-bottom: 40px;
-    
     text-shadow: 4px 4px 6px rgba(247, 227, 209, 0.6);
 }
 
-/* CONTAINER DOS CARD */
+.odr-hub-body .page-title {
+    font-family: var(--font-medieval-deco);
+    font-size: clamp(30px, 4.5vh, 46px);
+    font-weight: 900;
+    color: var(--odr-ink);
+    letter-spacing: 3px;
+    margin-bottom: clamp(8px, 1.2vh, 13px);
+    line-height: 1.08;
+    text-shadow:
+        0 1px 0 rgba(255, 245, 220, 0.65),
+        0 3px 8px rgba(42, 26, 12, 0.18);
+}
+
+/* Ornamento divisor medieval abaixo de MENU PRINCIPAL */
+.title-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: min(360px, 75vw);
+}
+
+.ornament-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(26, 21, 18, 0) 0%, var(--odr-ink) 50%, var(--odr-ink) 100%);
+    position: relative;
+}
+
+.ornament-line:last-child {
+    background: linear-gradient(90deg, var(--odr-ink) 0%, var(--odr-ink) 50%, rgba(26, 21, 18, 0) 100%);
+}
+
+.ornament-gem {
+    width: 11px;
+    height: 11px;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, var(--odr-gold-bright) 0%, var(--odr-gold-primary) 55%, var(--odr-crimson-base) 100%);
+    border: 2px solid var(--odr-ink);
+    box-shadow: 0 0 0 2px rgba(242, 169, 59, 0.32);
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   C. CARDS ("PERSONAGENS" E "CAMPANHAS") REFINADOS NO PADRÃO GRIMÓRIO
+   ========================================================================== */
 .cards-container {
     display: flex;
     gap: 50px;
@@ -27,38 +371,156 @@
     flex-wrap: wrap;
 }
 
+.odr-hub-body .cards-container {
+    gap: clamp(26px, 3.6vw, 52px);
+    align-items: stretch;
+    width: 100%;
+    max-width: 1020px;
+}
+
 .card {
     background-image: url('../../assets/fundoquadrado.png');
     background-size: 100% 100%;
     background-repeat: no-repeat;
     background-color: transparent;
-    
-    /* CONTROLA O TAMANHO === */
-    width: 500px;        
-    min-height: 550px;   
-    
-    padding: 70px 60px; 
-    
+    width: 500px;
+    min-height: 550px;
+    padding: 70px 60px;
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    
     box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.4);
     transition: transform 0.2s ease;
 }
 
-.card:hover {
-    transform: translateY(-5px);
+.odr-hub-body .card {
+    flex: 1 1 340px;
+    max-width: 435px;
+    width: clamp(320px, 29vw, 435px);
+    min-height: clamp(340px, 53vh, 455px);
+    padding: clamp(28px, 4.2vh, 44px) clamp(26px, 2.8vw, 42px) clamp(26px, 3.8vh, 40px);
+    background-color: var(--odr-parchment-card);
+    background-image:
+        radial-gradient(circle at 50% 32%, rgba(255, 248, 232, 0.58) 0%, rgba(229, 212, 180, 0.1) 64%, rgba(152, 118, 72, 0.26) 100%),
+        linear-gradient(165deg, #efe2c8 0%, #e4d2b0 52%, #d5bb90 100%);
+    border: 3px solid var(--odr-ink);
+    border-radius: 8px;
+    box-shadow:
+        inset 0 0 0 2px rgba(214, 176, 116, 0.65),
+        var(--shadow-card);
+    overflow: hidden;
+    transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s ease,
+        border-color 0.26s ease;
 }
 
-/* CONTEÚDO INTERNO DO CARD */
+/* Moldura dupla interna em nanquim + textura sutil de papel */
+.odr-hub-body .card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1.8px solid rgba(26, 21, 18, 0.78);
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 1;
+    transition: border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.odr-hub-body .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('../../assets/paperfundo.png');
+    background-size: cover;
+    opacity: 0.18;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Ornamentos medievais vetoriais nos 4 cantos do cartão */
+.card-corner {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.88;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%231a1512' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3,26 L3,6 C3,4.3 4.3,3 6,3 L26,3'/%3E%3Cpath d='M8,18 C8,11 11,8 18,8'/%3E%3Cpath d='M3,14 C9,14 14,9 14,3'/%3E%3Cpolygon points='8,8 12,6 10,10' fill='%23f2a93b' stroke='%231a1512' stroke-width='1.3'/%3E%3Ccircle cx='21' cy='8' r='1.4' fill='%231a1512' stroke='none'/%3E%3Ccircle cx='8' cy='21' r='1.4' fill='%231a1512' stroke='none'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+
+.corner-tl { top: 12px; left: 12px; }
+.corner-tr { top: 12px; right: 12px; transform: scaleX(-1); }
+.corner-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+.corner-br { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+
+/* Hover interativo no Card: elevação + destaque dourado #F2A93B na borda */
+.odr-hub-body .card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        inset 0 0 0 2.5px var(--odr-gold-primary),
+        0 0 0 1.5px var(--odr-gold-primary),
+        var(--shadow-card-hover);
+}
+
+.odr-hub-body .card:hover::before {
+    border-color: #c78620;
+    box-shadow: inset 0 0 12px rgba(242, 169, 59, 0.2);
+}
+
+/* Medalhão circular em obsidiana/nanquim e ouro para os ícones */
 .card-icon img {
     height: 60px;
     margin-bottom: 15px;
 }
 
+.odr-hub-body .card-icon {
+    position: relative;
+    z-index: 2;
+    width: clamp(72px, 9.6vh, 90px);
+    height: clamp(72px, 9.6vh, 90px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 30%, #322e2b 0%, #171514 68%, #0b0a09 100%);
+    border: 3px solid var(--odr-ink);
+    box-shadow:
+        inset 0 0 0 2.5px var(--odr-gold-primary),
+        0 5px 12px rgba(26, 21, 18, 0.36);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: clamp(12px, 2vh, 20px);
+    flex-shrink: 0;
+    transition: transform 0.26s ease, box-shadow 0.26s ease;
+}
+
+.odr-hub-body .card:hover .card-icon {
+    transform: scale(1.06);
+    box-shadow:
+        inset 0 0 0 2.5px var(--odr-gold-bright),
+        0 0 14px rgba(242, 169, 59, 0.45),
+        0 6px 14px rgba(26, 21, 18, 0.42);
+}
+
+.odr-hub-body .card-icon img {
+    height: 52%;
+    width: 52%;
+    object-fit: contain;
+    margin-bottom: 0;
+    /* Transforma os ícones pretos (dragão e castelo) em ouro forjado */
+    filter: invert(80%) sepia(48%) saturate(710%) hue-rotate(348deg) brightness(102%) contrast(95%) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85));
+    transition: transform 0.26s ease, filter 0.26s ease;
+}
+
+.odr-hub-body .card:hover .card-icon img {
+    transform: scale(1.08);
+    filter: invert(85%) sepia(52%) saturate(760%) hue-rotate(348deg) brightness(106%) contrast(96%) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+}
+
+/* Títulos e Descrições dos Cards */
 .card-title {
     font-family: 'Blaka', cursive;
     font-size: 40px;
@@ -67,14 +529,71 @@
     margin-bottom: 20px;
 }
 
+.odr-hub-body .card-title {
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-medieval);
+    font-size: clamp(23px, 3.1vh, 30px);
+    font-weight: 700;
+    color: var(--odr-ink);
+    letter-spacing: 1.8px;
+    margin-bottom: clamp(6px, 1vh, 10px);
+    text-shadow: 0 1px 0 rgba(255, 248, 232, 0.6);
+}
+
+/* Filete divisor abaixo do título do card */
+.card-divider {
+    position: relative;
+    z-index: 2;
+    width: 62%;
+    height: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: clamp(10px, 1.6vh, 16px);
+}
+
+.card-divider::before,
+.card-divider::after {
+    content: "";
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, rgba(26, 21, 18, 0.55));
+}
+
+.card-divider::after {
+    background: linear-gradient(90deg, rgba(26, 21, 18, 0.55), transparent);
+}
+
+.card-divider span {
+    width: 6px;
+    height: 6px;
+    margin: 0 7px;
+    transform: rotate(45deg);
+    background-color: var(--odr-crimson-base);
+    border: 1px solid var(--odr-ink);
+}
+
 .card-desc {
     font-size: 30px;
     line-height: 1.5;
     color: #8c6849;
-    margin-bottom: auto; 
+    margin-bottom: auto;
 }
 
-/* BOTÃO DOS CARDS */
+.odr-hub-body .card-desc {
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-values);
+    font-size: clamp(17px, 2.2vh, 20.5px);
+    line-height: 1.46;
+    color: var(--odr-brown-dark);
+    max-width: 30ch;
+    margin-bottom: auto;
+    padding: 0 4px;
+}
+
+/* Botões dos Cards ("ABRIR FICHAS" e "ABRIR CAMPANHAS") */
 .card-btn {
     background-color: #583720;
     color: #e3cca6;
@@ -94,107 +613,394 @@
     background-color: #2b1d12;
 }
 
-/* =========================================
-   PÁGINA DE PERSONAGENS (MINI CARDS)
-   ========================================= */
-
-.char-cards-container {
-    display: flex;
-    gap: 40px;
-    width: 100%;
-    align-self: flex-start; 
-    padding: 0 5%; 
-    
-    justify-content: flex-start;
-    flex-wrap: wrap;
-}
-
-/* botão */
-.char-card .card-btn {
-    width: 80%; 
-    padding: 8px 15px; 
-    font-size: 20px; 
-    
-    margin-top: auto;
-    margin-bottom: 10px; 
-}
-
-/* card personagem */
-.char-card {
-    background-image: url('../../assets/moldura2.png');
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    background-color: transparent; 
-    
-    width: 320px;
-    height: 480px;
-    
-    padding: 30px 20px;
-    
+.odr-hub-body .card-btn {
     position: relative;
+    z-index: 2;
+    width: 88%;
+    margin-top: clamp(16px, 2.6vh, 26px);
+    padding: clamp(10px, 1.45vh, 13px) 24px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--odr-crimson-bright) 0%, var(--odr-crimson-base) 58%, var(--odr-crimson-deep) 100%);
+    border: 3px solid var(--odr-ink);
+    box-shadow:
+        inset 0 0 0 2px var(--odr-gold-primary),
+        0 4px 10px rgba(26, 21, 18, 0.38);
+    color: #fff6e3;
+    font-family: var(--font-medieval);
+    font-size: clamp(15px, 1.9vh, 17.5px);
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    cursor: pointer;
+    transition:
+        background 0.22s ease,
+        color 0.22s ease,
+        transform 0.18s ease,
+        box-shadow 0.22s ease;
+}
+
+.odr-hub-body .card-btn:hover {
+    background: linear-gradient(180deg, var(--odr-gold-bright) 0%, var(--odr-gold-primary) 58%, var(--odr-gold-deep) 100%);
+    color: var(--odr-ink);
+    text-shadow: 0 1px 0 rgba(255, 248, 226, 0.55);
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 2px 2px rgba(255, 248, 225, 0.8),
+        0 6px 14px rgba(26, 21, 18, 0.45);
+}
+
+.odr-hub-body .card-btn:active {
+    transform: translateY(1px);
+}
+
+/* Toast temático */
+.odr-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    background-color: var(--odr-charcoal);
+    color: var(--odr-gold-bright);
+    border: 2px solid var(--odr-gold-primary);
+    outline: 2px solid var(--odr-ink);
+    padding: 9px 22px;
+    border-radius: 999px;
+    font-family: var(--font-medieval);
+    font-size: 14.5px;
+    font-weight: 700;
+    box-shadow: var(--shadow-ink-md);
+}
+
+.odr-toast[hidden] {
+    display: none;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE DO MENU PRINCIPAL (TABLETS, TELAS BAIXAS E MOBILE)
+   ========================================================================== */
+@media (max-width: 900px), (max-height: 580px) {
+    body.odr-hub-body {
+        height: auto;
+        max-height: none;
+        min-height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .odr-hub-body .main-content {
+        height: auto;
+        padding: 32px 20px 48px;
+    }
+}
+
+@media (max-width: 760px) {
+    .odr-hub-body .navbar {
+        padding: 0 14px;
+    }
+
+    .odr-hub-body .username {
+        display: none;
+    }
+
+    .odr-hub-body .cards-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .odr-hub-body .card {
+        width: 100%;
+        max-width: 420px;
+        min-height: 330px;
+    }
+}
+
+/* ==========================================================================
+   PÁGINA DE PERSONAGENS (personagens.html — PADRONIZADA COM FICHA & MENU)
+   ========================================================================== */
+
+/* Permite rolagem vertical natural quando houver múltiplas fileiras de heróis,
+   mantendo zero scroll quando houver apenas 1 fileira em telas desktop */
+body.odr-hub-body.odr-chars-body {
+    height: auto;
+    max-height: none;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.odr-chars-body .main-content {
+    height: auto;
+    min-height: calc(100vh - var(--navbar-height));
+    justify-content: flex-start;
+    padding: clamp(20px, 3.6vh, 38px) 32px clamp(28px, 4.5vh, 48px);
+}
+
+.odr-chars-body .hub-heading {
+    margin-bottom: clamp(18px, 3.2vh, 34px);
+}
+
+/* Grid Responsivo de Personagens (suporta de 1 a dezenas de cards alinhados) */
+.char-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 305px));
+    justify-content: center;
+    align-items: stretch;
+    gap: clamp(24px, 2.6vw, 36px);
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 12px;
+}
+
+/* Card Base de Personagem (Pergaminho Claro + Borda Dupla Nanquim + Ornamentos) */
+.char-card {
+    position: relative;
+    width: 100%;
+    min-height: clamp(355px, 50vh, 425px);
+    padding: clamp(26px, 3.6vh, 36px) 24px clamp(24px, 3.2vh, 32px);
+    background-color: var(--odr-parchment-card);
+    background-image:
+        radial-gradient(circle at 50% 28%, rgba(255, 248, 232, 0.58) 0%, rgba(229, 212, 180, 0.1) 64%, rgba(152, 118, 72, 0.26) 100%),
+        linear-gradient(165deg, #efe2c8 0%, #e4d2b0 52%, #d5bb90 100%);
+    border: 3px solid var(--odr-ink);
+    border-radius: 8px;
+    box-shadow:
+        inset 0 0 0 2px rgba(214, 176, 116, 0.65),
+        var(--shadow-card);
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    
-    box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.3);
-    transition: transform 0.2s ease;
+    overflow: hidden;
+    transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s ease,
+        border-color 0.26s ease;
 }
 
+/* Moldura interna em nanquim + textura de papel */
+.char-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1.8px solid rgba(26, 21, 18, 0.78);
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 1;
+    transition: border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.char-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('../../assets/paperfundo.png');
+    background-size: cover;
+    opacity: 0.18;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.char-card .card-corner {
+    width: 30px;
+    height: 30px;
+}
+
+.char-card .corner-tl { top: 11px; left: 11px; }
+.char-card .corner-tr { top: 11px; right: 11px; }
+.char-card .corner-bl { bottom: 11px; left: 11px; }
+.char-card .corner-br { bottom: 11px; right: 11px; }
+
+/* Hover no Card de Personagem: elevação + destaque dourado #F2A93B */
 .char-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
+    box-shadow:
+        inset 0 0 0 2.5px var(--odr-gold-primary),
+        0 0 0 1.5px var(--odr-gold-primary),
+        var(--shadow-card-hover);
 }
 
+.char-card:hover::before {
+    border-color: #c78620;
+    box-shadow: inset 0 0 12px rgba(242, 169, 59, 0.2);
+}
+
+/* Avatar Circular com Moldura Trabalhada em Ouro Forjado e Nanquim */
 .char-avatar {
-    width: 120px;
-    height: 120px;
-    border: 8px solid #583720; /* Borda grossa escura */
+    position: relative;
+    z-index: 2;
+    width: clamp(106px, 13.6vh, 122px);
+    height: clamp(106px, 13.6vh, 122px);
+    padding: 4px;
     border-radius: 50%;
+    background: linear-gradient(145deg, var(--odr-gold-bright) 0%, var(--odr-gold-primary) 45%, #8c5a14 100%);
+    border: 3px solid var(--odr-ink);
+    box-shadow:
+        0 5px 14px rgba(26, 21, 18, 0.36),
+        inset 0 1px 2px rgba(255, 248, 225, 0.7);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 30px;
-    margin-bottom: 30px;
-    background-color: #d2bba0;
-}
-.char-avatar img {
-    width: 70px;
-    filter: brightness(0) sepia(1) hue-rotate(330deg) saturate(3) brightness(0.3);
+    margin-top: 4px;
+    margin-bottom: clamp(14px, 2vh, 20px);
+    flex-shrink: 0;
+    transition: transform 0.26s ease, box-shadow 0.26s ease;
 }
 
-/* textos do card */
+.char-card:hover .char-avatar {
+    transform: scale(1.05);
+    box-shadow:
+        0 0 14px rgba(242, 169, 59, 0.45),
+        0 6px 15px rgba(26, 21, 18, 0.42);
+}
+
+.char-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #dfd0b5;
+    border: 2.2px solid var(--odr-ink);
+    filter: none;
+    display: block;
+}
+
+/* Hierarquia Tipográfica do Personagem */
 .char-name {
-    font-family: 'Blaka', cursive;
-    font-size: 34px;
-    color: #3d2616;
-    letter-spacing: 2px;
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-medieval);
+    font-size: clamp(20px, 2.5vh, 24px);
+    font-weight: 700;
+    color: var(--odr-ink);
+    letter-spacing: 1.3px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    padding: 0 6px;
+    word-break: break-word;
+    text-shadow: 0 1px 0 rgba(255, 248, 232, 0.6);
+}
+
+.char-card .card-divider {
+    width: 58%;
+    margin-bottom: 10px;
 }
 
 .char-class {
-    font-family: 'Blaka', cursive;
-    font-size: 22px;
-    color: #8c6849;
-    margin-bottom: auto; 
-}
-
-/* =========================================
-   "NOVA FICHA" (+)
-   ========================================= */
-
-.char-avatar.faded {
-    border-color: #9c8266;
-}
-
-.char-avatar.faded img {
-    filter: brightness(0) sepia(1) hue-rotate(330deg) saturate(2) brightness(0.6);
-    opacity: 0.8;
-}
-
-/* (+) */
-.new-char-plus {
-    font-family: 'Blaka', cursive;
-    font-size: 150px;
-    color: #583720;
-    line-height: 1;
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-values);
+    font-size: clamp(16px, 2.05vh, 18.5px);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--odr-brown-muted);
     margin-bottom: auto;
+    padding: 0 8px;
+    word-break: break-word;
+}
+
+/* Botão "ABRIR FICHA" (mesmo padrão dos botões do Menu Principal) */
+.char-card .card-btn {
+    width: 88%;
+    margin-top: clamp(16px, 2.3vh, 22px);
+    margin-bottom: 0;
+    padding: clamp(9px, 1.35vh, 12px) 20px;
+    font-size: clamp(14px, 1.75vh, 16px);
+}
+
+/* ==========================================================================
+   CARD "NOVA FICHA" (+) — DIFERENCIADO E CONVIDATIVO À AÇÃO
+   ========================================================================== */
+.char-card.new-char {
+    cursor: pointer;
+    background-image:
+        radial-gradient(circle at 50% 28%, rgba(255, 250, 238, 0.65) 0%, rgba(235, 220, 190, 0.16) 66%, rgba(160, 125, 78, 0.22) 100%),
+        linear-gradient(165deg, #f3e8d2 0%, #e7d7b8 54%, #dac29a 100%);
+}
+
+/* Borda interna tracejada convidativa */
+.char-card.new-char::before {
+    border: 2px dashed rgba(54, 37, 24, 0.52);
+}
+
+.char-card.new-char:hover::before {
+    border-color: var(--odr-gold-deep);
+    border-style: dashed;
+    box-shadow: inset 0 0 16px rgba(242, 169, 59, 0.26);
+}
+
+/* Mantém elemento legado no DOM sem duplicar o círculo acima do "+" */
+.char-avatar.faded {
+    display: none;
+}
+
+/* Medalhão circular escuro/dourado com ícone "+" forjado em ouro */
+.new-char-plus {
+    position: relative;
+    z-index: 2;
+    width: clamp(106px, 13.6vh, 122px);
+    height: clamp(106px, 13.6vh, 122px);
+    border-radius: 50%;
+    background-color: var(--odr-charcoal);
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23f8c65c' stroke='%231a1512' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M29,14 L32,10 L35,14 L35,29 L50,29 L54,32 L50,35 L35,35 L35,50 L32,54 L29,50 L29,35 L14,35 L10,32 L14,29 L29,29 Z'/%3E%3Ccircle cx='32' cy='32' r='3.2' fill='%231a1817' stroke='%23f8c65c' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at 36% 30%, #322e2b 0%, #171514 68%, #0b0a09 100%);
+    background-size: 56% 56%, 100% 100%;
+    background-position: center, center;
+    background-repeat: no-repeat;
+    border: 3px solid var(--odr-ink);
+    box-shadow:
+        inset 0 0 0 2.5px var(--odr-gold-primary),
+        0 5px 14px rgba(26, 21, 18, 0.34);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+    margin-bottom: clamp(14px, 2vh, 20px);
+    flex-shrink: 0;
+    font-size: 0;
+    color: transparent;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, filter 0.26s ease;
+}
+
+.char-card.new-char:hover .new-char-plus {
+    transform: scale(1.07) rotate(90deg);
+    filter: brightness(1.08);
+    box-shadow:
+        inset 0 0 0 2.5px var(--odr-gold-bright),
+        0 0 16px rgba(242, 169, 59, 0.52),
+        0 6px 15px rgba(26, 21, 18, 0.42);
+}
+
+.new-char-desc {
+    max-width: 24ch;
+}
+
+/* Botão "NOVA FICHA" em grafite/ouro com hover dourado vibrante */
+.char-card.new-char .new-char-btn {
+    background: linear-gradient(180deg, #2e2a27 0%, var(--odr-charcoal) 60%, #100e0d 100%);
+    color: var(--odr-gold-bright);
+}
+
+.char-card.new-char:hover .new-char-btn,
+.char-card.new-char .new-char-btn:hover {
+    background: linear-gradient(180deg, var(--odr-gold-bright) 0%, var(--odr-gold-primary) 58%, var(--odr-gold-deep) 100%);
+    color: var(--odr-ink);
+    text-shadow: 0 1px 0 rgba(255, 248, 226, 0.55);
+}
+
+@media (max-width: 640px) {
+    .odr-chars-body .main-content {
+        padding: 24px 16px 40px;
+    }
+
+    .char-cards-container {
+        grid-template-columns: minmax(250px, 340px);
+        gap: 22px;
+    }
 }

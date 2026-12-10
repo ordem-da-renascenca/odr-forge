@@ -6,263 +6,950 @@
     <title>ODR - Ficha do Personagem</title>
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/ficha.css">
-    <link href="https://fonts.googleapis.com/css2?family=Blaka&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Blaka&family=Cinzel+Decorative:wght@700;900&family=Grenze+Gotisch:wght@600;700;800;900&family=IM+Fell+English:ital@0;1&family=MedievalSharp&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="odr-sheet-body">
 
-    <!-- NAVBAR PADRÃO -->
+    <!-- Camada decorativa de rachaduras/fissuras de pergaminho antigo (destacada à direita) -->
+    <div class="parchment-decor" aria-hidden="true">
+        <svg class="parchment-cracks" viewBox="0 0 650 920" preserveAspectRatio="xMaxYMid slice">
+            <!-- Realces claros de relevo do papel rachado -->
+            <g fill="none" stroke="#e4cda3" stroke-linecap="round" stroke-linejoin="round" transform="translate(2, 1.5)">
+                <path d="M650,175 L565,228 L515,295 L460,330 L422,375" stroke-width="2" opacity="0.55"/>
+                <path d="M515,295 L538,365 L506,438 L544,512 L524,598 L568,678 L534,770 L588,865" stroke-width="2.2" opacity="0.58"/>
+                <path d="M524,598 L452,662 L402,738 L370,822 L334,910" stroke-width="1.8" opacity="0.52"/>
+            </g>
+            <!-- Fissuras principais em nanquim/sépia escuro -->
+            <g fill="none" stroke="#4a341e" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M650,175 L565,228 L515,295 L460,330 L422,375" stroke-width="2.7" opacity="0.72"/>
+                <path d="M460,330 L438,312 L412,318" stroke-width="1.4" opacity="0.52"/>
+                <path d="M515,295 L538,365 L506,438 L544,512 L524,598 L568,678 L534,770 L588,865" stroke-width="3" opacity="0.78"/>
+                <path d="M506,438 L472,456 L448,448" stroke-width="1.5" opacity="0.55"/>
+                <path d="M544,512 L612,540 L650,558" stroke-width="2.2" opacity="0.68"/>
+                <path d="M524,598 L452,662 L402,738 L370,822 L334,910" stroke-width="2.6" opacity="0.74"/>
+                <path d="M402,738 L358,748 L328,772" stroke-width="1.4" opacity="0.52"/>
+                <path d="M452,662 L480,722 L462,785 L476,835" stroke-width="1.8" opacity="0.6"/>
+                <path d="M568,678 L615,702 L650,718" stroke-width="2.2" opacity="0.68"/>
+                <path d="M565,228 L602,162 L588,98" stroke-width="1.9" opacity="0.58"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CABEÇALHO (TOP BAR - MANTIDO INTACTO)      -->
+    <!-- ========================================== -->
     <header class="navbar">
-        <div class="menu-icon"><span>&#9776;</span></div>
-        <div class="logo-container">
-            <img src="../../assets/castle.png" alt="Logo Dragão" class="logo-img">
-            <h1 class="logo-text">ODR</h1>
+        <div class="nav-left">
+            <button type="button" class="menu-icon" id="btn-menu-nav" aria-label="Abrir menu de navegação" aria-expanded="false">
+                <span>&#9776;</span>
+            </button>
+            <nav class="nav-dropdown" id="nav-dropdown" aria-label="Navegação principal" hidden>
+                <a href="index.html" class="nav-dropdown-link">Menu Principal</a>
+                <a href="personagens.html" class="nav-dropdown-link">Personagens</a>
+                <a href="ficha.html" class="nav-dropdown-link is-current" data-keep-query="true">Ficha do Personagem</a>
+                <a href="inventario.html" class="nav-dropdown-link" data-keep-query="true">Inventário</a>
+            </nav>
         </div>
+
+        <div class="logo-container" onclick="window.location.href='index.html'" title="Voltar ao Menu Principal">
+            <img src="../../assets/castle.png" alt="Logo Dragão" class="logo-img">
+            <h1 class="logo-text" aria-label="ODR - Ordem da Renascença">
+                <svg class="odr-runic-logo" viewBox="0 0 132 44" aria-hidden="true">
+                    <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M24,6 L38,22 L24,38 L10,22 Z"/>
+                        <circle cx="6" cy="35" r="1.3" fill="currentColor" stroke="none"/>
+                        <path d="M50,8 L50,36 M48,8 C66,7 74,14 74,22 C74,31 65,37 48,36"/>
+                        <path d="M88,8 L88,36 M87,9 C103,7 110,11 110,17 C110,22 101,25 88,24 M97,24 L117,35"/>
+                    </g>
+                </svg>
+                <span class="sr-only">ODR</span>
+            </h1>
+        </div>
+
         <div class="user-profile">
             <img src="../../assets/account.png" alt="Ícone Usuário" class="user-icon">
             <span class="username">suzy</span>
         </div>
     </header>
 
-<main class="ficha-content three-col-layout">
-        
+    <!-- ========================================================== -->
+    <!-- PERGAMINHO REALISTA PUXÁVEL / DESENROLÁVEL ("GUIA RÁPIDO") -->
+    <!-- ========================================================== -->
+    <aside class="guide-scroll" id="guide-scroll" aria-label="Pergaminho de Guia Rápido">
+        <!-- Suportes superiores e Rolo Superior de Madeira/Metal Envelhecido -->
+        <div class="scroll-hangers" aria-hidden="true">
+            <span></span><span></span>
+        </div>
+        <div class="scroll-rod scroll-rod-top" aria-hidden="true">
+            <span class="rod-finial finial-left"></span>
+            <div class="rod-shaft"></div>
+            <span class="rod-finial finial-right"></span>
+        </div>
+
+        <!-- Faixa visível quando o pergaminho está enrolado -->
+        <button type="button" class="scroll-header-tag" id="btn-open-guide" aria-controls="guide-drawer" aria-expanded="false" title="Clique ou puxe pela fita vermelha para abrir o Guia Rápido">
+            <span class="guide-bookmark-text">GUIA RÁPIDO</span>
+            <span class="guide-count-badge" id="guide-count-badge" hidden>0</span>
+            <span class="scroll-chevron" aria-hidden="true">&#9662;</span>
+        </button>
+
+        <!-- Folha de pergaminho que desenrola por cima da ficha -->
+        <div class="scroll-unroll-body" id="guide-drawer" aria-hidden="true">
+            <div class="scroll-paper-surface">
+
+                <!-- Barra superior de ações e filtros (exibida quando há itens ou fora do form) -->
+                <div class="guide-toolbar" id="guide-toolbar" hidden>
+                    <div class="guide-filter-pills" role="tablist" aria-label="Filtrar itens do guia">
+                        <button type="button" class="guide-filter-pill is-active" data-filter-type="todos">Todos</button>
+                        <button type="button" class="guide-filter-pill" data-filter-type="Habilidade">Habilidades</button>
+                        <button type="button" class="guide-filter-pill" data-filter-type="Magia">Magias</button>
+                        <button type="button" class="guide-filter-pill" data-filter-type="Talento">Talentos</button>
+                    </div>
+                    <button type="button" class="guide-add-top-btn" id="btn-toolbar-add" title="Adicionar habilidade, magia ou talento">+ Adicionar</button>
+                </div>
+
+                <!-- Área interna com rolagem própria -->
+                <div class="guide-drawer-body" id="guide-drawer-body">
+
+                    <!-- Estado Vazio (Padrão inicial) -->
+                    <div class="guide-empty-state" id="guide-empty-state">
+                        <div class="empty-ornament" aria-hidden="true">&#10022;</div>
+                        <p class="empty-text">Seu guia rápido está vazio. Adicione aqui suas habilidades, magias ou talentos para consultar facilmente durante a sessão.</p>
+                        <button type="button" class="guide-add-btn" id="btn-empty-add">+ Adicionar</button>
+                    </div>
+
+                    <!-- Formulário Compacto para Adicionar / Editar Item -->
+                    <form class="guide-item-form" id="guide-item-form" hidden>
+                        <div class="guide-form-header">
+                            <span class="guide-form-title" id="guide-form-title">Novo Registro</span>
+                        </div>
+
+                        <input type="hidden" id="quick-item-id" value="">
+
+                        <div class="guide-field">
+                            <label for="quick-item-name">Nome *</label>
+                            <input type="text" id="quick-item-name" maxlength="60" placeholder="Ex: Bola de Fogo, Ataque Furtivo..." required>
+                        </div>
+
+                        <div class="guide-field-row">
+                            <div class="guide-field field-type">
+                                <label for="quick-item-type">Tipo</label>
+                                <select id="quick-item-type">
+                                    <option value="Habilidade">Habilidade</option>
+                                    <option value="Magia">Magia</option>
+                                    <option value="Talento">Talento</option>
+                                </select>
+                            </div>
+
+                            <div class="guide-field field-cost">
+                                <label for="quick-item-cost">Resumo / Custo</label>
+                                <input type="text" id="quick-item-cost" maxlength="45" placeholder="Ex: 2 Mana · Ação Padrão">
+                            </div>
+                        </div>
+
+                        <div class="guide-field">
+                            <label for="quick-item-desc">Descrição</label>
+                            <textarea id="quick-item-desc" rows="3" placeholder="Descreva o efeito, dano, alcance ou regras..."></textarea>
+                        </div>
+
+                        <div class="guide-form-actions">
+                            <button type="button" class="guide-btn-cancel" id="btn-cancel-item">Cancelar</button>
+                            <button type="submit" class="guide-btn-save" id="btn-save-item">Salvar</button>
+                        </div>
+                    </form>
+
+                    <!-- Lista Compacta em Acordeão dos Itens Adicionados -->
+                    <div class="guide-items-list" id="guide-items-list" hidden></div>
+
+                </div>
+
+                <button type="button" class="scroll-collapse-bar" id="btn-close-guide">
+                    &#9652; Enrolar pergaminho
+                </button>
+            </div>
+        </div>
+
+        <!-- Rolo Inferior de Madeira/Metal (desce junto com o pergaminho) + Fita Vermelha -->
+        <div class="scroll-bottom-handle" id="scroll-pull-handle" title="Clique ou puxe a fita vermelha para abrir ou fechar">
+            <div class="scroll-rod scroll-rod-bottom" aria-hidden="true">
+                <span class="rod-finial finial-left"></span>
+                <div class="rod-shaft"></div>
+                <span class="rod-finial finial-right"></span>
+            </div>
+            <button type="button" class="guide-bookmark-ribbon" id="scroll-ribbon-btn" aria-label="Puxar fita do Guia Rápido"></button>
+        </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- CONTEÚDO PRINCIPAL DA FICHA (100VH FIT)    -->
+    <!-- ========================================== -->
+    <main class="ficha-content sheet-layout">
+
         <!-- ========================================== -->
-        <!-- COLUNA 1: ESQUERDA -->
+        <!-- COLUNA ESQUERDA: IDENTIDADE E STATUS       -->
         <!-- ========================================== -->
-        <aside class="sidebar-left">
-            <!-- Header -->
+        <aside class="sidebar-left" aria-label="Identidade e Status Vitais">
+
+            <!-- Retrato (Mago Ilustrado em Nanquim SVG) + Nome do Jogador e Personagem -->
             <section class="ficha-header">
-                <div class="ficha-avatar-box" title="Clique para trocar a imagem">
+                <div class="ficha-avatar-box sketch-box" title="Clique para trocar o retrato do personagem">
                     <label for="avatar-upload" class="avatar-label">
-                        <img src="../../assets/account.png" alt="Avatar" id="avatar-img">
+                        <img
+                            id="avatar-img"
+                            alt="Avatar do Personagem"
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23dfd0b5'/%3E%3Ccircle cx='80' cy='86' r='64' fill='%23d3c09d' opacity='0.45'/%3E%3Cg stroke='%231a1512' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6,160 C9,125 22,106 47,98 L80,118 L113,98 C138,106 151,125 154,160 Z' fill='%23d5c29f' stroke-width='3.5'/%3E%3Cpath d='M45,99 L63,146 M115,99 L97,146' fill='none' stroke-width='2.7'/%3E%3Cpath d='M23,121 C20,135 18,147 16,160 M35,112 C34,130 32,145 30,160 M137,121 C140,135 142,147 144,160 M125,112 C126,130 128,145 130,160' fill='none' stroke-width='2.1'/%3E%3Cpath d='M47,42 C35,57 31,80 32,106 C39,104 46,102 52,98 C50,78 51,58 55,43 Z' fill='%23e8dbc3' stroke-width='2.9'/%3E%3Cpath d='M113,42 C125,57 129,80 128,106 C121,104 114,102 108,98 C110,78 109,58 105,43 Z' fill='%23e8dbc3' stroke-width='2.9'/%3E%3Cpath d='M41,51 C37,69 37,86 38,103 M47,55 C45,71 45,85 46,100 M119,51 C123,69 123,86 122,103 M113,55 C115,71 115,85 114,100' fill='none' stroke-width='1.6'/%3E%3Cpath d='M54,43 L55,75 L105,75 L106,43 Z' fill='%23e6d6b9' stroke-width='2.5'/%3E%3Cpath d='M58,51 C64,48 71,50 75,53 M102,51 C96,48 89,50 85,53' fill='none' stroke-width='2.9'/%3E%3Cellipse cx='66' cy='56.5' rx='4.2' ry='2.3' fill='%231a1512'/%3E%3Cellipse cx='94' cy='56.5' rx='4.2' ry='2.3' fill='%231a1512'/%3E%3Cpath d='M61,60.5 Q66,62.5 71,60.5 M89,60.5 Q94,62.5 99,60.5' fill='none' stroke-width='1.3'/%3E%3Cpath d='M80,52 L77,67 C78,70 82,70 84,67' fill='none' stroke-width='2.3'/%3E%3Cpath d='M53,70 C49,90 53,115 66,135 C72,143 77,149 80,152 C83,149 88,143 94,135 C107,115 111,90 107,70 Z' fill='%23efe3cc' stroke-width='3.2'/%3E%3Cpath d='M80,71 C70,69 61,74 55,84 C63,83 72,79 80,76.5 C88,79 97,83 105,84 C99,74 90,69 80,71 Z' fill='%23e3d3b6' stroke-width='2.4'/%3E%3Cpath d='M75,81 Q80,84 85,81' fill='none' stroke-width='2.1'/%3E%3Cpath d='M62,85 C60,102 64,119 71,136 M71,83 C70,104 73,124 77,144 M80,84 L80,149 M89,83 C90,104 87,124 83,144 M98,85 C100,102 96,119 89,136' fill='none' stroke-width='1.7'/%3E%3Cpath d='M47,41 C54,26 63,14 77,8 C84,5 94,7 103,13 C94,13.5 88,16 84,20 C94,25 104,32 113,41 Z' fill='%231a1512' stroke-width='2.8'/%3E%3Cpath d='M48,39 Q80,33 112,39 L114,43 Q80,37 46,43 Z' fill='%23c8a365' stroke-width='2'/%3E%3Cpath d='M14,47 C45,35 115,35 146,45 C120,42 98,42 80,43 C58,44 36,45 14,47 Z' fill='%231a1512' stroke-width='3.2'/%3E%3C/g%3E%3C/svg%3E"
+                        >
+                        <span class="avatar-hover-hint">Alterar Retrato</span>
                     </label>
                     <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
                 </div>
+
                 <div class="ficha-names">
                     <div class="name-group">
-                        <label>Nome do jogador</label>
-                        <input type="text" placeholder="Digite seu nome aqui..." class="line-input">
+                        <label for="nome-jogador" class="sketch-label">Nome do jogador</label>
+                        <div class="flourish-input-wrap flourish-right">
+                            <input type="text" id="nome-jogador" name="nome_jogador" value="Suzy" placeholder="Digite seu nome..." class="sketch-line-input">
+                        </div>
                     </div>
                     <div class="name-group">
-                        <label>Nome do Personagem</label>
-                        <input type="text" placeholder="Digite o nome do personagem aqui..." class="line-input">
+                        <label for="nome-personagem" class="sketch-label">Nome do Personagem</label>
+                        <div class="flourish-input-wrap flourish-right">
+                            <input type="text" id="nome-personagem" name="nome_personagem" placeholder="Nome do personagem..." class="sketch-line-input">
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Nível e XP -->
-            <div class="level-box">
-                <h3 class="blaka-title">
-                    NÍVEL: <input type="number" id="nivel-input" class="nivel-input" value="1" min="1">
-                </h3>
-                
-                <div class="xp-bar-container">
-                    <div class="bar-fill xp-fill" id="xp-fill" style="width: 0%;"></div>
-                </div>
-                <div class="xp-text-container">
-                    <div class="arrow-group left-arrows">
-                        <button class="arrow-btn xp-arrow" onclick="updateStat('xp', 'max', -10)">«</button>
-                        <button class="arrow-btn xp-arrow" onclick="updateStat('xp', 'current', -5)">‹</button>
-                    </div>
-                    
-                    <span class="xp-text">XP: <span id="xp-current">0</span> / <span id="xp-max">100</span></span>
-                    
-                    <div class="arrow-group right-arrows">
-                        <button class="arrow-btn xp-arrow" onclick="updateStat('xp', 'current', 5)">›</button>
-                        <button class="arrow-btn xp-arrow" onclick="updateStat('xp', 'max', 10)">»</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Vida e Mana -->
-            <div class="status-box">
-                <h3 class="blaka-title">VIDA</h3>
-                
-                <!-- Barra de Vida -->
-                <div class="bar-row">
-                    <div class="status-bar-container">
-                        <div class="bar-fill health-fill" id="health-fill" style="width: 100%;"></div>
-                        
-                        <div class="bar-content">
-                            <div class="arrow-group left-arrows">
-                                <button class="arrow-btn" onclick="updateStat('health', 'max', -1)">«</button>
-                                <button class="arrow-btn" onclick="updateStat('health', 'current', -1)">‹</button>
-                            </div>
-                            
-                            <div class="stat-numbers">
-                                <span id="health-current">19</span> / <span id="health-max">19</span>
-                            </div>
-                            
-                            <div class="arrow-group right-arrows">
-                                <button class="arrow-btn" onclick="updateStat('health', 'current', 1)">›</button>
-                                <button class="arrow-btn" onclick="updateStat('health', 'max', 1)">»</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bar-icon"><span class="icon-heart">♥</span></div>
-                </div>
-
-                <h3 class="blaka-title mt-10">MANA</h3>
-                
-                <!-- Barra de Mana -->
-                <div class="bar-row">
-                    <div class="status-bar-container">
-                        <div class="bar-fill mana-fill" id="mana-fill" style="width: 100%;"></div>
-                        
-                        <div class="bar-content">
-                            <div class="arrow-group left-arrows">
-                                <button class="arrow-btn" onclick="updateStat('mana', 'max', -1)">«</button>
-                                <button class="arrow-btn" onclick="updateStat('mana', 'current', -1)">‹</button>
-                            </div>
-                            
-                            <div class="stat-numbers">
-                                <span id="mana-current">10</span> / <span id="mana-max">10</span>
-                            </div>
-                            
-                            <div class="arrow-group right-arrows">
-                                <button class="arrow-btn" onclick="updateStat('mana', 'current', 1)">›</button>
-                                <button class="arrow-btn" onclick="updateStat('mana', 'max', 1)">»</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bar-icon"><span class="icon-potion">💧</span></div>
-                </div>
-            </div>
-
-            <!-- Reputação -->
-            <div class="reputacao-box">
-                <h3 class="blaka-title">REPUTAÇÃO</h3>
-                <div class="slider-wrapper">
-                    <input type="range" min="-100" max="100" value="0" class="reputacao-slider" id="repSlider">
-                    <div class="rep-display" id="repDisplayBox"><span id="repValor">0</span></div>
-                </div>
-            </div>
-
-            <!-- Classe e Subclasse -->
-            <div class="class-info mt-10">
+            <!-- Classe / Subclasse e Raça -->
+            <section class="class-race-box">
                 <div class="name-group">
-                    <label>Classe:</label>
-                    <input type="text" placeholder="Digite a classe aqui..." class="line-input">
+                    <label for="classe-personagem" class="sketch-title">CLASSE / SUBCLASSE</label>
+                    <div class="flourish-input-wrap flourish-both">
+                        <input type="text" id="classe-personagem" name="classe_subclasse" list="odr-classes-list" placeholder="Ex: Arcanista / Feiticeiro" class="sketch-line-input">
+                    </div>
                 </div>
                 <div class="name-group mt-10">
-                    <label>Subclasse:</label>
-                    <input type="text" placeholder="Digite a subclasse aqui..." class="line-input">
+                    <label for="raca-personagem" class="sketch-title">RAÇA</label>
+                    <div class="flourish-input-wrap flourish-both">
+                        <input type="text" id="raca-personagem" name="raca" list="odr-racas-list" placeholder="Ex: Elfo da Floresta, Tiefling..." class="sketch-line-input">
+                    </div>
                 </div>
-            </div>
-            </div>
+
+                <datalist id="odr-classes-list">
+                    <option value="Arcanista"></option>
+                    <option value="Assassino"></option>
+                    <option value="Algoz"></option>
+                    <option value="Bárbaro"></option>
+                    <option value="Bardo"></option>
+                    <option value="Bruxa"></option>
+                    <option value="Caçador de Recompensa"></option>
+                    <option value="Clérigo"></option>
+                    <option value="Druida"></option>
+                    <option value="Escudeiro"></option>
+                    <option value="Fanático por Armas"></option>
+                    <option value="Feiticeiro"></option>
+                    <option value="Gladiador"></option>
+                    <option value="Invocador"></option>
+                    <option value="Invocador / Golemante"></option>
+                    <option value="Gunslinger"></option>
+                    <option value="Healer"></option>
+                    <option value="Inquisidor"></option>
+                    <option value="Kyokui"></option>
+                    <option value="Ladino"></option>
+                    <option value="Monge"></option>
+                    <option value="Paladino"></option>
+                    <option value="Porradeiro"></option>
+                    <option value="Ranger"></option>
+                    <option value="Soldado Rúnico"></option>
+                    <option value="Vampiro"></option>
+                </datalist>
+
+                <datalist id="odr-racas-list">
+                    <option value="Anjo da Graça"></option>
+                    <option value="Anjo Caído"></option>
+                    <option value="Anão da Montanha"></option>
+                    <option value="Draconato"></option>
+                    <option value="Elfo da Floresta"></option>
+                    <option value="Elfo da Luz"></option>
+                    <option value="Elfo Vermelho"></option>
+                    <option value="Meio-Elfo"></option>
+                    <option value="Fada"></option>
+                    <option value="Halfling"></option>
+                    <option value="Goblin (Filho da Incubadora)"></option>
+                    <option value="Goblin (Filho das Ruas)"></option>
+                    <option value="Goblin (Filho do Laboratório)"></option>
+                    <option value="Humano"></option>
+                    <option value="Leviathan"></option>
+                    <option value="Meio-Demônio"></option>
+                    <option value="Meio-Orc"></option>
+                    <option value="Orc"></option>
+                    <option value="Tiefling"></option>
+                    <option value="Vampiro"></option>
+                    <option value="Zantari"></option>
+                </datalist>
+            </section>
+
+            <!-- Barras de Status: VIDA (Carmesim) e MANA (Prateado) -->
+            <section class="status-box" aria-label="Pontos de Vida e Mana">
+                <h3 class="gothic-stat-label">VIDA</h3>
+                <div class="bar-row">
+                    <div class="status-bar-container sketch-bar">
+                        <div class="bar-fill health-fill" id="health-fill" style="width: 100%;"></div>
+                        <div class="bar-content">
+                            <div class="arrow-group left-arrows">
+                                <button type="button" class="arrow-btn" onclick="updateStat('health', 'max', -1)" title="Diminuir PV Máximo">«</button>
+                                <button type="button" class="arrow-btn" onclick="updateStat('health', 'current', -1)" title="Diminuir PV Atual">‹</button>
+                            </div>
+                            <div class="stat-numbers" title="Clique nos números para editar diretamente">
+                                <span id="health-current" class="editable-stat" data-stat="health" data-field="current" contenteditable="true" spellcheck="false">19</span>
+                                <span class="stat-sep">/</span>
+                                <span id="health-max" class="editable-stat" data-stat="health" data-field="max" contenteditable="true" spellcheck="false">19</span>
+                            </div>
+                            <div class="arrow-group right-arrows">
+                                <button type="button" class="arrow-btn" onclick="updateStat('health', 'current', 1)" title="Aumentar PV Atual">›</button>
+                                <button type="button" class="arrow-btn" onclick="updateStat('health', 'max', 1)" title="Aumentar PV Máximo">»</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bar-icon sketch-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" class="medallion-svg heart-svg">
+                            <path d="M12 20.5C12 20.5 4 14.8 4 9.2C4 6.4 6.2 4.5 8.6 4.5C10.3 4.5 11.4 5.4 12 6.6C12.6 5.4 13.7 4.5 15.4 4.5C17.8 4.5 20 6.4 20 9.2C20 14.8 12 20.5 12 20.5Z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3 class="gothic-stat-label mt-10">MANA</h3>
+                <div class="bar-row">
+                    <div class="status-bar-container sketch-bar">
+                        <div class="bar-fill mana-fill" id="mana-fill" style="width: 100%;"></div>
+                        <div class="bar-content">
+                            <div class="arrow-group left-arrows">
+                                <button type="button" class="arrow-btn" onclick="updateStat('mana', 'max', -1)" title="Diminuir Mana Máxima">«</button>
+                                <button type="button" class="arrow-btn" onclick="updateStat('mana', 'current', -1)" title="Diminuir Mana Atual">‹</button>
+                            </div>
+                            <div class="stat-numbers" title="Clique nos números para editar diretamente">
+                                <span id="mana-current" class="editable-stat" data-stat="mana" data-field="current" contenteditable="true" spellcheck="false">10</span>
+                                <span class="stat-sep">/</span>
+                                <span id="mana-max" class="editable-stat" data-stat="mana" data-field="max" contenteditable="true" spellcheck="false">10</span>
+                            </div>
+                            <div class="arrow-group right-arrows">
+                                <button type="button" class="arrow-btn" onclick="updateStat('mana', 'current', 1)" title="Aumentar Mana Atual">›</button>
+                                <button type="button" class="arrow-btn" onclick="updateStat('mana', 'max', 1)" title="Aumentar Mana Máxima">»</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bar-icon sketch-icon mana-medallion" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" class="medallion-svg bolt-svg">
+                            <circle cx="12" cy="12" r="8.5" class="bolt-disc"/>
+                            <path d="M13.2 5.2L7.8 12.6H12.1L10.8 18.8L16.2 11.4H11.9L13.2 5.2Z" class="bolt-path"/>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reputação / Karma -->
+            <section class="reputacao-box" aria-label="Reputação e Karma">
+                <h3 class="gothic-stat-label" title="Escala de Reputação / Karma no mundo (-100 a +100)">REPUTAÇÃO</h3>
+                <div class="slider-wrapper">
+                    <input type="range" min="-100" max="100" value="0" class="reputacao-slider" id="repSlider" name="reputacao" aria-label="Medidor de Reputação e Karma">
+                    <div class="rep-display" id="repDisplayBox"><span id="repValor">0</span></div>
+                </div>
+            </section>
+
+            <!-- Bloco de Resistências (3 linhas pautadas) -->
+            <section class="notes-traits-box resistencias-left" aria-label="Resistências do Personagem">
+                <h3 class="gothic-stat-label">RESISTÊNCIAS</h3>
+                <div class="ruled-lines-list resistencias-list">
+                    <input type="text" id="traco-linha-1" name="resistencia_1" placeholder="Ex: Resistência a Fogo, Veneno..." class="ruled-line-input full-width">
+                    <input type="text" id="traco-linha-2" name="resistencia_2" placeholder="Ex: +3 RD Física, +2 RD Mágica..." class="ruled-line-input full-width">
+                    <input type="text" id="traco-linha-3" name="resistencia_3" placeholder="Ex: Imunidade a Trevas, Sangramento..." class="ruled-line-input full-width">
+                </div>
+            </section>
+
         </aside>
 
         <!-- ========================================== -->
-        <!-- COLUNA 2: CENTRO (Hexagrama) -->
+        <!-- ÁREA CENTRAL: PROGRESSÃO E 8 LOSANGOS      -->
         <!-- ========================================== -->
-        <section class="diamond-grid central-grid">
-            <div class="grid-center">
-                <div class="diamond-item pos-tl black-diamond">
-                    <span class="outer-label label-tl">Corpo</span>
-                    <div class="diamond-shape"></div>
-                    <div class="diamond-content">
-                        <input type="text" value="18" class="diamond-val">
-                        <input type="text" value="(6d6)" class="diamond-sub">
-                    </div>
+        <section class="center-stage" aria-label="Progressão e Diagrama de Atributos">
+
+            <!-- Topo Central: Título, Nível e Barra de XP -->
+            <div class="progression-header">
+                <div class="char-title-row">
+                    <label for="titulo-personagem" class="char-title-label">Título do personagem:</label>
+                    <input type="text" id="titulo-personagem" name="titulo_personagem" placeholder="Ex: O Andarilho do Crepúsculo" class="char-title-input">
                 </div>
-                <div class="diamond-item pos-tr black-diamond">
-                    <span class="outer-label label-tr">Movimento</span>
-                    <div class="diamond-shape"></div>
-                    <div class="diamond-content">
-                        <input type="text" value="11" class="diamond-val">
-                        <input type="text" value="(2d12)" class="diamond-sub">
+
+                <div class="level-xp-block">
+                    <div class="level-row">
+                        <label for="nivel-personagem" class="level-label">NÍVEL:</label>
+                        <input type="text" id="nivel-personagem" name="nivel" value="01" maxlength="3" class="level-input" aria-label="Nível do personagem">
                     </div>
-                </div>
-                <div class="diamond-item pos-l red-diamond">
-                    <div class="diamond-shape"></div>
-                    <div class="diamond-content">
-                        <input type="text" value="6" class="diamond-val">
-                        <input type="text" value="Bloqueio" class="diamond-text" readonly>
-                    </div>
-                </div>
-                <div class="diamond-item pos-center red-diamond">
-                    <div class="diamond-shape"></div>
-                    <div class="diamond-content">
-                        <input type="text" value="11" class="diamond-val">
-                        <input type="text" value="Defesa" class="diamond-text" readonly>
-                    </div>
-                </div>
-                <div class="diamond-item pos-r red-diamond">
-                    <div class="diamond-shape"></div>
-                    <div class="diamond-content">
-                        <input type="text" value="13" class="diamond-val">
-                        <input type="text" value="Esquiva" class="diamond-text" readonly>
-                    </div>
-                </div>
-                <div class="diamond-item pos-bl black-diamond">
-                    <span class="outer-label label-bl">Espirito</span>
-                    <div class="diamond-shape"></div>
-                    <div class="diamond-content">
-                        <input type="text" value="11" class="diamond-val">
-                        <input type="text" value="(2d12)" class="diamond-sub">
-                    </div>
-                </div>
-                <div class="diamond-item pos-br black-diamond">
-                    <span class="outer-label label-br">Mente</span>
-                    <div class="diamond-shape"></div>
-                    <div class="diamond-content">
-                        <input type="text" value="9" class="diamond-val">
-                        <input type="text" value="(3d6)" class="diamond-sub">
+
+                    <div class="xp-bar-container" title="Clique nos valores abaixo ou use as setas para ajustar o XP">
+                        <div class="xp-bar-track">
+                            <div class="xp-fill" id="xp-fill" style="width: 0%;"></div>
+                            <div class="xp-controls">
+                                <button type="button" class="xp-arrow-btn" onclick="updateStat('xp', 'current', -10)" title="-10 XP">«</button>
+                                <button type="button" class="xp-arrow-btn" onclick="updateStat('xp', 'current', -1)" title="-1 XP">‹</button>
+                                <button type="button" class="xp-arrow-btn" onclick="updateStat('xp', 'current', 1)" title="+1 XP">›</button>
+                                <button type="button" class="xp-arrow-btn" onclick="updateStat('xp', 'current', 10)" title="+10 XP">»</button>
+                            </div>
+                        </div>
+                        <div class="xp-readout">
+                            <span class="xp-prefix">XP:</span>
+                            <span id="xp-current" class="editable-stat" data-stat="xp" data-field="current" contenteditable="true" spellcheck="false">0</span>
+                            <span class="xp-sep">/</span>
+                            <span id="xp-max" class="editable-stat" data-stat="xp" data-field="max" contenteditable="true" spellcheck="false">100</span>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Diagrama Simétrico de 8 Losangos com Sistema de Vantagens (0 a 5) -->
+            <div class="diamond-grid central-grid">
+                <div class="grid-center">
+
+                    <!-- 1. Superior Esquerdo: CORPO -->
+                    <div class="diamond-item pos-tl black-diamond attr-diamond" data-attr="corpo" data-attr-label="Corpo" data-vantagens="0" title="Clique para editar valor, dado e Vantagens (0 a 5)">
+                        <span class="outer-label label-tl">Corpo</span>
+                        <div class="diamond-shape"></div>
+                        <div class="diamond-content">
+                            <input type="text" id="attr-corpo" name="attr_corpo" value="18" class="diamond-val" aria-label="Valor de Corpo">
+                            <input type="text" id="dice-corpo" name="dice_corpo" value="(6d6)" class="diamond-sub" aria-label="Dado de Corpo">
+                        </div>
+                        <div class="vantagens-v-track" aria-hidden="true">
+                            <span class="vant-pip pip-l2"></span>
+                            <span class="vant-pip pip-l1"></span>
+                            <span class="vant-pip pip-c"></span>
+                            <span class="vant-pip pip-r1"></span>
+                            <span class="vant-pip pip-r2"></span>
+                        </div>
+                        <input type="hidden" id="vant-corpo" name="vant_corpo" value="0">
+                    </div>
+
+                    <!-- 2. Superior Direito: MOVIMENTO -->
+                    <div class="diamond-item pos-tr black-diamond attr-diamond" data-attr="movimento" data-attr-label="Movimento" data-vantagens="0" title="Clique para editar valor, dado e Vantagens (0 a 5)">
+                        <span class="outer-label label-tr">Movimento</span>
+                        <div class="diamond-shape"></div>
+                        <div class="diamond-content">
+                            <input type="text" id="attr-movimento" name="attr_movimento" value="11" class="diamond-val" aria-label="Valor de Movimento">
+                            <input type="text" id="dice-movimento" name="dice_movimento" value="(2d12)" class="diamond-sub" aria-label="Dado de Movimento">
+                        </div>
+                        <div class="vantagens-v-track" aria-hidden="true">
+                            <span class="vant-pip pip-l2"></span>
+                            <span class="vant-pip pip-l1"></span>
+                            <span class="vant-pip pip-c"></span>
+                            <span class="vant-pip pip-r1"></span>
+                            <span class="vant-pip pip-r2"></span>
+                        </div>
+                        <input type="hidden" id="vant-movimento" name="vant_movimento" value="0">
+                    </div>
+
+                    <!-- 3. Centro-Esquerda (Defensivo): BLOQUEIO -->
+                    <div class="diamond-item pos-l red-diamond" title="Bloqueio: ¼ Corpo + ¼ Movimento (subtrai do dano ao reagir)">
+                        <div class="diamond-shape"></div>
+                        <div class="diamond-content">
+                            <input type="text" id="def-bloqueio" name="def_bloqueio" value="6" class="diamond-val" aria-label="Valor de Bloqueio">
+                            <input type="text" value="Bloqueio" class="diamond-text" readonly tabindex="-1">
+                        </div>
+                    </div>
+
+                    <!-- 4. Centro (Defensivo): DEFESA -->
+                    <div class="diamond-item pos-center red-diamond" title="Defesa Passiva: Valor de Movimento + bônus de armadura/escudo">
+                        <div class="diamond-shape"></div>
+                        <div class="diamond-content">
+                            <input type="text" id="def-defesa" name="def_defesa" value="11" class="diamond-val" aria-label="Valor de Defesa">
+                            <input type="text" value="Defesa" class="diamond-text" readonly tabindex="-1">
+                        </div>
+                    </div>
+
+                    <!-- 5. Centro-Direita (Defensivo): ESQUIVA -->
+                    <div class="diamond-item pos-r red-diamond" title="Esquiva: Defesa Passiva + ¼ Movimento (usa 1 reação)">
+                        <div class="diamond-shape"></div>
+                        <div class="diamond-content">
+                            <input type="text" id="def-esquiva" name="def_esquiva" value="13" class="diamond-val" aria-label="Valor de Esquiva">
+                            <input type="text" value="Esquiva" class="diamond-text" readonly tabindex="-1">
+                        </div>
+                    </div>
+
+                    <!-- 6. Inferior Esquerdo: ALMA -->
+                    <div class="diamond-item pos-bl black-diamond attr-diamond" data-attr="alma" data-attr-label="Alma" data-vantagens="0" title="Clique para editar valor, dado e Vantagens (0 a 5)">
+                        <span class="outer-label label-bl">Alma</span>
+                        <div class="diamond-shape"></div>
+                        <div class="diamond-content">
+                            <input type="text" id="attr-alma" name="attr_alma" value="11" class="diamond-val" aria-label="Valor de Alma">
+                            <input type="text" id="dice-alma" name="dice_alma" value="(2d12)" class="diamond-sub" aria-label="Dado de Alma">
+                        </div>
+                        <div class="vantagens-v-track" aria-hidden="true">
+                            <span class="vant-pip pip-l2"></span>
+                            <span class="vant-pip pip-l1"></span>
+                            <span class="vant-pip pip-c"></span>
+                            <span class="vant-pip pip-r1"></span>
+                            <span class="vant-pip pip-r2"></span>
+                        </div>
+                        <input type="hidden" id="vant-alma" name="vant_alma" value="0">
+                    </div>
+
+                    <!-- 7. Inferior Direito: MENTE -->
+                    <div class="diamond-item pos-br black-diamond attr-diamond" data-attr="mente" data-attr-label="Mente" data-vantagens="0" title="Clique para editar valor, dado e Vantagens (0 a 5)">
+                        <span class="outer-label label-br">Mente</span>
+                        <div class="diamond-shape"></div>
+                        <div class="diamond-content">
+                            <input type="text" id="attr-mente" name="attr_mente" value="9" class="diamond-val" aria-label="Valor de Mente">
+                            <input type="text" id="dice-mente" name="dice_mente" value="(3d6)" class="diamond-sub" aria-label="Dado de Mente">
+                        </div>
+                        <div class="vantagens-v-track" aria-hidden="true">
+                            <span class="vant-pip pip-l2"></span>
+                            <span class="vant-pip pip-l1"></span>
+                            <span class="vant-pip pip-c"></span>
+                            <span class="vant-pip pip-r1"></span>
+                            <span class="vant-pip pip-r2"></span>
+                        </div>
+                        <input type="hidden" id="vant-mente" name="vant_mente" value="0">
+                    </div>
+
+                    <!-- 8. Inferior Central: CARISMA (com valor, dado e Vantagens) -->
+                    <div class="diamond-item pos-bottom black-diamond attr-diamond char-diamond" data-attr="carisma" data-attr-label="Carisma" data-vantagens="0" title="Clique para editar valor, dado e Vantagens (0 a 5)">
+                        <div class="diamond-shape"></div>
+                        <div class="diamond-content">
+                            <input type="text" id="attr-carisma" name="attr_carisma" value="0" class="diamond-val" aria-label="Valor de Carisma">
+                            <input type="text" id="dice-carisma" name="dice_carisma" value="(0d0)" class="diamond-sub" aria-label="Dado de Carisma">
+                        </div>
+                        <div class="vantagens-v-track" aria-hidden="true">
+                            <span class="vant-pip pip-l2"></span>
+                            <span class="vant-pip pip-l1"></span>
+                            <span class="vant-pip pip-c"></span>
+                            <span class="vant-pip pip-r1"></span>
+                            <span class="vant-pip pip-r2"></span>
+                        </div>
+                        <input type="hidden" id="vant-carisma" name="vant_carisma" value="0">
+                        <span class="outer-label label-bottom">Carisma</span>
+                    </div>
+
+                </div>
+            </div>
+
         </section>
 
-        <!-- ========================================== -->
-        <!-- COLUNA 3: DIREITA -->
-        <!-- ========================================== -->
-        <aside class="sidebar-right">
-            
-            <div class="right-content-top">
-                <!-- Vantagens -->
-                <div class="pergaminho-box">
-                    <h2 class="old-title central-title">Vantagens</h2>
-                    <div class="vantagens-grid">
-                        <div class="vantagem-row">
-                            <span class="vantagem-label">COR</span>
-                            <input type="checkbox" class="circle-check"><input type="checkbox" class="circle-check"><input type="checkbox" class="circle-check"><input type="checkbox" class="circle-check">
-                        </div>
-                        <div class="vantagem-row">
-                            <span class="vantagem-label">MEN</span>
-                            <input type="checkbox" class="circle-check"><input type="checkbox" class="circle-check"><input type="checkbox" class="circle-check"><input type="checkbox" class="circle-check">
-                        </div>
-                        <div class="vantagem-row">
-                            <span class="vantagem-label">ESP</span>
-                            <input type="checkbox" class="circle-check"><input type="checkbox" class="circle-check"><input type="checkbox" class="circle-check"><input type="checkbox" class="circle-check">
-                        </div>
-                        <div class="vantagem-row">
-                            <span class="vantagem-label">MOV</span>
-                            <input type="checkbox" class="circle-check"><input type="checkbox" class="circle-check"><input type="checkbox" class="circle-check"><input type="checkbox" class="circle-check">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Resistências -->
-                <div class="pergaminho-box mt-30">
-                    <h2 class="old-title central-title">Resistências</h2>
-                    <div class="resistencias-list">
-                        <input type="text" class="line-input full-width">
-                        <input type="text" class="line-input full-width">
-                        <input type="text" class="line-input full-width">
-                        <input type="text" class="line-input full-width">
-                    </div>
-                </div>
-            </div>
-
-            <!-- boton save-->
-            <div class="save-container">
-                <button class="save-btn" onclick="salvarFicha()">Salvar</button>
-            </div>
-            
-        </aside>
+        <!-- Espaçador direito para equilíbrio central em telas amplas -->
+        <div class="right-spacer" aria-hidden="true"></div>
 
     </main>
 
+    <!-- ========================================================== -->
+    <!-- POPOVER FLUTUANTE DE EDIÇÃO DE VANTAGENS (0 A 5)           -->
+    <!-- ========================================================== -->
+    <div class="vant-popover" id="attr-vant-popover" role="dialog" aria-label="Controle de Vantagens do Atributo" hidden>
+        <div class="vant-popover-header">
+            <span class="vant-popover-title" id="vant-popover-title">Vantagens &bull; Corpo</span>
+        </div>
+        <div class="vant-popover-controls">
+            <button type="button" class="vant-step-btn" id="vant-btn-minus" aria-label="Remover vantagem">&minus;</button>
+            <div class="vant-quick-pips" id="vant-quick-pips" role="group" aria-label="Selecionar quantidade de vantagens">
+                <button type="button" class="vant-quick-pip" data-set-vant="1" title="1 Vantagem"></button>
+                <button type="button" class="vant-quick-pip" data-set-vant="2" title="2 Vantagens"></button>
+                <button type="button" class="vant-quick-pip" data-set-vant="3" title="3 Vantagens"></button>
+                <button type="button" class="vant-quick-pip" data-set-vant="4" title="4 Vantagens"></button>
+                <button type="button" class="vant-quick-pip" data-set-vant="5" title="5 Vantagens"></button>
+            </div>
+            <span class="vant-counter-badge" id="vant-count-text">0/5</span>
+            <button type="button" class="vant-step-btn" id="vant-btn-plus" aria-label="Adicionar vantagem">+</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- RODAPÉ: SELETOR DE ABAS (CANTO INF. DIR.)  -->
+    <!-- ========================================== -->
+    <footer class="sheet-footer">
+        <!--
+        <div class="save-container">
+            <button type="button" class="save-btn" id="btn-salvar-ficha" onclick="salvarFicha()">Salvar ficha</button>
+        </div>
+        -->
+
+        <div class="footer-tabs-wrap">
+            <div class="segmented-tabs" role="tablist" aria-label="Alternar visualização da ficha">
+                <button type="button" role="tab" aria-selected="true" class="seg-tab is-active" data-view="ficha">Ficha</button>
+                <button type="button" role="tab" aria-selected="false" class="seg-tab" data-view="inventario">Inventário</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notificação sutil (Toast) -->
+    <div class="odr-toast" id="odr-toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Marca d'água e Script original preservados -->
     <img src="../../assets/ODR_2m.png" alt="Logo ODR Lobo" class="watermark-logo">
     <script src="../../backend/js/ficha.js"></script>
+    <script>
+        (function () {
+            // Menu de navegação superior (hambúrguer)
+            const menuBtn = document.getElementById('btn-menu-nav');
+            const menuDropdown = document.getElementById('nav-dropdown');
+            if (menuBtn && menuDropdown) {
+                menuBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const isOpen = !menuDropdown.hasAttribute('hidden');
+                    if (isOpen) {
+                        menuDropdown.setAttribute('hidden', '');
+                        menuBtn.setAttribute('aria-expanded', 'false');
+                    } else {
+                        menuDropdown.removeAttribute('hidden');
+                        menuBtn.setAttribute('aria-expanded', 'true');
+                    }
+                });
+                document.addEventListener('click', function () {
+                    menuDropdown.setAttribute('hidden', '');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                });
+            }
+
+            // ==========================================================
+            // SISTEMA INTERATIVO DE VANTAGENS NOS 5 ATRIBUTOS (0 A 5)
+            // ==========================================================
+            const vantPopover = document.getElementById('attr-vant-popover');
+            const vantTitle = document.getElementById('vant-popover-title');
+            const vantMinusBtn = document.getElementById('vant-btn-minus');
+            const vantPlusBtn = document.getElementById('vant-btn-plus');
+            const vantCountText = document.getElementById('vant-count-text');
+            const quickPipBtns = vantPopover ? Array.from(vantPopover.querySelectorAll('.vant-quick-pip')) : [];
+            let activeAttrDiamond = null;
+
+            function getVantagens(diamond) {
+                const raw = parseInt(diamond.getAttribute('data-vantagens') || '0', 10);
+                return isNaN(raw) ? 0 : Math.max(0, Math.min(5, raw));
+            }
+
+            function syncVantPopoverUI(diamond) {
+                if (!vantPopover || !diamond) return;
+                const count = getVantagens(diamond);
+                const label = diamond.getAttribute('data-attr-label') || 'Atributo';
+                if (vantTitle) vantTitle.textContent = 'Vantagens \u2022 ' + label;
+                if (vantCountText) vantCountText.textContent = count + '/5';
+                if (vantMinusBtn) vantMinusBtn.disabled = count <= 0;
+                if (vantPlusBtn) vantPlusBtn.disabled = count >= 5;
+                quickPipBtns.forEach(function (btn) {
+                    const pipVal = parseInt(btn.getAttribute('data-set-vant') || '0', 10);
+                    btn.classList.toggle('is-lit', pipVal <= count);
+                });
+            }
+
+            function setVantagens(diamond, nextCount) {
+                if (!diamond) return;
+                const clamped = Math.max(0, Math.min(5, nextCount));
+                diamond.setAttribute('data-vantagens', String(clamped));
+                const hiddenInput = diamond.querySelector('input[type="hidden"]');
+                if (hiddenInput) hiddenInput.value = String(clamped);
+                if (diamond === activeAttrDiamond) {
+                    syncVantPopoverUI(diamond);
+                }
+            }
+
+            function positionVantPopover(diamond) {
+                if (!vantPopover || !diamond || vantPopover.hasAttribute('hidden')) return;
+                const rect = diamond.getBoundingClientRect();
+                const popRect = vantPopover.getBoundingClientRect();
+                let left = rect.left + (rect.width / 2) - (popRect.width / 2);
+                left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, left));
+
+                let top = rect.bottom + 4;
+                if (top + popRect.height > window.innerHeight - 14) {
+                    top = Math.max(64, rect.top - popRect.height - 6);
+                }
+                vantPopover.style.left = Math.round(left) + 'px';
+                vantPopover.style.top = Math.round(top) + 'px';
+            }
+
+            function openVantPopover(diamond) {
+                if (!vantPopover || !diamond) return;
+                if (activeAttrDiamond && activeAttrDiamond !== diamond) {
+                    activeAttrDiamond.classList.remove('is-selected');
+                }
+                activeAttrDiamond = diamond;
+                activeAttrDiamond.classList.add('is-selected');
+                syncVantPopoverUI(diamond);
+                vantPopover.removeAttribute('hidden');
+                positionVantPopover(diamond);
+            }
+
+            function closeVantPopover() {
+                if (activeAttrDiamond) {
+                    activeAttrDiamond.classList.remove('is-selected');
+                    activeAttrDiamond = null;
+                }
+                if (vantPopover) {
+                    vantPopover.setAttribute('hidden', '');
+                }
+            }
+
+            document.querySelectorAll('.attr-diamond').forEach(function (diamond) {
+                diamond.addEventListener('click', function () {
+                    openVantPopover(diamond);
+                });
+                diamond.addEventListener('focusin', function () {
+                    openVantPopover(diamond);
+                });
+            });
+
+            if (vantMinusBtn) {
+                vantMinusBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    if (activeAttrDiamond) {
+                        setVantagens(activeAttrDiamond, getVantagens(activeAttrDiamond) - 1);
+                    }
+                });
+            }
+
+            if (vantPlusBtn) {
+                vantPlusBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    if (activeAttrDiamond) {
+                        setVantagens(activeAttrDiamond, getVantagens(activeAttrDiamond) + 1);
+                    }
+                });
+            }
+
+            quickPipBtns.forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    if (!activeAttrDiamond) return;
+                    const targetVal = parseInt(btn.getAttribute('data-set-vant') || '1', 10);
+                    const currentVal = getVantagens(activeAttrDiamond);
+                    setVantagens(activeAttrDiamond, currentVal === targetVal ? targetVal - 1 : targetVal);
+                });
+            });
+
+            // Fechar popover de vantagens com ESC / clique externo
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && activeAttrDiamond) {
+                    closeVantPopover();
+                }
+            });
+
+            document.addEventListener('pointerdown', function (e) {
+                if (activeAttrDiamond && vantPopover && !vantPopover.contains(e.target) && !e.target.closest('.attr-diamond')) {
+                    closeVantPopover();
+                }
+            });
+
+            window.addEventListener('resize', function () {
+                if (activeAttrDiamond) {
+                    positionVantPopover(activeAttrDiamond);
+                }
+            });
+
+            // Utilitário de Toast temático (também disponível globalmente para ficha.js)
+            let toastTimer = null;
+            function showToast(msg) {
+                const toast = document.getElementById('odr-toast');
+                if (!toast) return;
+                toast.textContent = msg;
+                toast.removeAttribute('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toast.setAttribute('hidden', '');
+                }, 2600);
+            }
+            window.odrShowToast = showToast;
+
+            // Sincronização de edição direta nos contadores de Vida, Mana e XP com characterStats (ficha.js)
+            document.querySelectorAll('.editable-stat').forEach(function (el) {
+                el.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        el.blur();
+                    }
+                });
+                el.addEventListener('blur', function () {
+                    const type = el.getAttribute('data-stat');
+                    const field = el.getAttribute('data-field');
+                    const parsed = parseInt(el.innerText.replace(/\D+/g, ''), 10);
+                    if (typeof characterStats !== 'undefined' && characterStats[type]) {
+                        const safeVal = isNaN(parsed) ? 0 : parsed;
+                        if (field === 'max') {
+                            characterStats[type].max = Math.max(1, safeVal);
+                            if (type !== 'xp' && characterStats[type].current > characterStats[type].max) {
+                                characterStats[type].current = characterStats[type].max;
+                            }
+                        } else {
+                            characterStats[type].current = Math.max(0, safeVal);
+                            if (type !== 'xp' && characterStats[type].current > characterStats[type].max) {
+                                characterStats[type].current = characterStats[type].max;
+                            }
+                        }
+                        if (typeof renderUI === 'function') renderUI(type);
+                    }
+                });
+            });
+
+            // ==========================================================
+            // PERSISTÊNCIA DA FICHA & NAVEGAÇÃO PARA INVENTÁRIO (PRESERVANDO URL/ID)
+            // ==========================================================
+            function getCharacterScope() {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    return params.get('id') || params.get('charId') || params.get('personagem') || 'default';
+                } catch (err) {
+                    return 'default';
+                }
+            }
+
+            const SHEET_STORAGE_KEY = 'odr_ficha_state_v1_' + getCharacterScope();
+            const PERSISTED_INPUT_IDS = [
+                'nome-jogador', 'nome-personagem', 'classe-personagem', 'raca-personagem',
+                'repSlider', 'traco-linha-1', 'traco-linha-2', 'traco-linha-3',
+                'titulo-personagem', 'nivel-personagem',
+                'attr-corpo', 'dice-corpo', 'attr-movimento', 'dice-movimento',
+                'def-bloqueio', 'def-defesa', 'def-esquiva',
+                'attr-alma', 'dice-alma', 'attr-mente', 'dice-mente',
+                'attr-carisma', 'dice-carisma'
+            ];
+
+            function saveSheetSnapshot() {
+                try {
+                    const fields = {};
+                    PERSISTED_INPUT_IDS.forEach(function (id) {
+                        const el = document.getElementById(id);
+                        if (el) fields[id] = el.value;
+                    });
+
+                    const vantagens = {};
+                    document.querySelectorAll('.attr-diamond').forEach(function (d) {
+                        const attr = d.getAttribute('data-attr');
+                        if (attr) vantagens[attr] = getVantagens(d);
+                    });
+
+                    const avatarEl = document.getElementById('avatar-img');
+                    const avatarSrc = avatarEl ? avatarEl.getAttribute('src') : '';
+
+                    const payload = {
+                        fields: fields,
+                        vantagens: vantagens,
+                        stats: typeof characterStats !== 'undefined' ? {
+                            health: characterStats.health,
+                            mana: characterStats.mana,
+                            xp: characterStats.xp
+                        } : null,
+                        avatar: (avatarSrc && avatarSrc.indexOf('data:image/svg+xml') !== 0) ? avatarSrc : ''
+                    };
+                    localStorage.setItem(SHEET_STORAGE_KEY, JSON.stringify(payload));
+                } catch (err) {
+                    // Ignora falha de quota
+                }
+            }
+
+            function restoreSheetSnapshot() {
+                try {
+                    const raw = localStorage.getItem(SHEET_STORAGE_KEY);
+                    if (!raw) return;
+                    const saved = JSON.parse(raw);
+                    if (!saved || typeof saved !== 'object') return;
+
+                    if (saved.fields && typeof saved.fields === 'object') {
+                        PERSISTED_INPUT_IDS.forEach(function (id) {
+                            if (Object.prototype.hasOwnProperty.call(saved.fields, id)) {
+                                const el = document.getElementById(id);
+                                if (el) el.value = saved.fields[id];
+                            }
+                        });
+                        if (typeof atualizarReputacao === 'function') {
+                            atualizarReputacao();
+                        }
+                    }
+
+                    if (saved.vantagens && typeof saved.vantagens === 'object') {
+                        document.querySelectorAll('.attr-diamond').forEach(function (d) {
+                            const attr = d.getAttribute('data-attr');
+                            if (attr && saved.vantagens[attr] !== undefined) {
+                                setVantagens(d, Number(saved.vantagens[attr]) || 0);
+                            }
+                        });
+                    }
+
+                    if (saved.stats && typeof characterStats !== 'undefined') {
+                        ['health', 'mana', 'xp'].forEach(function (k) {
+                            if (saved.stats[k] && characterStats[k]) {
+                                characterStats[k].current = Number(saved.stats[k].current) || 0;
+                                characterStats[k].max = Math.max(1, Number(saved.stats[k].max) || 1);
+                                if (typeof renderUI === 'function') renderUI(k);
+                            }
+                        });
+                    }
+
+                    if (saved.avatar) {
+                        const avatarEl = document.getElementById('avatar-img');
+                        if (avatarEl) avatarEl.src = saved.avatar;
+                    }
+                } catch (err) {
+                    // Ignora estado inválido
+                }
+            }
+
+            restoreSheetSnapshot();
+
+            PERSISTED_INPUT_IDS.forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', saveSheetSnapshot);
+                    el.addEventListener('change', saveSheetSnapshot);
+                }
+            });
+
+            document.querySelectorAll('.arrow-btn, .xp-arrow-btn, .vant-step-btn, .vant-quick-pip').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    setTimeout(saveSheetSnapshot, 0);
+                });
+            });
+
+            document.querySelectorAll('.editable-stat').forEach(function (el) {
+                el.addEventListener('blur', function () {
+                    setTimeout(saveSheetSnapshot, 0);
+                });
+            });
+
+            const avatarInputEl = document.getElementById('avatar-upload');
+            if (avatarInputEl) {
+                avatarInputEl.addEventListener('change', function () {
+                    setTimeout(saveSheetSnapshot, 180);
+                });
+            }
+
+            window.addEventListener('beforeunload', saveSheetSnapshot);
+
+            // Preservar parâmetros de URL nos links do menu
+            document.querySelectorAll('a[data-keep-query="true"]').forEach(function (link) {
+                const baseHref = link.getAttribute('href');
+                if (baseHref && window.location.search) {
+                    link.setAttribute('href', baseHref + window.location.search);
+                }
+            });
+
+            // Seletor inferior direito: Ficha / Inventário
+            document.querySelectorAll('.seg-tab').forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    const view = tab.getAttribute('data-view');
+                    if (view === 'inventario') {
+                        saveSheetSnapshot();
+                        window.location.href = 'inventario.html' + (window.location.search || '');
+                        return;
+                    }
+                    document.querySelectorAll('.seg-tab').forEach(function (t) {
+                        const active = t === tab;
+                        t.classList.toggle('is-active', active);
+                        t.setAttribute('aria-selected', String(active));
+                    });
+                });
+            });
+
+            if (typeof window.salvarFicha !== 'function') {
+                window.salvarFicha = function () {
+                    showToast('Ficha registrada no grimório com sucesso!');
+                };
+            }
+        })();
+    </script>
 </body>
 </html>

@@ -1,0 +1,127 @@
+/* ==========================================================================
+   ODR FORGE — TEMA GLOBAL OFICIAL (theme.css)
+   Fonte única de verdade para Paleta de Cores e Tipografia em todas as telas.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Eagle+Lake&family=Uncial+Antiqua&display=swap');
+
+:root {
+    /* ----------------------------------------------------------------------
+       1. CORES MANANCIAIS
+       ---------------------------------------------------------------------- */
+    --color-manancial-red: #D70003;
+    --color-manancial-gold: #F3A93F;
+    --color-manancial-black: #000000;
+    --color-manancial-silver: #A7AFBC;
+
+    /* ----------------------------------------------------------------------
+       2. FUNDOS, PERGAMINHOS E BARRAS
+       ---------------------------------------------------------------------- */
+    --color-brown-dark: #4A3012;       /* Marrom escuro */
+    --color-brown-mid: #906D43;        /* Marrom médio */
+    --color-parchment-main: #C2A986;   /* Pergaminho médio (fundo principal) */
+    --color-parchment-dark: #947147;   /* Pergaminho escuro / bordas */
+    --color-parchment-light: #EBE1D8;  /* Pergaminho claro (cards / guia rápido) */
+
+    /* ----------------------------------------------------------------------
+       3. ACRÉSCIMOS (DESTAQUES, ÍCONES, BARRAS E DEGRADÊS)
+       ---------------------------------------------------------------------- */
+    --color-crimson: #A51A1C;          /* Vermelho carmesim */
+    --color-wine-dark: #630101;        /* Vinho escuro */
+    --color-gold: #F3A93F;             /* Dourado destaque */
+    --color-amber-dark: #DD8818;       /* Âmbar escuro */
+    --color-beige-gold: #D8C89A;       /* Bege dourado claro */
+    --color-silver: #A7AFBC;           /* Prata (Mana) */
+    --color-black: #000000;            /* Preto */
+
+    /* ----------------------------------------------------------------------
+       4. TEXTOS
+       ---------------------------------------------------------------------- */
+    --color-text-primary: #282423;     /* Texto primário */
+    --color-text-secondary: #A7AFBC;   /* Texto secundário / sobre escuro */
+    --color-text-contrast: #EBE1D8;    /* Alto contraste em números / sobre escuro */
+    --color-text-tertiary: #3A2207;    /* Texto terciário / sobre pergaminho */
+
+    /* ----------------------------------------------------------------------
+       5. TIPOGRAFIA OFICIAL
+       ---------------------------------------------------------------------- */
+    --font-title: 'Uncial Antiqua', serif;
+    --font-text: 'Eagle Lake', cursive;
+
+    /* ----------------------------------------------------------------------
+       6. TOKENS SEMÂNTICOS COMPARTILHADOS PELOS COMPONENTES DO SISTEMA
+       ---------------------------------------------------------------------- */
+    /* Superfícies de Pergaminho */
+    --odr-parchment-base: var(--color-parchment-main);
+    --odr-parchment-mid: var(--color-parchment-dark);
+    --odr-parchment-dark: var(--color-brown-mid);
+    --odr-parchment-light: var(--color-beige-gold);
+    --odr-parchment-tag: var(--color-parchment-light);
+    --odr-parchment-card: var(--color-parchment-light);
+    --odr-parchment-ribbon: var(--color-parchment-light);
+    --odr-parchment-ribbon-focus: #f4ede6;
+    --odr-frame-cream: var(--color-parchment-light);
+
+    /* Degradê Global de Pergaminho Luminoso (Centro claro e vivo + vinheta suave) */
+    --odr-bg-parchment-base: #d4c098;
+    --odr-bg-parchment-gradient:
+        radial-gradient(ellipse 78% 74% at 50% 45%,
+            rgba(235, 225, 216, 0.82) 0%,
+            rgba(216, 200, 154, 0.62) 44%,
+            rgba(194, 169, 134, 0.28) 76%,
+            rgba(148, 113, 71, 0.16) 92%,
+            rgba(74, 48, 18, 0.12) 100%),
+        linear-gradient(180deg,
+            var(--color-beige-gold) 0%,
+            #cfb992 48%,
+            var(--color-parchment-main) 88%,
+            #b89c76 100%);
+    --odr-paper-texture-opacity: 0.18;
+
+    /* Nanquim, Fundos Escuros e Marrons */
+    --odr-ink: var(--color-text-primary);
+    --odr-charcoal: var(--color-black);
+    --odr-graphite: var(--color-text-primary);
+    --odr-brown-dark: var(--color-brown-dark);
+    --odr-brown-label: var(--color-text-tertiary);
+    --odr-brown-muted: var(--color-brown-dark);
+    --odr-ink-placeholder: rgba(58, 34, 7, 0.56);
+
+    /* Madeira / Bronze dos Cards e Botões */
+    --odr-wood-top: var(--color-brown-mid);
+    --odr-wood-mid: var(--color-brown-dark);
+    --odr-wood-deep: var(--color-text-tertiary);
+    --odr-card-dark-top: var(--color-black);
+    --odr-card-bronze-mid: var(--color-text-tertiary);
+    --odr-card-bronze-bot: var(--color-brown-dark);
+
+    /* Dourados e Chanfros */
+    --odr-gold-bright: var(--color-gold);
+    --odr-gold-primary: var(--color-gold);
+    --odr-gold-deep: var(--color-amber-dark);
+    --odr-gold-tan: var(--color-beige-gold);
+    --odr-gold-border: var(--color-gold);
+    --odr-bevel-light: var(--color-parchment-light);
+    --odr-bevel-mid: var(--color-beige-gold);
+    --odr-bevel-shadow: var(--color-parchment-dark);
+    --odr-bevel-deep: var(--color-brown-dark);
+
+    /* Vermelhos (Vida, Defesas, Reputação e Destaques) */
+    --odr-crimson-bright: var(--color-manancial-red);
+    --odr-crimson-base: var(--color-crimson);
+    --odr-crimson-deep: var(--color-wine-dark);
+    --odr-ribbon-red: var(--color-manancial-red);
+
+    /* Prata (Mana) */
+    --odr-mana-highlight: var(--color-parchment-light);
+    --odr-mana-light: #cfd5de;
+    --odr-mana-base: var(--color-silver);
+    --odr-mana-deep: #7d8694;
+
+    /* Mapeamento Tipográfico Global */
+    --font-gothic: var(--font-title);
+    --font-medieval: var(--font-title);
+    --font-medieval-deco: var(--font-title);
+    --font-values: var(--font-text);
+    --font-body: var(--font-text);
+}

@@ -1,52 +1,12 @@
 /* ==========================================================================
    ODR FORGE — INVENTÁRIO DO PERSONAGEM (inventario.css)
-   Identidade Visual: 100% Padronizada com a Ficha (Pergaminho Medieval & Bronze)
+   Paleta de Cores e Tipografia Oficiais herdadas de theme.css
    ========================================================================== */
 
 :root {
-    /* Paleta — Pergaminho & Superfícies (Idêntica a ficha.css) */
-    --odr-parchment-light: #d7be93;
-    --odr-parchment-base: #c9ac7e;
-    --odr-parchment-mid: #be9e6e;
-    --odr-parchment-dark: #b08d5b;
-    --odr-parchment-tag: #e2d1b0;
-    --odr-parchment-card: #d9c39a;
-
-    /* Paleta — Nanquim, Carvão & Bronze Escuro */
-    --odr-ink: #1a1512;
-    --odr-charcoal: #1a1817;
-    --odr-graphite: #252220;
-    --odr-brown-dark: #3b2613;
-    --odr-brown-label: #4a2f16;
-    --odr-brown-muted: #5b4028;
-    --odr-ink-placeholder: rgba(58, 37, 18, 0.5);
-
-    /* Paleta — Ouro / Âmbar / Bronze dos Cards */
-    --odr-gold-bright: #f8c65c;
-    --odr-gold-primary: #f2a93b;
-    --odr-gold-deep: #d98818;
-    --odr-gold-tan: #d6b074;
-    --odr-gold-border: #deb15d;
-    --odr-card-dark-top: #1f1812;
-    --odr-card-bronze-mid: #3b2715;
-    --odr-card-bronze-bot: #5a3a18;
-
-    /* Status / Alertas */
-    --odr-crimson-bright: #b82525;
-    --odr-crimson-base: #8b1e1e;
-    --odr-crimson-deep: #5c1010;
-
-    /* Tipografia Medieval Padronizada */
-    --font-gothic: 'UnifrakturMaguntia', 'Grenze Gotisch', serif;
-    --font-medieval: 'MedievalSharp', 'Cinzel Decorative', serif;
-    --font-medieval-deco: 'Cinzel Decorative', 'MedievalSharp', serif;
-    --font-values: 'Almendra', 'IM Fell English', Georgia, serif;
-    --font-body: 'IM Fell English', 'Almendra', Georgia, serif;
-
-    /* Dimensões & Sombras */
     --navbar-height: 56px;
-    --shadow-ink-sm: 0 2px 6px rgba(15, 10, 6, 0.34);
-    --shadow-ink-md: 0 6px 18px rgba(15, 10, 6, 0.48);
+    --shadow-ink-sm: 0 2px 6px rgba(0, 0, 0, 0.36);
+    --shadow-ink-md: 0 6px 18px rgba(0, 0, 0, 0.5);
 }
 
 .sr-only {
@@ -65,12 +25,10 @@
    FUNDO DE PERGAMINHO ENVELHECIDO (IDÊNTICO À FICHA)
    ========================================================================== */
 body.odr-inv-body {
-    background-color: var(--odr-parchment-base);
-    background-image:
-        radial-gradient(ellipse at 50% 44%, rgba(230, 209, 173, 0.45) 0%, rgba(201, 172, 126, 0.12) 60%, rgba(114, 84, 46, 0.42) 100%),
-        linear-gradient(180deg, var(--odr-parchment-base) 0%, var(--odr-parchment-mid) 82%, #ab8755 100%);
-    color: var(--odr-ink);
-    font-family: var(--font-values);
+    background-color: var(--odr-bg-parchment-base, var(--color-beige-gold));
+    background-image: var(--odr-bg-parchment-gradient);
+    color: var(--color-text-primary);
+    font-family: var(--font-text);
     height: 100vh;
     max-height: 100vh;
     display: flex;
@@ -83,26 +41,9 @@ body.odr-inv-body::before {
     background-image: url('../../assets/paperfundo.png');
     background-size: cover;
     background-position: center;
-    opacity: 0.35;
+    opacity: var(--odr-paper-texture-opacity, 0.18);
     mix-blend-mode: multiply;
     pointer-events: none;
-}
-
-.parchment-decor {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-}
-
-.parchment-cracks {
-    position: absolute;
-    top: var(--navbar-height);
-    right: 0;
-    height: calc(100vh - var(--navbar-height));
-    width: min(50vw, 720px);
-    opacity: 0.9;
 }
 
 .watermark-logo {
@@ -265,12 +206,12 @@ body.odr-inv-body::before {
 }
 
 .username {
-    font-family: var(--font-medieval);
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
+    font-family: var(--font-title);
+    font-size: 15.5px;
+    font-weight: 400;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
-    color: #ecd7ad;
+    color: var(--color-beige-gold);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
 }
 
@@ -292,13 +233,13 @@ body.odr-inv-body::before {
 }
 
 .inv-heading-label {
-    font-family: var(--font-values);
-    font-size: clamp(27px, 3.4vh, 36px);
-    font-weight: 700;
-    color: var(--odr-brown-label);
+    font-family: var(--font-title);
+    font-size: clamp(20px, 2.6vh, 27px);
+    font-weight: 400;
+    color: var(--color-text-tertiary);
     letter-spacing: 0.4px;
-    line-height: 1.05;
-    text-shadow: 0 1px 0 rgba(255, 243, 214, 0.42);
+    line-height: 1.15;
+    text-shadow: 0 1px 0 rgba(235, 225, 216, 0.45);
     user-select: none;
     white-space: nowrap;
 }
@@ -329,18 +270,18 @@ body.odr-inv-body::before {
     align-items: center;
     border-radius: 8px;
     padding: 2px;
-    background: linear-gradient(180deg, #e7c27d 0%, #c4913c 100%);
+    background: linear-gradient(180deg, var(--color-gold) 0%, var(--color-amber-dark) 100%);
     box-shadow:
-        0 0 0 1px rgba(95, 58, 14, 0.35),
-        0 3px 9px rgba(45, 26, 8, 0.22),
-        0 0 12px rgba(232, 182, 92, 0.32);
+        0 0 0 1px rgba(74, 48, 18, 0.4),
+        0 3px 9px rgba(40, 36, 35, 0.24),
+        0 0 12px rgba(243, 169, 63, 0.34);
     transition: box-shadow 0.2s ease, transform 0.15s ease;
 }
 
 .coins-box-frame:focus-within {
     box-shadow:
-        0 0 0 2px var(--odr-ink),
-        0 0 16px rgba(248, 198, 92, 0.55);
+        0 0 0 2px var(--color-text-primary),
+        0 0 16px rgba(243, 169, 63, 0.58);
     transform: translateY(-1px);
 }
 
@@ -348,13 +289,13 @@ body.odr-inv-body::before {
     width: 108px;
     height: 46px;
     padding: 4px 12px;
-    border: 1.5px solid rgba(255, 242, 208, 0.65);
+    border: 1.5px solid rgba(235, 225, 216, 0.7);
     border-radius: 6px;
-    background: linear-gradient(180deg, #dfC496 0%, #cca973 100%);
-    color: var(--odr-brown-label);
-    font-family: var(--font-values);
-    font-size: 24px;
-    font-weight: 700;
+    background: linear-gradient(180deg, var(--color-beige-gold) 0%, var(--color-parchment-main) 100%);
+    color: var(--color-text-tertiary);
+    font-family: var(--font-text);
+    font-size: 18px;
+    font-weight: 400;
     text-align: center;
     outline: none;
     appearance: textfield;
@@ -379,34 +320,34 @@ body.odr-inv-body::before {
     height: 48px;
     padding: 0 10px;
     border-radius: 6px;
-    border: 2.2px solid var(--odr-brown-dark);
-    background: linear-gradient(180deg, #cbb083 0%, #b89865 100%);
+    border: 2.2px solid var(--color-brown-dark);
+    background: linear-gradient(180deg, var(--color-beige-gold) 0%, var(--color-parchment-main) 100%);
     box-shadow:
-        inset 0 1px 0 rgba(255, 245, 222, 0.45),
-        0 2px 5px rgba(28, 18, 8, 0.22);
+        inset 0 1px 0 rgba(235, 225, 216, 0.55),
+        0 2px 5px rgba(40, 36, 35, 0.22);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--font-values);
-    font-size: 23px;
-    font-weight: 700;
-    color: var(--odr-brown-dark);
+    font-family: var(--font-text);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--color-text-tertiary);
     transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .load-square.is-overloaded {
-    background: linear-gradient(180deg, #a62626 0%, #731515 100%);
-    border-color: var(--odr-ink);
-    color: #fff6e8;
-    box-shadow: 0 0 10px rgba(166, 38, 38, 0.45);
+    background: linear-gradient(180deg, var(--color-manancial-red) 0%, var(--color-wine-dark) 100%);
+    border-color: var(--color-text-primary);
+    color: var(--color-parchment-light);
+    box-shadow: 0 0 10px rgba(215, 0, 3, 0.45);
 }
 
 .load-square.has-bag-bonus {
-    border-color: #8c5c16;
+    border-color: var(--color-brown-dark);
     box-shadow:
-        inset 0 1px 0 rgba(255, 247, 224, 0.6),
-        0 0 0 1.5px rgba(242, 169, 59, 0.45),
-        0 2px 5px rgba(28, 18, 8, 0.22);
+        inset 0 1px 0 rgba(235, 225, 216, 0.65),
+        0 0 0 1.5px var(--color-gold),
+        0 2px 5px rgba(40, 36, 35, 0.22);
 }
 
 .load-max-input {
@@ -414,9 +355,9 @@ body.odr-inv-body::before {
     border: none;
     background: transparent;
     color: inherit;
-    font-family: var(--font-values);
-    font-size: 23px;
-    font-weight: 700;
+    font-family: var(--font-text);
+    font-size: 18px;
+    font-weight: 400;
     text-align: center;
     outline: none;
     padding: 0;
@@ -482,10 +423,10 @@ body.odr-inv-body::before {
     width: 100%;
     border: none;
     background: transparent;
-    color: var(--odr-ink);
-    font-family: var(--font-values);
-    font-size: 20px;
-    font-weight: 700;
+    color: var(--color-text-primary);
+    font-family: var(--font-text);
+    font-size: 15.5px;
+    font-weight: 400;
     padding: 2px 10px 2px 4px;
     outline: none;
 }
@@ -493,8 +434,7 @@ body.odr-inv-body::before {
 .prof-line-input::placeholder {
     color: var(--odr-ink-placeholder);
     font-weight: 400;
-    font-style: italic;
-    font-size: 17.5px;
+    font-size: 13.5px;
 }
 
 /* Botões de Categoria ("Novo Item:") */
@@ -513,30 +453,30 @@ body.odr-inv-body::before {
 }
 
 .cat-btn {
-    padding: 8px 17px;
+    padding: 8px 15px;
     border-radius: 6px;
-    border: 2px solid var(--odr-brown-dark);
-    background: linear-gradient(180deg, #cdb284 0%, #b79764 100%);
-    color: var(--odr-brown-label);
-    font-family: var(--font-values);
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
+    border: 2px solid var(--color-brown-dark);
+    background: linear-gradient(180deg, var(--color-beige-gold) 0%, var(--color-parchment-main) 100%);
+    color: var(--color-text-tertiary);
+    font-family: var(--font-title);
+    font-size: 14.5px;
+    font-weight: 400;
+    letter-spacing: 0.4px;
     cursor: pointer;
     box-shadow:
-        inset 0 1px 0 rgba(255, 246, 222, 0.5),
-        0 2px 5px rgba(26, 17, 8, 0.22);
+        inset 0 1px 0 rgba(235, 225, 216, 0.55),
+        0 2px 5px rgba(40, 36, 35, 0.22);
     transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
 }
 
 .cat-btn:hover {
     transform: translateY(-1.5px);
-    border-color: var(--odr-ink);
-    background: linear-gradient(180deg, #e5ca98 0%, #cca567 100%);
-    color: var(--odr-ink);
+    border-color: var(--color-text-primary);
+    background: linear-gradient(180deg, var(--color-gold) 0%, var(--color-amber-dark) 100%);
+    color: var(--color-text-primary);
     box-shadow:
-        inset 0 1px 0 rgba(255, 250, 235, 0.7),
-        0 4px 10px rgba(26, 17, 8, 0.3);
+        inset 0 1px 0 rgba(235, 225, 216, 0.75),
+        0 4px 10px rgba(40, 36, 35, 0.32);
 }
 
 .cat-btn:active {
@@ -613,10 +553,10 @@ body.odr-inv-body::before {
 }
 
 .inv-empty-desc {
-    font-family: var(--font-body);
-    font-size: 16.5px;
-    line-height: 1.45;
-    color: var(--odr-brown-muted);
+    font-family: var(--font-text);
+    font-size: 14px;
+    line-height: 1.58;
+    color: var(--color-text-tertiary);
     margin: 0;
 }
 
@@ -638,15 +578,15 @@ body.odr-inv-body::before {
     position: relative;
     width: min(560px, 100%);
     background: linear-gradient(180deg,
-        var(--odr-card-dark-top) 0%,
-        var(--odr-card-bronze-mid) 50%,
-        var(--odr-card-bronze-bot) 100%);
-    border: 2px solid #efe6d5;
+        var(--color-text-primary) 0%,
+        var(--color-text-tertiary) 48%,
+        var(--color-brown-dark) 100%);
+    border: 2px solid var(--color-parchment-light);
     border-radius: 4px;
     box-shadow:
-        0 4px 12px rgba(22, 13, 6, 0.34),
-        inset 0 1px 0 rgba(255, 245, 224, 0.14);
-    color: #fff9ee;
+        0 4px 12px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(235, 225, 216, 0.14);
+    color: var(--color-parchment-light);
     transition:
         width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.24s ease,
@@ -726,26 +666,26 @@ body.odr-inv-body::before {
 }
 
 .inv-item-name {
-    font-family: var(--font-values);
-    font-size: 21px;
-    font-weight: 700;
-    color: #fffaf0;
-    line-height: 1.15;
-    letter-spacing: 0.3px;
+    font-family: var(--font-title);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--color-parchment-light);
+    line-height: 1.2;
+    letter-spacing: 0.5px;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
 }
 
 .inv-card.is-expanded .inv-item-name {
-    font-size: 22.5px;
+    font-size: 19.5px;
 }
 
 .inv-item-mods {
     display: none;
-    font-family: var(--font-values);
-    font-size: 19px;
+    font-family: var(--font-text);
+    font-size: 14.5px;
     font-weight: 400;
-    color: #f6ebd6;
-    line-height: 1.2;
+    color: var(--color-beige-gold);
+    line-height: 1.3;
 }
 
 .inv-card.is-expanded .inv-item-mods.has-mods {
@@ -761,12 +701,12 @@ body.odr-inv-body::before {
 }
 
 .inv-stat-tag {
-    font-family: var(--font-values);
-    font-size: 18px;
-    color: #f6ede0;
-    line-height: 1.25;
+    font-family: var(--font-text);
+    font-size: 14px;
+    color: var(--color-parchment-light);
+    line-height: 1.38;
     text-decoration: underline;
-    text-decoration-color: rgba(246, 237, 224, 0.78);
+    text-decoration-color: rgba(235, 225, 216, 0.78);
     text-underline-offset: 3px;
     text-decoration-thickness: 1.2px;
 }
@@ -858,10 +798,10 @@ body.odr-inv-body::before {
 
 .inv-card-desc {
     margin: 0;
-    font-family: var(--font-body);
-    font-size: 16.5px;
-    line-height: 1.48;
-    color: #f4ebdc;
+    font-family: var(--font-text);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-parchment-light);
     white-space: pre-wrap;
     word-break: break-word;
 }
@@ -935,16 +875,16 @@ body.odr-inv-body::before {
     max-height: calc(100vh - 32px);
     display: flex;
     flex-direction: column;
-    background-color: #ead8b8;
+    background-color: var(--color-parchment-light);
     background-image:
-        linear-gradient(180deg, rgba(255, 250, 238, 0.45) 0%, rgba(212, 183, 134, 0.25) 100%),
+        linear-gradient(180deg, rgba(235, 225, 216, 0.75) 0%, rgba(216, 200, 154, 0.35) 100%),
         url('../../assets/paperfundo.png');
     background-size: 100% 100%, 360px auto;
     background-blend-mode: normal, multiply;
-    border: 2.5px solid var(--odr-gold-border);
-    outline: 3px solid var(--odr-ink);
+    border: 2.5px solid var(--color-gold);
+    outline: 3px solid var(--color-text-primary);
     border-radius: 10px;
-    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
     overflow: hidden;
 }
 
@@ -1119,12 +1059,12 @@ body.odr-inv-body::before {
     width: 100%;
     padding: 7px 10px;
     border-radius: 5px;
-    border: 1.8px solid rgba(59, 38, 19, 0.62);
-    background: rgba(255, 252, 245, 0.88);
-    color: var(--odr-ink);
-    font-family: var(--font-values);
-    font-size: 15.5px;
-    line-height: 1.3;
+    border: 1.8px solid rgba(74, 48, 18, 0.62);
+    background: rgba(255, 252, 248, 0.88);
+    color: var(--color-text-primary);
+    font-family: var(--font-text);
+    font-size: 13.5px;
+    line-height: 1.42;
     outline: none;
     transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
@@ -1345,10 +1285,10 @@ body.odr-inv-body::before {
 .seg-tab {
     border: none;
     background: transparent;
-    color: #efe2c8;
-    font-family: var(--font-medieval);
-    font-size: 15.5px;
-    font-weight: 700;
+    color: var(--color-parchment-light);
+    font-family: var(--font-title);
+    font-size: 14px;
+    font-weight: 400;
     padding: 7px 22px;
     border-radius: 999px;
     cursor: pointer;
@@ -1357,12 +1297,12 @@ body.odr-inv-body::before {
 }
 
 .seg-tab:hover:not(.is-active) {
-    color: var(--odr-gold-bright);
+    color: var(--color-gold);
 }
 
 .seg-tab.is-active {
-    background: linear-gradient(180deg, #e5c388 0%, var(--odr-gold-tan) 100%);
-    color: var(--odr-ink);
+    background: linear-gradient(180deg, var(--color-beige-gold) 0%, var(--color-parchment-main) 100%);
+    color: var(--color-text-primary);
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
 }
 

@@ -6,10 +6,10 @@
 
 body {
     /* fundo base sólido que vai aparecer por baixo da textura transparente */
-    background-color: #be975c; 
-    
-    font-family: 'Blaka', cursive;
-    color: #53361e;
+    background-color: var(--odr-bg-parchment-base, #d4c098);
+    background-image: var(--odr-bg-parchment-gradient);
+    font-family: var(--font-text, 'Eagle Lake', cursive);
+    color: var(--color-text-primary, #282423);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -28,7 +28,7 @@ body::before {
     background-image: url('images/paperfundo.png');
     background-size: cover;
     background-position: center;
-    opacity: 0.3; 
+    opacity: var(--odr-paper-texture-opacity, 0.18); 
 }
 
 /* NAVBAR (CABEÇALHO) */
@@ -58,7 +58,7 @@ body::before {
 .logo-img { height: 40px; }
 
 .logo-text {
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 36px;
     color: #3d2616;
     letter-spacing: 2px;
@@ -73,7 +73,7 @@ body::before {
 .user-icon { height: 35px; }
 
 .username {
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 28px;
     color: #3d2616;
 }
@@ -88,7 +88,7 @@ body::before {
 }
 
 .page-title {
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 60px;
     color: #583720;
     letter-spacing: 3px;
@@ -138,7 +138,7 @@ body::before {
 }
 
 .card-title {
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 40px;
     color: #2b1d12;
     letter-spacing: 2px;
@@ -159,7 +159,7 @@ body::before {
     border: none;
     padding: 12px 25px;
     width: 100%;
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 24px;
     letter-spacing: 2px;
     cursor: pointer;
@@ -250,14 +250,14 @@ body::before {
 
 /* textos do card */
 .char-name {
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 34px;
     color: #3d2616;
     letter-spacing: 2px;
 }
 
 .char-class {
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 22px;
     color: #8c6849;
     margin-bottom: auto; 
@@ -278,7 +278,7 @@ body::before {
 
 /* (+) */
 .new-char-plus {
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 150px;
     color: #583720;
     line-height: 1;
@@ -347,7 +347,7 @@ body::before {
 }
 
 .login-subtitle {
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 22px;
     color: #583720d8;
     margin-bottom: 30px;
@@ -366,7 +366,7 @@ body::before {
 }
 
 .input-group label {
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 24px;
     color: #583720;
     margin-bottom: 5px;
@@ -380,7 +380,7 @@ body::before {
     border: none;
     clip-path: polygon(0 0, 100% 0, calc(100% - 25px) 50%, 100% 100%, 0 100%, 25px 50%);
     padding: 0 40px; /* garante que o texto digitado não fique em cima do corte */
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 26px;
     color: #2b1d12;
     outline: none;
@@ -398,7 +398,7 @@ body::before {
 .ribbon-input:-webkit-autofill:active {
     -webkit-box-shadow: 0 0 0 50px #d1b18a inset !important;
     -webkit-text-fill-color: #2b1d12 !important;
-    font-family: 'Blaka', cursive !important;
+    font-family: var(--font-text, 'Eagle Lake', cursive) !important;
 }
 
 /* botao */
@@ -407,7 +407,7 @@ body::before {
     color: #111;
     border: none;
     padding: 15px;
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 34px;
     margin-top: 10px;
     cursor: pointer;
@@ -421,7 +421,7 @@ body::before {
 
 .login-links {
     margin-top: 25px;
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 24px;
 }
 
@@ -500,7 +500,7 @@ body::before {
 }
 
 .name-group label {
-    font-family: 'Old English Text MT', 'Engravers Old English', cursive;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
     font-size: 20px;
     color: #3d2616;
 }
@@ -510,7 +510,7 @@ body::before {
     border: none;
     border-bottom: 2px solid #4a3320;
     background: transparent;
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 26px;
     color: #2b1d12;
     width: 350px;
@@ -596,7 +596,7 @@ body::before {
 
 /* --- Textos Editáveis de Dentro --- */
 .diamond-val {
-    font-family: 'Old English Text MT', 'Engravers Old English', cursive;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
     font-size: 55px; /* Aumentado de 42px */
     color: #fff;
     background: transparent;
@@ -609,7 +609,7 @@ body::before {
 }
 
 .diamond-sub {
-    font-family: 'Blaka', cursive;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 22px; /* Aumentado de 18px */
     color: #d4bc96;
     background: transparent;
@@ -620,7 +620,7 @@ body::before {
 }
 
 .diamond-text {
-    font-family: 'Old English Text MT', 'Engravers Old English', cursive;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
     font-size: 26px; /* Aumentado de 20px */
     color: #fff;
     background: transparent;
@@ -633,7 +633,7 @@ body::before {
 /* --- Títulos do Lado de Fora (Corpo, Mente, etc) --- */
 .outer-label {
     position: absolute;
-    font-family: 'Old English Text MT', 'Engravers Old English', cursive;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
     font-size: 40px; /* Aumentado de 32px */
     color: #111;
     text-shadow: 1px 1px 2px rgba(255,255,255,0.2);
@@ -672,8 +672,8 @@ body::before {
 }
 
 /* Utilitários */
-.blaka-title { font-family: 'Blaka', cursive; font-size: 26px; color: #3d2616; margin: 0 0 5px 0; }
-.old-title { font-family: 'Old English Text MT', 'Engravers Old English', cursive; font-size: 32px; color: #3d2616; margin: 0 0 10px 0; }
+.blaka-title { font-family: var(--font-text, 'Eagle Lake', cursive); font-size: 26px; color: #3d2616; margin: 0 0 5px 0; }
+.old-title { font-family: var(--font-title, 'Uncial Antiqua', serif); font-size: 32px; color: #3d2616; margin: 0 0 10px 0; }
 .central-title { text-align: center; }
 .mt-10 { margin-top: 10px; }
 .mt-30 { margin-top: 30px; }
@@ -684,7 +684,7 @@ body::before {
 /* Nível e XP */
 .level-box { margin-bottom: 25px; }
 .xp-bar { width: 100%; height: 6px; background-color: #278855; border-radius: 3px; margin: 5px 0; border: 1px solid #111; }
-.xp-text { font-family: 'Blaka', cursive; font-size: 16px; color: #583720; opacity: 0.8; }
+.xp-text { font-family: var(--font-text, 'Eagle Lake', cursive); font-size: 16px; color: #583720; opacity: 0.8; }
 
 /* Barras de Vida e Mana */
 .status-box { margin-bottom: 25px; }
@@ -704,7 +704,7 @@ body::before {
 .mana-bar { background-color: #3b5998; }
 
 .bar-input {
-    background: transparent; border: none; color: #fff; font-family: 'Blaka', cursive;
+    background: transparent; border: none; color: #fff; font-family: var(--font-text, 'Eagle Lake', cursive);
     font-size: 20px; text-align: center; width: 100%; outline: none; text-shadow: 1px 1px 2px #000;
 }
 
@@ -744,7 +744,7 @@ body::before {
 /* Checkboxes de Vantagens */
 .vantagens-grid { display: flex; flex-direction: column; gap: 8px; }
 .vantagem-row { display: flex; align-items: center; justify-content: space-between; }
-.vantagem-label { font-family: 'Blaka', cursive; font-size: 24px; color: #3d2616; width: 60px; }
+.vantagem-label { font-family: var(--font-text, 'Eagle Lake', cursive); font-size: 24px; color: #3d2616; width: 60px; }
 
 /* Transformando checkbox em círculos vazados medievais */
 .circle-check {

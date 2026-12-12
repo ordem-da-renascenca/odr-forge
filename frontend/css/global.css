@@ -8,9 +8,10 @@
 }
 
 body {
-    background-color: #be975c; 
-    font-family: 'Blaka', cursive;
-    color: #53361e;
+    background-color: var(--odr-bg-parchment-base, #d4c098);
+    background-image: var(--odr-bg-parchment-gradient);
+    font-family: var(--font-text, 'Eagle Lake', cursive);
+    color: var(--color-text-primary, #282423);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -29,7 +30,7 @@ body::before {
     background-image: url('../../assets/paperfundo.png'); 
     background-size: cover;
     background-position: center;
-    opacity: 0.3; 
+    opacity: var(--odr-paper-texture-opacity, 0.18); 
 }
 
 /* =========================================
@@ -61,9 +62,9 @@ body::before {
 .logo-img { height: 40px; }
 
 .logo-text {
-    font-family: 'Blaka', cursive;
-    font-size: 36px;
-    color: #3d2616;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 32px;
+    color: var(--color-text-tertiary, #3A2207);
     letter-spacing: 2px;
 }
 
@@ -76,9 +77,9 @@ body::before {
 .user-icon { height: 35px; }
 
 .username {
-    font-family: 'Blaka', cursive;
-    font-size: 28px;
-    color: #3d2616;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 22px;
+    color: var(--color-text-tertiary, #3A2207);
 }
 
 /* =========================================
@@ -128,9 +129,9 @@ body::before {
     filter: drop-shadow(1px 1px 0px rgba(255,255,255,0.3)); 
 }
 .logo-text {
-    font-family: 'Blaka', cursive;
-    font-size: 42px;
-    color: #301d00cb; 
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 36px;
+    color: var(--color-text-tertiary, #3A2207);
     margin: 0;
     letter-spacing: 2px;
 }
@@ -139,22 +140,22 @@ body::before {
     display: flex;
     align-items: center;
     gap: 12px;
-    background: linear-gradient(to bottom, #d2bba0, #ba9c7a); 
+    background: linear-gradient(to bottom, var(--color-parchment-light, #EBE1D8), var(--color-beige-gold, #D8C89A));
     padding: 5px 15px;
-    border-radius: 6px; 
-    border: 2px solid #2b1d12;
+    border-radius: 6px;
+    border: 2px solid var(--color-text-primary, #282423);
     box-shadow: inset 2px 2px 5px rgba(0,0,0,0.3), 3px 3px 5px rgba(0,0,0,0.5);
 }
 .user-icon {
     height: 35px;
     width: 35px;
-    border-radius: 4px; 
-    border: 2px solid #2b1d12;
+    border-radius: 4px;
+    border: 2px solid var(--color-text-primary, #282423);
     object-fit: contain;
 }
 .username {
-    font-family: 'Blaka', cursive;
-    font-size: 24px;
-    color: #2b1d12;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 20px;
+    color: var(--color-text-primary, #282423);
     text-shadow: 1px 1px 0px rgba(255,255,255,0.5);
 }

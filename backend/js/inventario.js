@@ -468,7 +468,12 @@
     if (btnGoFicha) {
         btnGoFicha.addEventListener('click', function () {
             saveInventoryState();
-            window.location.href = buildUrlWithParams('ficha.html');
+            const nextUrl = buildUrlWithParams('ficha.html');
+            if (typeof window.odrNavigateTo === 'function') {
+                window.odrNavigateTo(nextUrl);
+            } else {
+                window.location.href = nextUrl;
+            }
         });
     }
 

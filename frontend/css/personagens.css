@@ -1,49 +1,14 @@
 /* ==========================================================================
    ODR FORGE — MENU PRINCIPAL & HUB DE PERSONAGENS (personagens.css)
-   Identidade Visual Padronizada com ficha.css:
-   Pergaminho Medieval / Grimório Ilustrado em Nanquim, Ouro e Carmesim
+   Paleta de Cores e Tipografia Oficiais herdadas de theme.css
    ========================================================================== */
 
 :root {
-    /* Paleta — Pergaminho & Superfícies */
-    --odr-parchment-light: #d7be93;
-    --odr-parchment-base: #c9ac7e;
-    --odr-parchment-mid: #be9e6e;
-    --odr-parchment-dark: #b08d5b;
-    --odr-parchment-tag: #e2d1b0;
-    --odr-parchment-card: #e5d4b4;
-
-    /* Paleta — Nanquim & Elementos Escuros */
-    --odr-ink: #1a1512;
-    --odr-charcoal: #1a1817;
-    --odr-graphite: #252220;
-    --odr-brown-dark: #362518;
-    --odr-brown-muted: #533d2b;
-
-    /* Paleta — Ouro / Âmbar */
-    --odr-gold-bright: #f8c65c;
-    --odr-gold-primary: #f2a93b;
-    --odr-gold-deep: #d98818;
-    --odr-gold-tan: #d6b074;
-
-    /* Paleta — Carmesim */
-    --odr-crimson-bright: #b82525;
-    --odr-crimson-base: #8b1e1e;
-    --odr-crimson-deep: #5c1010;
-
-    /* Tipografia Medieval Padronizada com ficha.css */
-    --font-gothic: 'UnifrakturMaguntia', 'Grenze Gotisch', serif;
-    --font-medieval: 'MedievalSharp', 'Cinzel Decorative', serif;
-    --font-medieval-deco: 'Cinzel Decorative', 'MedievalSharp', serif;
-    --font-values: 'Almendra', 'IM Fell English', Georgia, serif;
-    --font-body: 'IM Fell English', 'Almendra', Georgia, serif;
-
-    /* Dimensões & Sombras */
     --navbar-height: 56px;
-    --shadow-ink-sm: 0 2px 6px rgba(15, 10, 6, 0.34);
-    --shadow-ink-md: 0 8px 22px rgba(15, 10, 6, 0.44);
-    --shadow-card: 0 10px 26px rgba(22, 15, 9, 0.36), 0 2px 6px rgba(22, 15, 9, 0.24);
-    --shadow-card-hover: 0 18px 36px rgba(22, 15, 9, 0.48), 0 0 18px rgba(242, 169, 59, 0.24);
+    --shadow-ink-sm: 0 2px 6px rgba(0, 0, 0, 0.36);
+    --shadow-ink-md: 0 8px 22px rgba(0, 0, 0, 0.48);
+    --shadow-card: 0 10px 26px rgba(40, 36, 35, 0.36), 0 2px 6px rgba(0, 0, 0, 0.24);
+    --shadow-card-hover: 0 18px 36px rgba(0, 0, 0, 0.5), 0 0 18px rgba(243, 169, 63, 0.28);
 }
 
 .sr-only {
@@ -62,12 +27,10 @@
    FUNDO DE PERGAMINHO ENVELHECIDO & ENQUADRAMENTO 100VH (MENU PRINCIPAL)
    ========================================================================== */
 body.odr-hub-body {
-    background-color: var(--odr-parchment-base);
-    background-image:
-        radial-gradient(ellipse at 50% 45%, rgba(232, 211, 176, 0.48) 0%, rgba(201, 172, 126, 0.12) 60%, rgba(110, 80, 44, 0.44) 100%),
-        linear-gradient(180deg, var(--odr-parchment-base) 0%, var(--odr-parchment-mid) 82%, #ab8755 100%);
-    color: var(--odr-ink);
-    font-family: var(--font-values);
+    background-color: var(--odr-bg-parchment-base, var(--color-beige-gold));
+    background-image: var(--odr-bg-parchment-gradient);
+    color: var(--color-text-primary);
+    font-family: var(--font-text);
     height: 100vh;
     max-height: 100vh;
     display: flex;
@@ -80,26 +43,9 @@ body.odr-hub-body::before {
     background-image: url('../../assets/paperfundo.png');
     background-size: cover;
     background-position: center;
-    opacity: 0.35;
+    opacity: var(--odr-paper-texture-opacity, 0.18);
     mix-blend-mode: multiply;
     pointer-events: none;
-}
-
-.parchment-decor {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-}
-
-.parchment-cracks {
-    position: absolute;
-    top: var(--navbar-height);
-    right: 0;
-    height: calc(100vh - var(--navbar-height));
-    width: min(48vw, 680px);
-    opacity: 0.85;
 }
 
 .odr-hub-body .watermark-logo {
@@ -262,12 +208,12 @@ body.odr-hub-body::before {
 }
 
 .odr-hub-body .username {
-    font-family: var(--font-medieval);
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
+    font-family: var(--font-title);
+    font-size: 15.5px;
+    font-weight: 400;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
-    color: #ecd7ad;
+    color: var(--color-beige-gold);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
 }
 
@@ -299,36 +245,35 @@ body.odr-hub-body::before {
 }
 
 .hub-kicker {
-    font-family: var(--font-values);
-    font-size: clamp(13px, 1.65vh, 15.5px);
-    font-weight: 700;
-    font-style: italic;
-    letter-spacing: 2.4px;
+    font-family: var(--font-text);
+    font-size: clamp(11.5px, 1.45vh, 13.5px);
+    font-weight: 400;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--odr-brown-muted);
-    margin-bottom: 3px;
+    color: var(--color-text-tertiary);
+    margin-bottom: 4px;
 }
 
 .page-title {
-    font-family: 'Blaka', cursive;
-    font-size: 60px;
-    color: #583720;
-    letter-spacing: 3px;
-    margin-bottom: 40px;
-    text-shadow: 4px 4px 6px rgba(247, 227, 209, 0.6);
+    font-family: var(--font-title);
+    font-size: 48px;
+    color: var(--color-text-tertiary);
+    letter-spacing: 2.5px;
+    margin-bottom: 36px;
+    text-shadow: 2px 2px 5px rgba(235, 225, 216, 0.6);
 }
 
 .odr-hub-body .page-title {
-    font-family: var(--font-medieval-deco);
-    font-size: clamp(30px, 4.5vh, 46px);
-    font-weight: 900;
-    color: var(--odr-ink);
-    letter-spacing: 3px;
+    font-family: var(--font-title);
+    font-size: clamp(27px, 4.1vh, 42px);
+    font-weight: 400;
+    color: var(--color-text-primary);
+    letter-spacing: 2.5px;
     margin-bottom: clamp(8px, 1.2vh, 13px);
-    line-height: 1.08;
+    line-height: 1.12;
     text-shadow:
-        0 1px 0 rgba(255, 245, 220, 0.65),
-        0 3px 8px rgba(42, 26, 12, 0.18);
+        0 1px 0 rgba(235, 225, 216, 0.65),
+        0 3px 8px rgba(58, 34, 7, 0.18);
 }
 
 /* Ornamento divisor medieval abaixo de MENU PRINCIPAL */
@@ -401,14 +346,14 @@ body.odr-hub-body::before {
     width: clamp(320px, 29vw, 435px);
     min-height: clamp(340px, 53vh, 455px);
     padding: clamp(28px, 4.2vh, 44px) clamp(26px, 2.8vw, 42px) clamp(26px, 3.8vh, 40px);
-    background-color: var(--odr-parchment-card);
+    background-color: var(--color-parchment-light);
     background-image:
-        radial-gradient(circle at 50% 32%, rgba(255, 248, 232, 0.58) 0%, rgba(229, 212, 180, 0.1) 64%, rgba(152, 118, 72, 0.26) 100%),
-        linear-gradient(165deg, #efe2c8 0%, #e4d2b0 52%, #d5bb90 100%);
-    border: 3px solid var(--odr-ink);
+        radial-gradient(circle at 50% 32%, rgba(255, 252, 248, 0.62) 0%, rgba(235, 225, 216, 0.16) 64%, rgba(148, 113, 71, 0.28) 100%),
+        linear-gradient(165deg, var(--color-parchment-light) 0%, var(--color-beige-gold) 72%, var(--color-parchment-main) 100%);
+    border: 3px solid var(--color-text-primary);
     border-radius: 8px;
     box-shadow:
-        inset 0 0 0 2px rgba(214, 176, 116, 0.65),
+        inset 0 0 0 2px rgba(216, 200, 154, 0.72),
         var(--shadow-card);
     overflow: hidden;
     transition:
@@ -522,9 +467,9 @@ body.odr-hub-body::before {
 
 /* Títulos e Descrições dos Cards */
 .card-title {
-    font-family: 'Blaka', cursive;
-    font-size: 40px;
-    color: #2b1d12;
+    font-family: var(--font-title);
+    font-size: 32px;
+    color: var(--color-text-primary);
     letter-spacing: 2px;
     margin-bottom: 20px;
 }
@@ -532,13 +477,13 @@ body.odr-hub-body::before {
 .odr-hub-body .card-title {
     position: relative;
     z-index: 2;
-    font-family: var(--font-medieval);
-    font-size: clamp(23px, 3.1vh, 30px);
-    font-weight: 700;
-    color: var(--odr-ink);
-    letter-spacing: 1.8px;
+    font-family: var(--font-title);
+    font-size: clamp(20px, 2.75vh, 26px);
+    font-weight: 400;
+    color: var(--color-text-primary);
+    letter-spacing: 1.5px;
     margin-bottom: clamp(6px, 1vh, 10px);
-    text-shadow: 0 1px 0 rgba(255, 248, 232, 0.6);
+    text-shadow: 0 1px 0 rgba(235, 225, 216, 0.7);
 }
 
 /* Filete divisor abaixo do título do card */
@@ -575,19 +520,20 @@ body.odr-hub-body::before {
 }
 
 .card-desc {
-    font-size: 30px;
-    line-height: 1.5;
-    color: #8c6849;
+    font-family: var(--font-text);
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--color-text-tertiary);
     margin-bottom: auto;
 }
 
 .odr-hub-body .card-desc {
     position: relative;
     z-index: 2;
-    font-family: var(--font-values);
-    font-size: clamp(17px, 2.2vh, 20.5px);
-    line-height: 1.46;
-    color: var(--odr-brown-dark);
+    font-family: var(--font-text);
+    font-size: clamp(13.5px, 1.85vh, 16px);
+    line-height: 1.56;
+    color: var(--color-text-tertiary);
     max-width: 30ch;
     margin-bottom: auto;
     padding: 0 4px;
@@ -595,14 +541,14 @@ body.odr-hub-body::before {
 
 /* Botões dos Cards ("ABRIR FICHAS" e "ABRIR CAMPANHAS") */
 .card-btn {
-    background-color: #583720;
-    color: #e3cca6;
+    background-color: var(--color-brown-dark);
+    color: var(--color-parchment-light);
     border: none;
     padding: 12px 25px;
     width: 100%;
-    font-family: 'Blaka', cursive;
-    font-size: 24px;
-    letter-spacing: 2px;
+    font-family: var(--font-title);
+    font-size: 18px;
+    letter-spacing: 1.5px;
     cursor: pointer;
     margin-top: 25px;
     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
@@ -610,7 +556,7 @@ body.odr-hub-body::before {
 }
 
 .card-btn:hover {
-    background-color: #2b1d12;
+    background-color: var(--color-text-tertiary);
 }
 
 .odr-hub-body .card-btn {
@@ -618,18 +564,18 @@ body.odr-hub-body::before {
     z-index: 2;
     width: 88%;
     margin-top: clamp(16px, 2.6vh, 26px);
-    padding: clamp(10px, 1.45vh, 13px) 24px;
+    padding: clamp(10px, 1.45vh, 13px) 22px;
     border-radius: 999px;
-    background: linear-gradient(180deg, var(--odr-crimson-bright) 0%, var(--odr-crimson-base) 58%, var(--odr-crimson-deep) 100%);
-    border: 3px solid var(--odr-ink);
+    background: linear-gradient(180deg, var(--color-manancial-red) 0%, var(--color-crimson) 56%, var(--color-wine-dark) 100%);
+    border: 3px solid var(--color-text-primary);
     box-shadow:
-        inset 0 0 0 2px var(--odr-gold-primary),
-        0 4px 10px rgba(26, 21, 18, 0.38);
-    color: #fff6e3;
-    font-family: var(--font-medieval);
-    font-size: clamp(15px, 1.9vh, 17.5px);
-    font-weight: 700;
-    letter-spacing: 1.6px;
+        inset 0 0 0 2px var(--color-gold),
+        0 4px 10px rgba(0, 0, 0, 0.42);
+    color: var(--color-parchment-light);
+    font-family: var(--font-title);
+    font-size: clamp(13.5px, 1.7vh, 15.5px);
+    font-weight: 400;
+    letter-spacing: 1.3px;
     text-transform: uppercase;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
     cursor: pointer;
@@ -761,14 +707,14 @@ body.odr-hub-body.odr-chars-body {
     width: 100%;
     min-height: clamp(355px, 50vh, 425px);
     padding: clamp(26px, 3.6vh, 36px) 24px clamp(24px, 3.2vh, 32px);
-    background-color: var(--odr-parchment-card);
+    background-color: var(--color-parchment-light);
     background-image:
-        radial-gradient(circle at 50% 28%, rgba(255, 248, 232, 0.58) 0%, rgba(229, 212, 180, 0.1) 64%, rgba(152, 118, 72, 0.26) 100%),
-        linear-gradient(165deg, #efe2c8 0%, #e4d2b0 52%, #d5bb90 100%);
-    border: 3px solid var(--odr-ink);
+        radial-gradient(circle at 50% 28%, rgba(255, 252, 248, 0.62) 0%, rgba(235, 225, 216, 0.16) 64%, rgba(148, 113, 71, 0.28) 100%),
+        linear-gradient(165deg, var(--color-parchment-light) 0%, var(--color-beige-gold) 72%, var(--color-parchment-main) 100%);
+    border: 3px solid var(--color-text-primary);
     border-radius: 8px;
     box-shadow:
-        inset 0 0 0 2px rgba(214, 176, 116, 0.65),
+        inset 0 0 0 2px rgba(216, 200, 154, 0.72),
         var(--shadow-card);
     display: flex;
     flex-direction: column;
@@ -873,16 +819,16 @@ body.odr-hub-body.odr-chars-body {
 .char-name {
     position: relative;
     z-index: 2;
-    font-family: var(--font-medieval);
-    font-size: clamp(20px, 2.5vh, 24px);
-    font-weight: 700;
-    color: var(--odr-ink);
-    letter-spacing: 1.3px;
-    line-height: 1.2;
+    font-family: var(--font-title);
+    font-size: clamp(17.5px, 2.2vh, 21px);
+    font-weight: 400;
+    color: var(--color-text-primary);
+    letter-spacing: 1.1px;
+    line-height: 1.24;
     margin-bottom: 6px;
     padding: 0 6px;
     word-break: break-word;
-    text-shadow: 0 1px 0 rgba(255, 248, 232, 0.6);
+    text-shadow: 0 1px 0 rgba(235, 225, 216, 0.65);
 }
 
 .char-card .card-divider {
@@ -893,12 +839,11 @@ body.odr-hub-body.odr-chars-body {
 .char-class {
     position: relative;
     z-index: 2;
-    font-family: var(--font-values);
-    font-size: clamp(16px, 2.05vh, 18.5px);
-    font-style: italic;
-    font-weight: 700;
-    line-height: 1.4;
-    color: var(--odr-brown-muted);
+    font-family: var(--font-text);
+    font-size: clamp(13px, 1.65vh, 15px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-text-tertiary);
     margin-bottom: auto;
     padding: 0 8px;
     word-break: break-word;
@@ -909,8 +854,8 @@ body.odr-hub-body.odr-chars-body {
     width: 88%;
     margin-top: clamp(16px, 2.3vh, 22px);
     margin-bottom: 0;
-    padding: clamp(9px, 1.35vh, 12px) 20px;
-    font-size: clamp(14px, 1.75vh, 16px);
+    padding: clamp(9px, 1.35vh, 12px) 18px;
+    font-size: clamp(12.5px, 1.55vh, 14.5px);
 }
 
 /* ==========================================================================
@@ -919,8 +864,8 @@ body.odr-hub-body.odr-chars-body {
 .char-card.new-char {
     cursor: pointer;
     background-image:
-        radial-gradient(circle at 50% 28%, rgba(255, 250, 238, 0.65) 0%, rgba(235, 220, 190, 0.16) 66%, rgba(160, 125, 78, 0.22) 100%),
-        linear-gradient(165deg, #f3e8d2 0%, #e7d7b8 54%, #dac29a 100%);
+        radial-gradient(circle at 50% 28%, rgba(255, 253, 250, 0.72) 0%, rgba(235, 225, 216, 0.24) 66%, rgba(148, 113, 71, 0.22) 100%),
+        linear-gradient(165deg, #f3ece5 0%, var(--color-parchment-light) 58%, var(--color-beige-gold) 100%);
 }
 
 /* Borda interna tracejada convidativa */

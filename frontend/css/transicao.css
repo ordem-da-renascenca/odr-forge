@@ -1,0 +1,153 @@
+/* ==========================================================================
+   ODR FORGE — TRANSIÇÃO MEDIEVAL ENTRE PÁGINAS (transicao.css)
+   Utiliza exclusivamente as variáveis globais definidas em theme.css.
+   ========================================================================== */
+
+:root {
+    --odr-page-transition-ms: 380ms;
+}
+
+/* Cortina instantânea pré-DOM (evita flash claro antes do body montar) */
+html.odr-preload-curtain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 50% 50%,
+            rgba(74, 48, 18, 0.96) 0%,
+            rgba(22, 13, 5, 0.99) 55%,
+            var(--color-black, #000000) 100%);
+}
+
+/* Overlay principal da transição medieval */
+.odr-transition-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 50% 50%,
+            rgba(74, 48, 18, 0.95) 0%,
+            rgba(20, 12, 5, 0.985) 54%,
+            var(--color-black, #000000) 100%);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: none;
+    transition:
+        opacity var(--odr-page-transition-ms) cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s;
+    will-change: opacity;
+}
+
+/* Moldura interna discreta em fios dourados envelhecidos */
+.odr-transition-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    border: 1px solid rgba(216, 200, 154, 0.22);
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.75);
+    pointer-events: none;
+}
+
+/* Estado revelado (página visível e interativa) */
+.odr-transition-overlay.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity var(--odr-page-transition-ms) cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear var(--odr-page-transition-ms);
+}
+
+/* Estado de saída (fechando cortina para trocar de página) */
+.odr-transition-overlay.is-closing {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+    transition:
+        opacity 360ms cubic-bezier(0.4, 0, 0.2, 1),
+        visibility 0s linear 0s;
+}
+
+/* Selo rúnico central com emblema "ODR" e brilho dourado discreto */
+.odr-transition-seal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transform: scale(1);
+    transition:
+        transform var(--odr-page-transition-ms) cubic-bezier(0.22, 1, 0.36, 1),
+        opacity var(--odr-page-transition-ms) ease;
+}
+
+.odr-transition-overlay.is-hidden .odr-transition-seal {
+    transform: scale(1.06);
+    opacity: 0;
+}
+
+.odr-transition-overlay.is-closing .odr-transition-seal {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.odr-transition-diamond {
+    position: relative;
+    width: 86px;
+    height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.odr-transition-diamond::before {
+    content: "";
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    transform: rotate(45deg);
+    border: 2px solid var(--color-beige-gold, #D8C89A);
+    outline: 1px solid rgba(243, 169, 63, 0.35);
+    outline-offset: 4px;
+    background: radial-gradient(circle, rgba(74, 48, 18, 0.65) 0%, rgba(0, 0, 0, 0.88) 100%);
+    box-shadow:
+        0 0 22px rgba(243, 169, 63, 0.28),
+        inset 0 0 12px rgba(243, 169, 63, 0.18);
+}
+
+.odr-transition-logo {
+    position: relative;
+    z-index: 1;
+    width: 82px;
+    height: auto;
+    color: var(--color-gold, #F3A93F);
+    filter:
+        drop-shadow(0 0 10px rgba(243, 169, 63, 0.5))
+        drop-shadow(0 2px 4px rgba(0, 0, 0, 0.95));
+}
+
+.odr-transition-divider {
+    width: 96px;
+    height: 1.5px;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        var(--color-beige-gold, #D8C89A) 50%,
+        transparent 100%);
+    opacity: 0.72;
+}
+
+/* Acessibilidade: respeita preferência de redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+    html.odr-preload-curtain::after,
+    .odr-transition-overlay {
+        display: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}

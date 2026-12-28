@@ -262,7 +262,7 @@
                 // Rapieira / Espada ornamentada apontando para a direita (rotaciona 90° para baixo ao expandir, fiel à referência)
                 return {
                     rotatable: true,
-                    svg: '<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">' +
+                    svg: '<svg viewBox="0 0 64 64" fill="currentColor" shape-rendering="geometricPrecision" aria-hidden="true">' +
                         '<path d="M5,30.5 L12,28.5 L12,35.5 L5,33.5 Z"/>' +
                         '<circle cx="4.5" cy="32" r="2.8"/>' +
                         '<path d="M12,23 C14,17 20,17 21,25 C22,19 26,22 25,29 L59,31.2 L62,32 L59,32.8 L25,35 C26,42 22,45 21,39 C20,47 14,47 12,41 L14.5,39.5 C16,43 18.8,42.5 19.2,36 L12,35.2 L12,28.8 L19.2,28 C18.8,21.5 16,21 14.5,24.5 Z"/>' +
@@ -273,7 +273,7 @@
             case 'Armadura':
                 return {
                     rotatable: false,
-                    svg: '<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">' +
+                    svg: '<svg viewBox="0 0 64 64" fill="currentColor" shape-rendering="geometricPrecision" aria-hidden="true">' +
                         '<path d="M32,7 L51,14 L51,31 C51,44.5 42.5,53.2 32,58 C21.5,53.2 13,44.5 13,31 L13,14 Z M32,12.5 L18,17.8 L18,30.8 C18,41.2 24.5,48.4 32,52.6 C39.5,48.4 46,41.2 46,30.8 L46,17.8 Z"/>' +
                         '<path d="M30.2,17 L33.8,17 L33.8,28.2 L43,28.2 L43,31.8 L33.8,31.8 L33.8,47 L30.2,47 L30.2,31.8 L21,31.8 L21,28.2 L30.2,28.2 Z"/>' +
                         '</svg>'
@@ -281,7 +281,7 @@
             case 'Munição':
                 return {
                     rotatable: true,
-                    svg: '<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">' +
+                    svg: '<svg viewBox="0 0 64 64" fill="currentColor" shape-rendering="geometricPrecision" aria-hidden="true">' +
                         '<path d="M6,26 L15,30.2 L45,30.2 L42,25 L59,32 L42,39 L45,33.8 L15,33.8 L6,38 L10,32 Z"/>' +
                         '<path d="M11,25 L18,29.5 L15,29.5 L8,25 Z M11,39 L18,34.5 L15,34.5 L8,39 Z"/>' +
                         '</svg>'
@@ -289,7 +289,7 @@
             case 'Consumível':
                 return {
                     rotatable: false,
-                    svg: '<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">' +
+                    svg: '<svg viewBox="0 0 64 64" fill="currentColor" shape-rendering="geometricPrecision" aria-hidden="true">' +
                         '<path d="M25,9 L39,9 L39,14 L36.5,14 L36.5,21.5 L48.5,36.5 C51.8,40.6 50.8,47.5 46.5,51.2 C43.5,53.8 38.8,55 32,55 C25.2,55 20.5,53.8 17.5,51.2 C13.2,47.5 12.2,40.6 15.5,36.5 L27.5,21.5 L27.5,14 L25,14 Z M30.8,14 L30.8,22.8 L19.2,37.4 C17.2,40 17.6,44.6 20.4,47.2 C25.5,44.5 36.5,46.8 43.8,47 C46.4,44.4 46.8,39.9 44.8,37.4 L33.2,22.8 L33.2,14 Z"/>' +
                         '</svg>'
                 };
@@ -297,7 +297,7 @@
             default:
                 return {
                     rotatable: false,
-                    svg: '<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">' +
+                    svg: '<svg viewBox="0 0 64 64" fill="currentColor" shape-rendering="geometricPrecision" aria-hidden="true">' +
                         '<path d="M32,8 C38.5,8 43.5,12.5 44.5,18.5 L49,18.5 L49,23 L43.5,23 C41.8,16 37.8,12.5 32,12.5 C26.2,12.5 22.2,16 20.5,23 L15,23 L15,18.5 L19.5,18.5 C20.5,12.5 25.5,8 32,8 Z"/>' +
                         '<path d="M32,20 L47,36 L32,55 L17,36 Z M32,26.5 L22.5,36.2 L32,48.4 L41.5,36.2 Z"/>' +
                         '<circle cx="32" cy="36.5" r="3.8"/>' +
@@ -465,17 +465,31 @@
         });
     }
 
-    if (btnGoFicha) {
-        btnGoFicha.addEventListener('click', function () {
+    document.querySelectorAll('.seg-tab[data-view]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            const view = tab.getAttribute('data-view');
+            if (view === 'inventario') return;
+
+            if (view === 'habilidades') {
+                showToast('A aba de Habilidades será habilitada na próxima etapa.');
+                return;
+            }
+
+            const routeMap = {
+                ficha: 'ficha.html',
+                magias: 'magias.html'
+            };
+            if (!routeMap[view]) return;
+
             saveInventoryState();
-            const nextUrl = buildUrlWithParams('ficha.html');
+            const nextUrl = buildUrlWithParams(routeMap[view]);
             if (typeof window.odrNavigateTo === 'function') {
                 window.odrNavigateTo(nextUrl);
             } else {
                 window.location.href = nextUrl;
             }
         });
-    }
+    });
 
     // ======================================================================
     // 7. CÁLCULO AUTOMÁTICO DE CARGA E SINCRONIZAÇÃO DOS CAMPOS DO TOPO
@@ -640,6 +654,7 @@
         if (itemsListEl) {
             const card = itemsListEl.querySelector('.inv-card[data-id="' + itemId + '"]');
             if (card) {
+                card.classList.toggle('is-equipped', target.equipado);
                 const btn = card.querySelector('.inv-equip-btn');
                 if (btn) {
                     btn.classList.toggle('is-checked', target.equipado);
@@ -665,7 +680,7 @@
         const isExpanded = expandedItemId === item.id;
 
         const article = document.createElement('article');
-        article.className = 'inv-card' + (isExpanded ? ' is-expanded' : '');
+        article.className = 'inv-card' + (isExpanded ? ' is-expanded' : '') + (item.equipado ? ' is-equipped' : '');
         article.setAttribute('data-id', item.id);
         article.setAttribute('aria-expanded', String(isExpanded));
 

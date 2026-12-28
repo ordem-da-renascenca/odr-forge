@@ -59,6 +59,7 @@ if (avatarUpload) {
             
             reader.onload = function(e) {
                 avatarImg.src = e.target.result;
+                avatarImg.classList.remove('is-default-avatar');
             }
             reader.readAsDataURL(file);
         }

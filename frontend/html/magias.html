@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODR - Grimório &amp; Magias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="../assets/magias/magia-negra-bg.png">
+    <link rel="preload" as="image" href="../assets/magias/caixa-magia.png">
+    <link rel="preload" as="image" href="../assets/magias/grimorio-painel.png">
+    <link rel="preload" as="image" href="../assets/magias/magia-arcana-bg.png">
+    <link rel="preload" as="image" href="../assets/magias/caixa-magia-arcana.png">
+    <link rel="preload" as="image" href="../assets/magias/grimorio-arcano-painel.png">
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/magias.css">
+    <link rel="stylesheet" href="../css/transicao.css">
+    <script src="../js/transicao.js"></script>
+</head>
+<body class="odr-magias-body" data-magic-mode="arcana">
+    <script>
+        (function () {
+            try {
+                var p = new URLSearchParams(window.location.search);
+                var urlM = (p.get('modo') || p.get('vertente') || '').toLowerCase();
+                var scope = p.get('id') || p.get('charId') || p.get('personagem') || 'default';
+                var saved = JSON.parse(localStorage.getItem('odr_magias_state_v1_' + scope) || 'null');
+                var mode = (urlM === 'arcana' || urlM === 'negra') ? urlM : (saved && saved.modoAtivo === 'negra' ? 'negra' : 'arcana');
+                document.body.setAttribute('data-magic-mode', mode);
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- ========================================================== -->
+    <!-- CAMADAS DE ARTE DE FUNDO (ALTERNA MAGIA NEGRA / ARCANA)    -->
+    <!-- ========================================================== -->
+    <div class="magias-bg-canvas" aria-hidden="true">
+        <div class="bg-art-top"></div>
+        <div class="bg-art-skull"></div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- CABEÇALHO PADRÃO ODR FORGE (TOP BAR)                       -->
+    <!-- ========================================================== -->
+    <header class="navbar">
+        <div class="nav-left">
+            <button type="button" class="menu-icon" id="btn-menu-nav" aria-label="Abrir menu de navegação" aria-expanded="false">
+                <span>&#9776;</span>
+            </button>
+            <nav class="nav-dropdown" id="nav-dropdown" aria-label="Navegação principal" hidden>
+                <a href="index.html" class="nav-dropdown-link">Menu Principal</a>
+                <a href="personagens.html" class="nav-dropdown-link">Personagens</a>
+                <a href="ficha.html" class="nav-dropdown-link" data-keep-query="true">Ficha do Personagem</a>
+                <a href="inventario.html" class="nav-dropdown-link" data-keep-query="true">Inventário</a>
+                <a href="magias.html" class="nav-dropdown-link is-current" data-keep-query="true">Magias</a>
+            </nav>
+        </div>
+
+        <div class="logo-container" onclick="window.location.href='index.html'" title="Voltar ao Menu Principal">
+            <img src="../../assets/castle.png" alt="Logo Dragão" class="logo-img">
+            <h1 class="logo-text" aria-label="ODR - Ordem da Renascença">
+                <svg class="odr-runic-logo" viewBox="0 0 132 44" aria-hidden="true">
+                    <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M24,6 L38,22 L24,38 L10,22 Z"/>
+                        <circle cx="6" cy="35" r="1.3" fill="currentColor" stroke="none"/>
+                        <path d="M50,8 L50,36 M48,8 C66,7 74,14 74,22 C74,31 65,37 48,36"/>
+                        <path d="M88,8 L88,36 M87,9 C103,7 110,11 110,17 C110,22 101,25 88,24 M97,24 L117,35"/>
+                    </g>
+                </svg>
+                <span class="sr-only">ODR</span>
+            </h1>
+        </div>
+
+        <div class="user-profile">
+            <img src="../../assets/account.png" alt="Ícone Usuário" class="user-icon">
+            <span class="username">suzy</span>
+        </div>
+    </header>
+
+    <!-- ========================================================== -->
+    <!-- HUD SUPERIOR CENTRALIZADO: STATUS + SELETOR ARCANA / NEGRA -->
+    <!-- (Alinhado exatamente acima do ornamento central do topo)   -->
+    <!-- ========================================================== -->
+    <div class="magias-top-hud" role="region" aria-label="Status e Vertente de Magia">
+        <div class="magias-top-summary">
+            <div class="summary-stat-item" title="Dificuldade do Teste (DT) para resistir às suas magias (clique para editar)">
+                <label for="top-dt-input" class="summary-label">DT DE MAGIA:</label>
+                <input type="number" id="top-dt-input" class="summary-inline-input" min="1" max="99" value="14" aria-label="DT de Magia">
+            </div>
+
+            <span class="summary-divider" aria-hidden="true">|</span>
+
+            <button type="button" class="summary-stat-btn" id="btn-top-mana-edit" title="Mana sincronizada com a Ficha (clique para ajustar Mana atual/máxima)">
+                <span class="summary-label">MANA:</span>
+                <span class="summary-val" id="top-mana-display">45 / 45</span>
+            </button>
+
+            <span class="summary-divider" aria-hidden="true">|</span>
+
+            <div class="summary-stat-item" title="Magias inscritas nos slots ativos do Grimório">
+                <span class="summary-label">SLOTS GRIMÓRIO:</span>
+                <span class="summary-val"><span id="top-slots-used">2</span> / </span>
+                <input type="number" id="top-slots-max-input" class="summary-inline-input slots-max-input" min="1" max="30" value="4" aria-label="Máximo de Slots do Grimório">
+            </div>
+        </div>
+
+        <!-- Seletor Temático de Vertente: Magia Arcana <-> Magia Negra -->
+        <div class="magic-mode-switcher" role="tablist" aria-label="Alternar entre Magia Arcana e Magia Negra">
+            <button
+                type="button"
+                role="tab"
+                id="tab-mode-arcana"
+                class="mode-switch-tab"
+                data-mode="arcana"
+                aria-selected="false"
+            >
+                <span class="mode-tab-glyph" aria-hidden="true">&#10022;</span>
+                <span>Magia Arcana</span>
+            </button>
+            <button
+                type="button"
+                role="tab"
+                id="tab-mode-negra"
+                class="mode-switch-tab is-active"
+                data-mode="negra"
+                aria-selected="true"
+            >
+                <span class="mode-tab-glyph" aria-hidden="true">&#9789;</span>
+                <span>Magia Negra</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- ESTRUTURA PRINCIPAL DA PÁGINA DE MAGIAS (100VH DESKTOP)    -->
+    <!-- ========================================================== -->
+    <main class="magias-main">
+
+        <!-- COLUNA ESQUERDA: LEGENDAS (MAGIA NEGRA) + LISTA DE MAGIAS -->
+        <section class="magias-left-col" aria-label="Lista de Magias">
+
+            <!-- Legendas exibidas apenas no modo Magia Negra (ocultas no modo Arcana para manter os 4 pergaminhos limpos) -->
+            <div class="art-captions-row">
+                <div class="candles-caption-zone">
+                    <button
+                        type="button"
+                        class="candles-rest-trigger"
+                        id="btn-candle-cycle"
+                        aria-expanded="false"
+                        aria-controls="candle-rest-popover"
+                        title="Clique para realizar descanso e recuperar Mana"
+                    >
+                        <span class="candle-spark" aria-hidden="true">&#10022;</span>
+                        <span id="cycle-caption-text">Ciclo de Velas (Mana / Descanso)</span>
+                    </button>
+
+                    <!-- Mini-popover de Descanso / Recuperação de Mana -->
+                    <div class="candle-popover" id="candle-rest-popover" role="dialog" aria-label="Ciclo de Descanso e Recuperação de Mana" hidden>
+                        <div class="candle-popover-header">
+                            <span class="candle-popover-title" id="rest-popover-title">Ritual de Descanso</span>
+                            <button type="button" class="popover-close-x" id="btn-close-candle-pop" aria-label="Fechar">&times;</button>
+                        </div>
+                        <p class="candle-popover-desc" id="rest-popover-desc">Restaure a Mana sincronizada com sua Ficha:</p>
+                        <div class="candle-actions-grid">
+                            <button type="button" class="candle-action-btn" data-rest="meditar">
+                                <strong>Meditação Breve</strong>
+                                <span>+15 Mana</span>
+                            </button>
+                            <button type="button" class="candle-action-btn" data-rest="curto">
+                                <strong>Descanso Curto</strong>
+                                <span>+50% Mana Máx.</span>
+                            </button>
+                            <button type="button" class="candle-action-btn is-full" data-rest="longo">
+                                <strong id="rest-full-label">Descanso Completo (5 Velas)</strong>
+                                <span>100% Mana &amp; PV Restaurados</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exibido no modo Magia Negra (sob o gato familiar desenhado no fundo) -->
+                <div class="familiar-caption-zone" id="familiar-caption-zone" title="Clique no nome para renomear seu Familiar">
+                    <label for="familiar-name-input" class="familiar-label">Familiar:</label>
+                    <input
+                        type="text"
+                        id="familiar-name-input"
+                        class="familiar-input"
+                        maxlength="24"
+                        value="Mia"
+                        placeholder="Nome..."
+                        aria-label="Nome do Familiar"
+                    >
+                    <svg class="paw-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <ellipse cx="12" cy="16.5" rx="4.6" ry="3.8" fill="currentColor"/>
+                        <circle cx="6.2" cy="11.2" r="2" fill="currentColor"/>
+                        <circle cx="9.8" cy="8.2" r="2" fill="currentColor"/>
+                        <circle cx="14.2" cy="8.2" r="2" fill="currentColor"/>
+                        <circle cx="17.8" cy="11.2" r="2" fill="currentColor"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Lista de Cards de Magia com Rolagem Própria -->
+            <div class="spells-list-scroll" id="spells-list-scroll">
+                <div class="spells-empty-state" id="spells-empty-state" hidden>
+                    <p class="spells-empty-title" id="spells-empty-title">Nenhuma magia inscrita nesta vertente</p>
+                    <p class="spells-empty-sub">Clique em <strong>+ ADICIONAR NOVA MAGIA</strong> abaixo para registrar seus feitiços no grimório.</p>
+                </div>
+
+                <div class="spells-cards-stack" id="spells-cards-stack"></div>
+            </div>
+
+            <!-- Botão Inferior Esquerdo: Adicionar Nova Magia -->
+            <div class="add-spell-bar">
+                <button type="button" class="btn-add-spell" id="btn-open-add-spell">
+                    <span class="add-plus-icon" aria-hidden="true">+</span>
+                    <span>ADICIONAR NOVA MAGIA</span>
+                </button>
+            </div>
+
+        </section>
+
+        <!-- COLUNA DIREITA: PAINEL DO GRIMÓRIO (CANTO SUPERIOR DIREITO) -->
+        <aside class="magias-right-col" aria-label="Painel do Grimório">
+
+            <div class="grimoire-panel-card">
+                <div class="grimoire-safe-content">
+                    <input
+                        type="text"
+                        id="grimoire-title-input"
+                        class="grimoire-title-input"
+                        maxlength="36"
+                        value="Grimório de Terphir"
+                        placeholder="Nome do Grimório..."
+                        aria-label="Título do Grimório"
+                        title="Clique para editar o título do seu Grimório"
+                    >
+
+                    <ul class="grimoire-stats-list">
+                        <li class="grimoire-stat-row grim-row-schools">
+                            <span class="grim-bullet" aria-hidden="true">&bull;</span>
+                            <input
+                                type="text"
+                                id="grimoire-schools-input"
+                                class="grimoire-inline-text"
+                                maxlength="44"
+                                value="Magia Arcana &amp; Negras"
+                                placeholder="Escolas / Foco..."
+                                aria-label="Escolas e foco do grimório"
+                                title="Clique para editar as escolas/foco de magia"
+                            >
+                        </li>
+                        <li class="grimoire-stat-row">
+                            <span class="grim-bullet" aria-hidden="true">&bull;</span>
+                            <span class="grim-key">Slots do Grimório:</span>
+                            <strong class="grim-val"><span id="grim-slots-used">2</span> / <span id="grim-slots-max-mirror">4</span></strong>
+                        </li>
+                        <li class="grimoire-stat-row">
+                            <span class="grim-bullet" aria-hidden="true">&bull;</span>
+                            <span class="grim-key">DT de Magia:</span>
+                            <strong class="grim-val" id="grim-dt-mirror">14</strong>
+                        </li>
+                        <li class="grimoire-stat-row">
+                            <span class="grim-bullet" aria-hidden="true">&bull;</span>
+                            <span class="grim-key">Mana da Ficha:</span>
+                            <strong class="grim-val grim-mana-highlight" id="grim-mana-mirror">45 / 45</strong>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Atalho abaixo da caixa do Grimório -->
+            <div class="grimoire-sub-actions">
+                <button type="button" class="blood-conditions-trigger" id="btn-open-blood-modal">
+                    <span id="grimoire-sub-trigger-label">Sacrifício de Sangue &bull; Condições</span>
+                    <span class="conditions-count-pill" id="conditions-count-pill" hidden>0</span>
+                </button>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- RODAPÉ: PÍLULA DE NAVEGAÇÃO (Ficha | Inventário | Magias | Habilidades) -->
+    <!-- ========================================================== -->
+    <footer class="sheet-footer">
+        <div class="footer-tabs-wrap">
+            <div class="segmented-tabs magias-segmented-tabs" role="tablist" aria-label="Navegação do personagem">
+                <button type="button" role="tab" aria-selected="false" class="seg-tab" data-view="ficha">Ficha</button>
+                <span class="seg-divider" aria-hidden="true">|</span>
+                <button type="button" role="tab" aria-selected="false" class="seg-tab" data-view="inventario">Inventário</button>
+                <span class="seg-divider" aria-hidden="true">|</span>
+                <button type="button" role="tab" aria-selected="true" class="seg-tab is-active" data-view="magias">Magias</button>
+                <span class="seg-divider" aria-hidden="true">|</span>
+                <button type="button" role="tab" aria-selected="false" class="seg-tab" data-view="habilidades">Habilidades</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================== -->
+    <!-- MODAL 1: CRIAR / EDITAR MAGIA (ADAPTA TEMA ARCANA / NEGRA) -->
+    <!-- ========================================================== -->
+    <div class="magia-modal-backdrop" id="spell-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="spell-modal-title" hidden>
+        <div class="magia-modal-card">
+            <header class="magia-modal-header">
+                <div>
+                    <span class="magia-modal-kicker" id="spell-modal-kicker">Inscrição Arcana</span>
+                    <h2 class="magia-modal-title" id="spell-modal-title">Nova Magia</h2>
+                </div>
+                <button type="button" class="magia-modal-close" id="btn-close-spell-modal" aria-label="Fechar modal">&times;</button>
+            </header>
+
+            <form class="magia-modal-form" id="spell-form">
+                <input type="hidden" id="spell-edit-id" value="">
+
+                <div class="magia-form-grid grid-3-name">
+                    <div class="magia-field">
+                        <label for="spell-name">Nome da Magia *</label>
+                        <input type="text" id="spell-name" maxlength="46" placeholder="Ex: Disparo Assassino, Égide..." required>
+                    </div>
+                    <div class="magia-field">
+                        <label for="spell-vertente">Vertente</label>
+                        <select id="spell-vertente">
+                            <option value="arcana">Magia Arcana</option>
+                            <option value="negra">Magia Negra</option>
+                        </select>
+                    </div>
+                    <div class="magia-field">
+                        <label for="spell-school">Escola / Tipo</label>
+                        <input type="text" id="spell-school" list="odr-spell-schools" maxlength="34" value="Magia Arcana" placeholder="Ex: Magia Arcana, Elemental...">
+                    </div>
+                </div>
+
+                <div class="magia-form-grid grid-3">
+                    <div class="magia-field">
+                        <label for="spell-rarity">Raridade</label>
+                        <select id="spell-rarity">
+                            <option value="Comum">Comum</option>
+                            <option value="Incomum">Incomum</option>
+                            <option value="Rara">Rara</option>
+                            <option value="Épica">Épica</option>
+                            <option value="Proibida">Proibida</option>
+                        </select>
+                    </div>
+
+                    <div class="magia-field">
+                        <label for="spell-level-mode">Progressão de Nível</label>
+                        <select id="spell-level-mode">
+                            <option value="progressivo">Níveis 1, 2 e 3 (Escalável)</option>
+                            <option value="unico">Nível Único</option>
+                        </select>
+                    </div>
+
+                    <div class="magia-field" id="wrap-default-tier">
+                        <label for="spell-active-tier">Nível Selecionado</label>
+                        <select id="spell-active-tier">
+                            <option value="1">NVL 1</option>
+                            <option value="2">NVL 2</option>
+                            <option value="3">NVL 3</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="magia-form-grid grid-3">
+                    <div class="magia-field">
+                        <label for="spell-action">Tipo de Ação</label>
+                        <input type="text" id="spell-action" list="odr-spell-actions" maxlength="30" value="Ação Padrão" placeholder="Ex: Ação Padrão, Reação...">
+                    </div>
+
+                    <div class="magia-field">
+                        <label for="spell-mana-cost">Custo de Mana (Base / NVL Atual) *</label>
+                        <input type="number" id="spell-mana-cost" min="0" max="999" step="1" value="30" required>
+                    </div>
+
+                    <div class="magia-field">
+                        <label for="spell-hp-sacrifice">Sacrifício de PV (Opcional)</label>
+                        <input type="number" id="spell-hp-sacrifice" min="0" max="999" step="1" value="0" placeholder="0">
+                    </div>
+                </div>
+
+                <div class="magia-field">
+                    <label for="spell-effect">Dados / Dano / Alcance / Efeito Mecânico</label>
+                    <input type="text" id="spell-effect" maxlength="85" placeholder="Ex: Dano: 2d12 Impacto/Perf. • Alcance: Médio">
+                </div>
+
+                <div class="magia-field">
+                    <label for="spell-desc">Descrição Curta</label>
+                    <textarea id="spell-desc" rows="2" maxlength="200" placeholder="Ex: Dispara uma esfera de energia mágica comprimida."></textarea>
+                </div>
+
+                <div class="magia-modal-footer">
+                    <label class="grimoire-check-wrap">
+                        <input type="checkbox" id="spell-in-grimoire" checked>
+                        <span class="grimoire-check-box" aria-hidden="true"></span>
+                        <span>Inscrever em slot do Grimório</span>
+                    </label>
+
+                    <div class="magia-modal-btns">
+                        <button type="button" class="btn-modal-cancel" id="btn-cancel-spell-modal">Cancelar</button>
+                        <button type="submit" class="btn-modal-save">Salvar Magia</button>
+                    </div>
+                </div>
+
+                <datalist id="odr-spell-schools">
+                    <option value="Magia Arcana"></option>
+                    <option value="Magia Elemental"></option>
+                    <option value="Abjuração &amp; Runas"></option>
+                    <option value=" Magia Astral"></option>
+                    <option value="Magia Divina"></option>
+                    <option value="Magia Negra"></option>
+                    <option value="Magia de Sangue"></option>
+                    <option value="Necromancia"></option>
+                    <option value="Ilusão &amp; Sombras"></option>
+                </datalist>
+
+                <datalist id="odr-spell-actions">
+                    <option value="Ação Padrão"></option>
+                    <option value="Ação de Movimento"></option>
+                    <option value="Ação Completa"></option>
+                    <option value="Ação Livre"></option>
+                    <option value="Reação"></option>
+                </datalist>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- MODAL 2: FOCO ARCANO / SACRIFÍCIO DE SANGUE • CONDIÇÕES    -->
+    <!-- ========================================================== -->
+    <div class="magia-modal-backdrop" id="blood-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="blood-modal-title" hidden>
+        <div class="magia-modal-card blood-modal-card">
+            <header class="magia-modal-header">
+                <div>
+                    <span class="magia-modal-kicker" id="blood-modal-kicker">Pacto Vital &amp; Estados Arcanos</span>
+                    <h2 class="magia-modal-title" id="blood-modal-title">Sacrifício de Sangue &bull; Condições</h2>
+                </div>
+                <button type="button" class="magia-modal-close" id="btn-close-blood-modal" aria-label="Fechar modal">&times;</button>
+            </header>
+
+            <div class="blood-modal-body">
+
+                <!-- Status vitais sincronizados em tempo real com a Ficha -->
+                <div class="vital-sync-strip">
+                    <div class="vital-sync-box">
+                        <span class="vital-sync-label">VIDA DA FICHA (PV)</span>
+                        <div class="vital-sync-inputs">
+                            <input type="number" id="sync-hp-current" min="0" max="9999" aria-label="PV Atual">
+                            <span>/</span>
+                            <input type="number" id="sync-hp-max" min="1" max="9999" aria-label="PV Máximo">
+                        </div>
+                    </div>
+
+                    <div class="vital-sync-box">
+                        <span class="vital-sync-label">MANA DA FICHA</span>
+                        <div class="vital-sync-inputs">
+                            <input type="number" id="sync-mana-current" min="0" max="9999" aria-label="Mana Atual">
+                            <span>/</span>
+                            <input type="number" id="sync-mana-max" min="1" max="9999" aria-label="Mana Máxima">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conversão de PV -> Mana / Canalização Vital -->
+                <div class="sacrifice-ritual-box">
+                    <h3 class="ritual-sub-heading" id="ritual-convert-heading">Oferenda de Sangue (Converter PV em Mana)</h3>
+                    <div class="sacrifice-controls-row">
+                        <div class="magia-field">
+                            <label for="sac-hp-cost" id="sac-hp-label">Sacrificar PV</label>
+                            <input type="number" id="sac-hp-cost" min="1" max="999" value="5">
+                        </div>
+                        <span class="sac-arrow" aria-hidden="true">&#10230;</span>
+                        <div class="magia-field">
+                            <label for="sac-mana-gain">Receber Mana</label>
+                            <input type="number" id="sac-mana-gain" min="1" max="999" value="10">
+                        </div>
+                        <button type="button" class="btn-execute-sacrifice" id="btn-execute-sacrifice">
+                            Ofertar Sangue
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Condições Ativas -->
+                <div class="conditions-section">
+                    <h3 class="ritual-sub-heading">Condições &amp; Efeitos Mágicos Ativos</h3>
+                    <div class="conditions-chips-wrap" id="conditions-chips-wrap">
+                        <button type="button" class="cond-chip" data-cond="Concentração">Concentração</button>
+                        <button type="button" class="cond-chip" data-cond="Escudo Arcano">Escudo Arcano</button>
+                        <button type="button" class="cond-chip" data-cond="Acelerado">Acelerado</button>
+                        <button type="button" class="cond-chip" data-cond="Sangramento Leve">Sangramento Leve</button>
+                        <button type="button" class="cond-chip" data-cond="Sangramento Grave">Sangramento Grave</button>
+                        <button type="button" class="cond-chip" data-cond="Amaldiçoado">Amaldiçoado</button>
+                        <button type="button" class="cond-chip" data-cond="Queimando">Queimando</button>
+                        <button type="button" class="cond-chip" data-cond="Atordoado">Atordoado</button>
+                        <button type="button" class="cond-chip" data-cond="Exausto">Exausto</button>
+                        <button type="button" class="cond-chip" data-cond="Manto Sombrio">Manto Sombrio</button>
+                    </div>
+
+                    <div class="magia-field">
+                        <label for="conditions-notes" id="conditions-notes-label">Anotações Arcanas / Rituais / Duração em Rodadas</label>
+                        <textarea id="conditions-notes" rows="2" maxlength="280" placeholder="Ex: Égide Runa-Dourada ativa (3 rodadas restantes, +3 DEF)..."></textarea>
+                    </div>
+                </div>
+
+                <div class="magia-modal-footer blood-footer-end">
+                    <button type="button" class="btn-modal-save" id="btn-save-blood-modal">Concluir &amp; Sincronizar</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Temático -->
+    <div class="odr-toast magias-toast" id="odr-toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="../js/magias.js"></script>
+</body>
+</html>

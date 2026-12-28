@@ -1,0 +1,2359 @@
+/* ==========================================================================
+   ODR FORGE — PÁGINA DE MAGIAS & GRIMÓRIO (magias.css)
+   Suporte Dual Completo:
+   1. Modo Magia Negra (data-magic-mode="negra"): Preto #211F1E & Carmesim #BD1C1C
+   2. Modo Magia Arcana (data-magic-mode="arcana"): Pergaminho #D8C89A, Preto #171514
+      e Ouro Oficial #F3A93F / #DD8818 (herdando fontes e tokens de theme.css)
+   ========================================================================== */
+
+:root {
+    --magia-black: #211F1E;
+    --magia-black-deep: #171514;
+    --magia-black-elevated: #2A2726;
+    --magia-red: #BD1C1C;
+    --magia-red-bright: #DC2B2B;
+    --magia-red-soft: #D95353;
+    --magia-red-dark: #7D1111;
+    --magia-text-main: #EBE1D8;
+    --magia-text-sub: #C6C0BA;
+    --magia-text-muted: #9E9893;
+
+    /* Tokens do Modo Magia Arcana (sincronizados com theme.css e Magia arcana.png) */
+    --arcana-bg: #D8C89A;
+    --arcana-black: #171514;
+    --arcana-gold: #F3A93F;
+    --arcana-amber: #DD8818;
+    --arcana-ink: #282423;
+    --arcana-umber: #3A2207;
+    --arcana-parchment-light: #EBE1D8;
+
+    --navbar-height: 56px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================================================
+   1. FUNDO BASE E CAMADAS DAS ILUSTRAÇÕES (NEGRA & ARCANA — 1878x930)
+   ========================================================================== */
+body.odr-magias-body {
+    background-color: var(--magia-black);
+    background-image: none;
+    color: var(--magia-text-main);
+    font-family: var(--font-text, 'Eagle Lake', cursive);
+    height: 100vh;
+    max-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.26s ease, color 0.22s ease;
+}
+
+body.odr-magias-body::before {
+    display: none !important;
+}
+
+.magias-bg-canvas {
+    position: fixed;
+    inset: 0;
+    background-color: var(--magia-black);
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    transition: background-color 0.26s ease;
+}
+
+/* Camada superior (1878x930):
+   exibe as 5 velas + gato + ramo (Negra) ou os 4 pergaminhos + ornamento (Arcana)
+   logo abaixo da navbar, ocultando a faixa #000000 superior (0..60px) sem distorção */
+.bg-art-top {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1878 / 930;
+    top: calc(var(--navbar-height) - (100vw * 60.5 / 1878));
+    background: url('../assets/magias/magia-negra-bg.png') no-repeat top center / 100% 100%;
+    clip-path: inset(6.55% 0 65% 0);
+}
+
+/* Camada inferior direita (1878x930):
+   exibe a vela + caveira (Negra) ou o atril com grimório fechado (Arcana) */
+.bg-art-skull {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(100vw, calc(100vh * 1878 / 930));
+    aspect-ratio: 1878 / 930;
+    background: url('../assets/magias/magia-negra-bg.png') no-repeat bottom right / 100% 100%;
+    clip-path: inset(48% 0 0 68%);
+}
+
+/* --- MODO MAGIA ARCANA: FUNDO #D8C89A E ILUSTRAÇÃO Magia arcana.png --- */
+body.odr-magias-body[data-magic-mode="arcana"] {
+    background-color: var(--arcana-bg);
+    color: var(--arcana-ink);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magias-bg-canvas {
+    background-color: var(--arcana-bg);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .bg-art-top {
+    background-image: url('../assets/magias/magia-arcana-bg.png');
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .bg-art-skull {
+    background-image: url('../assets/magias/magia-arcana-bg.png');
+}
+
+/* ==========================================================================
+   2. CABEÇALHO SUPERIOR (TOP BAR — PADRÃO ODR FORGE)
+   ========================================================================== */
+.odr-magias-body .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    height: var(--navbar-height);
+    min-height: var(--navbar-height);
+    flex-shrink: 0;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0D0C0B;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='56' viewBox='0 0 520 56'%3E%3Cg fill='none' stroke='%23c8963e' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round' opacity='0.3'%3E%3Cpath d='M18,12 L18,46 L62,46 L62,22 L34,22 L34,36 L48,36'/%3E%3Cpath d='M86,10 L144,10 L144,44 L98,44 L98,24 L126,24'/%3E%3Cpath d='M168,14 L208,14 L208,42 L176,42 L176,28 L194,28'/%3E%3Cpath d='M224,18 L244,18 M234,18 L234,42'/%3E%3Cpath d='M276,12 L276,44 M292,14 L334,14 L334,44 L302,44 L302,26 L320,26'/%3E%3Cpath d='M356,38 L398,38 L398,12 L364,12'/%3E%3Cpath d='M422,44 L422,12 L486,12 L486,44 L444,44 L444,26 L468,26'/%3E%3Cpath d='M504,14 L504,44'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: center;
+    border-bottom: 2px solid rgba(189, 28, 28, 0.32);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .navbar {
+    border-bottom: 3px solid #0F0D0C;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.nav-left {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.menu-icon {
+    background: transparent;
+    border: none;
+    padding: 4px 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.menu-icon span {
+    font-size: 26px;
+    line-height: 1;
+    color: var(--color-gold, #F3A93F);
+}
+
+.menu-icon:hover {
+    background-color: rgba(243, 169, 63, 0.16);
+}
+
+.nav-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    min-width: 215px;
+    background-color: var(--magia-black);
+    border: 2px solid var(--magia-red);
+    border-radius: 6px;
+    padding: 6px 0;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.78);
+    z-index: 200;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .nav-dropdown {
+    background-color: var(--arcana-black);
+    border-color: var(--arcana-gold);
+}
+
+.nav-dropdown[hidden] {
+    display: none !important;
+}
+
+.nav-dropdown-link {
+    display: block;
+    padding: 9px 16px;
+    color: var(--magia-text-main);
+    text-decoration: none;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 13.5px;
+    letter-spacing: 0.5px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-dropdown-link:hover,
+.nav-dropdown-link.is-current {
+    background-color: rgba(189, 28, 28, 0.22);
+    color: #FF6B6B;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .nav-dropdown-link:hover,
+body.odr-magias-body[data-magic-mode="arcana"] .nav-dropdown-link.is-current {
+    background-color: rgba(243, 169, 63, 0.2);
+    color: var(--arcana-gold);
+}
+
+.odr-magias-body .logo-container {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.18s ease;
+}
+
+.odr-magias-body .logo-container:hover {
+    transform: scale(1.03);
+}
+
+.odr-magias-body .logo-img {
+    display: none;
+}
+
+.odr-magias-body .logo-text {
+    display: flex;
+    align-items: center;
+    color: var(--color-gold, #F3A93F);
+    margin: 0;
+}
+
+.odr-runic-logo {
+    height: 33px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+}
+
+.odr-magias-body .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.odr-magias-body .user-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-gold, #F3A93F);
+    padding: 2px;
+    object-fit: contain;
+    filter: sepia(1) saturate(3) hue-rotate(350deg) brightness(1.05);
+}
+
+.odr-magias-body .username {
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 14px;
+    color: var(--magia-text-main);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   3. HUD SUPERIOR CENTRALIZADO (STATUS + SELETOR MAGIA ARCANA / MAGIA NEGRA)
+   Posicionado exatamente no berço acima do ornamento horizontal do topo
+   ========================================================================== */
+.magias-top-hud {
+    position: fixed;
+    top: calc(var(--navbar-height) + 5px);
+    left: 53.5%;
+    transform: translateX(-50%);
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.magias-top-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 3px 16px;
+    border-radius: 999px;
+    background: rgba(33, 31, 30, 0.88);
+    border: 1px solid rgba(189, 28, 28, 0.28);
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: clamp(10.5px, 0.78vw, 13px);
+    letter-spacing: 0.7px;
+    color: var(--magia-text-sub);
+    white-space: nowrap;
+    transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magias-top-summary {
+    background: rgba(235, 225, 216, 0.84);
+    border: 1.4px solid rgba(74, 48, 18, 0.45);
+    box-shadow: 0 2px 8px rgba(58, 34, 7, 0.14);
+    color: var(--arcana-umber);
+}
+
+.summary-stat-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.summary-stat-btn {
+    background: transparent;
+    border: none;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.summary-stat-btn:hover {
+    color: var(--magia-text-main);
+    background-color: rgba(189, 28, 28, 0.18);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .summary-stat-btn:hover {
+    color: var(--arcana-ink);
+    background-color: rgba(243, 169, 63, 0.28);
+}
+
+.summary-label {
+    color: #A8A09A;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .summary-label {
+    color: var(--arcana-umber);
+}
+
+.summary-val {
+    color: var(--magia-text-main);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .summary-val {
+    color: var(--arcana-ink);
+}
+
+.summary-divider {
+    color: rgba(189, 28, 28, 0.55);
+    user-select: none;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .summary-divider {
+    color: rgba(74, 48, 18, 0.5);
+}
+
+.summary-inline-input {
+    width: 34px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed rgba(189, 28, 28, 0.55);
+    color: var(--magia-text-main);
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: inherit;
+    text-align: center;
+    padding: 0 2px;
+    outline: none;
+    -moz-appearance: textfield;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .summary-inline-input {
+    border-bottom-color: rgba(74, 48, 18, 0.65);
+    color: var(--arcana-ink);
+}
+
+.summary-inline-input::-webkit-outer-spin-button,
+.summary-inline-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.summary-inline-input:focus {
+    border-bottom-style: solid;
+    border-bottom-color: var(--magia-red);
+    color: #FF7373;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .summary-inline-input:focus {
+    border-bottom-color: var(--arcana-amber);
+    color: var(--arcana-umber);
+}
+
+.slots-max-input {
+    width: 26px;
+}
+
+/* Seletor de Vertente: Magia Arcana <-> Magia Negra */
+.magic-mode-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 999px;
+    background-color: rgba(20, 18, 17, 0.92);
+    border: 1.5px solid rgba(189, 28, 28, 0.52);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magic-mode-switcher {
+    background-color: var(--arcana-black);
+    border-color: var(--arcana-gold);
+    box-shadow: 0 4px 14px rgba(40, 26, 8, 0.32);
+}
+
+.mode-switch-tab {
+    border: none;
+    background: transparent;
+    color: #B9B2AB;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: clamp(10px, 0.72vw, 12px);
+    letter-spacing: 0.5px;
+    padding: 4px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mode-switch-tab:hover:not(.is-active) {
+    color: var(--magia-text-main);
+}
+
+body.odr-magias-body[data-magic-mode="negra"] .mode-switch-tab[data-mode="arcana"]:hover {
+    color: var(--arcana-gold);
+}
+
+/* Aba ativa em Magia Negra */
+.mode-switch-tab[data-mode="negra"].is-active {
+    background-color: var(--magia-red);
+    color: var(--magia-text-main);
+    box-shadow: 0 0 10px rgba(189, 28, 28, 0.5);
+}
+
+/* Aba ativa em Magia Arcana */
+.mode-switch-tab[data-mode="arcana"].is-active {
+    background: linear-gradient(180deg, var(--arcana-gold) 0%, var(--arcana-amber) 100%);
+    color: var(--arcana-black);
+    box-shadow: 0 0 10px rgba(243, 169, 63, 0.45);
+}
+
+.mode-tab-glyph {
+    font-size: 11px;
+    line-height: 1;
+}
+
+/* ==========================================================================
+   4. GRID PRINCIPAL (ESQUERDA: MAGIAS | DIREITA: GRIMÓRIO)
+   ========================================================================== */
+.magias-main {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    min-height: 0;
+    height: calc(100vh - var(--navbar-height));
+    width: 100%;
+    padding: 0 clamp(14px, 1.5vw, 28px) clamp(8px, 1.2vh, 14px);
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 24px;
+    pointer-events: none;
+}
+
+.magias-left-col,
+.magias-right-col {
+    pointer-events: auto;
+}
+
+/* ==========================================================================
+   5. COLUNA ESQUERDA: LEGENDAS DAS ARTES + LISTA DE CARDS + BOTÃO NOVO
+   ========================================================================== */
+.magias-left-col {
+    width: clamp(440px, 36.6vw, 685px);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Posiciona as legendas abaixo das 5 velas/gato (Negra) ou abaixo da linha
+   ondulada dos 4 pergaminhos (Arcana), sem cobrir nenhuma ilustração */
+.art-captions-row {
+    margin-top: clamp(78px, 7.65vw, 146px);
+    margin-bottom: clamp(6px, 0.9vh, 11px);
+    padding: 0 4px 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .art-captions-row {
+    margin-top: clamp(84px, 8.15vw, 156px);
+    justify-content: center;
+    pointer-events: none;
+}
+
+.candles-caption-zone {
+    position: relative;
+    width: 60%;
+    display: flex;
+    justify-content: center;
+}
+
+/* No modo Magia Arcana, oculta completamente o botão/pílula e o popover de ciclo,
+   deixando os 4 pergaminhos ilustrados 100% livres sem alterar o alinhamento da lista */
+body.odr-magias-body[data-magic-mode="arcana"] .candles-caption-zone {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .candles-rest-trigger,
+body.odr-magias-body[data-magic-mode="arcana"] .candle-popover {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .familiar-caption-zone {
+    display: none;
+}
+
+.candles-rest-trigger {
+    background: rgba(33, 31, 30, 0.72);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 2px 11px;
+    color: var(--magia-red-soft);
+    font-family: var(--font-text, 'Eagle Lake', cursive);
+    font-size: clamp(10.5px, 0.76vw, 13px);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, text-shadow 0.18s ease;
+}
+
+.candles-rest-trigger:hover {
+    color: #FF7A7A;
+    border-color: rgba(189, 28, 28, 0.55);
+    background: rgba(189, 28, 28, 0.14);
+    text-shadow: 0 0 8px rgba(189, 28, 28, 0.5);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .candles-rest-trigger {
+    background: rgba(235, 225, 216, 0.68);
+    border-color: rgba(74, 48, 18, 0.35);
+    color: var(--arcana-umber);
+    text-shadow: none;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .candles-rest-trigger:hover {
+    background: var(--arcana-black);
+    border-color: var(--arcana-gold);
+    color: var(--arcana-gold);
+    text-shadow: none;
+}
+
+.candle-spark {
+    color: var(--magia-red);
+    font-size: 11px;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .candle-spark {
+    color: var(--arcana-amber);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .candles-rest-trigger:hover .candle-spark {
+    color: var(--arcana-gold);
+}
+
+/* Popover do Ciclo de Descanso */
+.candle-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 8px;
+    width: 286px;
+    background-color: var(--magia-black);
+    border: 1.8px solid var(--magia-red);
+    border-radius: 8px;
+    padding: 11px 13px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), 0 0 14px rgba(189, 28, 28, 0.24);
+    z-index: 150;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .candle-popover {
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--arcana-black);
+    border-color: var(--arcana-gold);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.62), 0 0 14px rgba(243, 169, 63, 0.22);
+}
+
+.candle-popover[hidden] {
+    display: none !important;
+}
+
+.candle-popover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.candle-popover-title {
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 13px;
+    color: var(--magia-text-main);
+    letter-spacing: 0.6px;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .candle-popover-title {
+    color: var(--arcana-gold);
+}
+
+.popover-close-x {
+    background: transparent;
+    border: none;
+    color: var(--magia-text-sub);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.popover-close-x:hover {
+    color: var(--magia-red-bright);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .popover-close-x:hover {
+    color: var(--arcana-gold);
+}
+
+.candle-popover-desc {
+    margin: 0 0 9px;
+    font-size: 11px;
+    line-height: 1.38;
+    color: var(--magia-text-sub);
+}
+
+.candle-actions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.candle-action-btn {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 5px;
+    background: var(--magia-black-elevated);
+    border: 1px solid rgba(189, 28, 28, 0.48);
+    color: var(--magia-text-main);
+    font-family: var(--font-text, 'Eagle Lake', cursive);
+    font-size: 11.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.candle-action-btn span {
+    color: #FF7878;
+    font-size: 11px;
+}
+
+.candle-action-btn:hover {
+    background: rgba(189, 28, 28, 0.22);
+    border-color: var(--magia-red);
+}
+
+.candle-action-btn.is-full {
+    border-color: var(--magia-red);
+    background: rgba(189, 28, 28, 0.14);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .candle-action-btn {
+    border-color: rgba(243, 169, 63, 0.42);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .candle-action-btn span {
+    color: var(--arcana-gold);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .candle-action-btn:hover {
+    background: rgba(243, 169, 63, 0.2);
+    border-color: var(--arcana-gold);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .candle-action-btn.is-full {
+    border-color: var(--arcana-gold);
+    background: rgba(243, 169, 63, 0.14);
+}
+
+/* Legenda Familiar: Mia (Modo Magia Negra) */
+.familiar-caption-zone {
+    margin-left: auto;
+    padding-right: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--magia-red-soft);
+    font-size: clamp(10.5px, 0.76vw, 13px);
+}
+
+.familiar-label {
+    color: var(--magia-red-soft);
+    cursor: pointer;
+}
+
+.familiar-input {
+    width: 68px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed rgba(189, 28, 28, 0.4);
+    color: #E37B7B;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
+    font-size: inherit;
+    padding: 0 2px;
+    outline: none;
+    transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.familiar-input:focus {
+    border-bottom-style: solid;
+    border-bottom-color: var(--magia-red);
+    color: var(--magia-text-main);
+}
+
+.paw-icon {
+    width: 13px;
+    height: 13px;
+    color: var(--magia-red);
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   6. LISTA DE CARDS DE MAGIA (SCROLL PRÓPRIO + TEMPLATES NEGRA E ARCANA)
+   ========================================================================== */
+.spells-list-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--magia-red) var(--magia-black);
+}
+
+.spells-list-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.spells-list-scroll::-webkit-scrollbar-track {
+    background: var(--magia-black);
+    border-radius: 999px;
+}
+
+.spells-list-scroll::-webkit-scrollbar-thumb {
+    background: var(--magia-red);
+    border-radius: 999px;
+}
+
+.spells-list-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--magia-red-bright);
+}
+
+/* Scrollbar Preto & Dourado no modo Magia Arcana */
+body.odr-magias-body[data-magic-mode="arcana"] .spells-list-scroll {
+    scrollbar-color: var(--arcana-black) rgba(74, 48, 18, 0.22);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spells-list-scroll::-webkit-scrollbar-track {
+    background: rgba(74, 48, 18, 0.2);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spells-list-scroll::-webkit-scrollbar-thumb {
+    background: var(--arcana-black);
+    border: 1px solid var(--arcana-gold);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spells-list-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--arcana-amber);
+}
+
+.spells-cards-stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1.1vh, 13px);
+    padding-bottom: 6px;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spells-cards-stack {
+    gap: clamp(4px, 0.65vh, 8px);
+}
+
+.spells-empty-state {
+    margin-top: 12px;
+    padding: 26px 20px;
+    border: 1.5px dashed rgba(189, 28, 28, 0.5);
+    border-radius: 8px;
+    background: rgba(23, 21, 20, 0.72);
+    text-align: center;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spells-empty-state {
+    border-color: rgba(74, 48, 18, 0.58);
+    background: rgba(235, 225, 216, 0.68);
+}
+
+.spells-empty-state[hidden] {
+    display: none !important;
+}
+
+.spells-empty-title {
+    margin: 0 0 6px;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 16px;
+    color: var(--magia-text-main);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spells-empty-title {
+    color: var(--arcana-umber);
+}
+
+.spells-empty-sub {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--magia-text-sub);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spells-empty-sub {
+    color: var(--arcana-ink);
+}
+
+/* Card Individual de Magia */
+.spell-card {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, filter 0.2s ease;
+}
+
+.spell-card:hover {
+    transform: translateX(2px);
+}
+
+.spell-card.is-cast-flash {
+    animation: spellCastPulse 0.48s ease-out;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spell-card.is-cast-flash {
+    animation: spellCastPulseGold 0.48s ease-out;
+}
+
+.spell-card.is-cast-denied {
+    animation: spellCastShake 0.36s ease-in-out;
+}
+
+@keyframes spellCastPulse {
+    0%   { filter: drop-shadow(0 0 0 rgba(189, 28, 28, 0)); }
+    35%  { filter: drop-shadow(0 0 16px rgba(220, 43, 43, 0.85)); }
+    100% { filter: drop-shadow(0 0 0 rgba(189, 28, 28, 0)); }
+}
+
+@keyframes spellCastPulseGold {
+    0%   { filter: drop-shadow(0 0 0 rgba(243, 169, 63, 0)); }
+    35%  { filter: drop-shadow(0 0 16px rgba(243, 169, 63, 0.92)); }
+    100% { filter: drop-shadow(0 0 0 rgba(243, 169, 63, 0)); }
+}
+
+@keyframes spellCastShake {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-5px); }
+    50%      { transform: translateX(5px); }
+    75%      { transform: translateX(-3px); }
+}
+
+/* --- FAIXA SUPERIOR DO CARD (MAGIA NEGRA: caixa-magia.png 889x259) --- */
+.spell-card-header {
+    width: 100%;
+    aspect-ratio: 889 / 74;
+    background-image: url('../assets/magias/caixa-magia.png');
+    background-repeat: no-repeat;
+    background-size: 100% calc(100% * 259 / 74);
+    background-position: center top;
+    box-sizing: border-box;
+    padding: 1.5% 10.8% 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* --- FAIXA SUPERIOR DO CARD (MAGIA ARCANA: caixa-magia-arcana.png 875x281) ---
+   Linhas 0..87 (margem transparente 0..24 + faixa preta 25..87 com arabesco dourado em x=29.5%..75.8%
+   e gota dourada em x=91.1%..93.9%) */
+body.odr-magias-body[data-magic-mode="arcana"] .spell-card-header {
+    aspect-ratio: 875 / 88;
+    background-image: url('../assets/magias/caixa-magia-arcana.png');
+    background-size: 100% calc(100% * 281 / 88);
+    background-position: center top;
+    padding: 2.86% 9.8% 0 4.4%;
+}
+
+.spell-title-text {
+    margin: 0;
+    max-width: 74%;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: clamp(13px, 1.08vw, 18.5px);
+    font-weight: 400;
+    color: var(--magia-text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+/* Em Magia Arcana, o título respeita estritamente a área à esquerda do arabesco dourado (max 25%) */
+body.odr-magias-body[data-magic-mode="arcana"] .spell-title-text {
+    max-width: 25.2%;
+    color: var(--arcana-gold);
+    font-size: clamp(9.5px, 0.75vw, 13.2px);
+    line-height: 1.08;
+    letter-spacing: 0.4px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.spell-header-mana {
+    margin-left: auto;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: clamp(11px, 0.88vw, 15px);
+    color: var(--magia-text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.82);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spell-header-mana {
+    color: var(--arcana-gold);
+    font-size: clamp(10.5px, 0.84vw, 14.5px);
+}
+
+/* --- CORPO DO CARD (MAGIA NEGRA: linhas 74..259 de 889x259) --- */
+.spell-card-body {
+    width: 100%;
+    margin-top: -1px;
+    background-image: url('../assets/magias/caixa-magia.png');
+    background-repeat: no-repeat;
+    background-size: 100% calc(100% * 259 / 185);
+    background-position: center bottom;
+    box-sizing: border-box;
+    padding: clamp(6px, 0.8vh, 10px) 6.6% clamp(16px, 2.3vh, 25px) 5.2%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: stretch;
+}
+
+/* --- CORPO DO CARD (MAGIA ARCANA: linhas 88..281 de 875x281 — fundo bege-oliva #B4A57B) --- */
+body.odr-magias-body[data-magic-mode="arcana"] .spell-card-body {
+    background-image: url('../assets/magias/caixa-magia-arcana.png');
+    background-size: 100% calc(100% * 281 / 193);
+    background-position: center bottom;
+    /* Padding inferior garante que botões fiquem acima da barra preta pontilhada do rodapé */
+    padding: clamp(7px, 0.9vh, 11px) 5.4% clamp(30px, 5.7%, 40px) 5%;
+}
+
+.spell-body-left {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5px;
+}
+
+.spell-meta-line {
+    font-size: clamp(10px, 0.72vw, 12px);
+    color: #9D9690;
+    line-height: 1.3;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spell-meta-line {
+    color: var(--arcana-umber);
+}
+
+.spell-exec-line {
+    font-size: clamp(10.5px, 0.75vw, 12.5px);
+    color: #D7D0C8;
+    line-height: 1.32;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spell-exec-line {
+    color: var(--arcana-ink);
+}
+
+.spell-exec-sac {
+    color: #EE5D5D;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spell-exec-sac {
+    color: #8E1515;
+}
+
+/* Seletor Interativo de Nível: NVL [1] 2 3 ou Nível Único */
+.spell-tier-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 1px 0;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: clamp(9.5px, 0.68vw, 11.5px);
+    color: #9D9690;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spell-tier-row {
+    color: var(--arcana-umber);
+}
+
+.tier-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    padding: 0 5px;
+    color: #9D9690;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: inherit;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tier-btn:hover {
+    color: var(--magia-text-main);
+    border-color: rgba(189, 28, 28, 0.5);
+}
+
+.tier-btn.is-active {
+    color: #FF6E6E;
+    background: rgba(189, 28, 28, 0.2);
+    border-color: var(--magia-red);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .tier-btn {
+    color: var(--arcana-umber);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .tier-btn:hover {
+    color: var(--arcana-ink);
+    border-color: rgba(58, 34, 7, 0.55);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .tier-btn.is-active {
+    background: var(--arcana-black);
+    color: var(--arcana-gold);
+    border-color: var(--arcana-gold);
+}
+
+.tier-unique-tag {
+    color: #A9A29C;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .tier-unique-tag {
+    color: var(--arcana-umber);
+}
+
+.spell-effect-line {
+    font-size: clamp(10.5px, 0.76vw, 12.8px);
+    color: var(--magia-text-main);
+    line-height: 1.32;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spell-effect-line {
+    color: var(--arcana-ink);
+}
+
+.spell-desc-line {
+    margin: 0;
+    font-size: clamp(10px, 0.71vw, 12px);
+    color: #ACA59E;
+    line-height: 1.34;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spell-desc-line {
+    color: var(--arcana-umber);
+}
+
+/* Rodapé Esquerdo: Editar | Excluir */
+.spell-card-actions {
+    margin-top: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.spell-mini-action {
+    background: transparent;
+    border: none;
+    padding: 1px 3px;
+    color: #8E8781;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
+    font-size: clamp(9.5px, 0.68vw, 11px);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.spell-mini-action:hover {
+    color: var(--magia-text-main);
+}
+
+.spell-mini-action.is-delete:hover {
+    color: #FF5C5C;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spell-mini-action {
+    color: var(--arcana-umber);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spell-mini-action:hover {
+    color: #000000;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spell-mini-action.is-delete:hover {
+    color: #981616;
+}
+
+.spell-actions-sep {
+    color: rgba(189, 28, 28, 0.38);
+    font-size: 10px;
+    user-select: none;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .spell-actions-sep {
+    color: rgba(58, 34, 7, 0.42);
+}
+
+/* Corpo Direito do Card: Botão CONJURAR + Toggle "✓ No Grimório" */
+.spell-body-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-top: 6px;
+    gap: 8px;
+}
+
+.btn-cast-spell {
+    padding: clamp(6px, 0.75vh, 9px) clamp(10px, 0.95vw, 15px);
+    border-radius: 4px;
+    background: linear-gradient(180deg, rgba(189, 28, 28, 0.28) 0%, rgba(33, 31, 30, 0.96) 100%);
+    border: 1.5px solid var(--magia-red);
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.6),
+        inset 0 0 8px rgba(189, 28, 28, 0.22);
+    color: #F27474;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: clamp(10px, 0.73vw, 12.5px);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+}
+
+.btn-cast-spell:hover {
+    background: linear-gradient(180deg, var(--magia-red) 0%, #861212 100%);
+    color: var(--magia-text-main);
+    box-shadow:
+        0 4px 14px rgba(189, 28, 28, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transform: translateY(-1px);
+}
+
+/* Botão CONJURAR em Preto & Ouro no Modo Magia Arcana */
+body.odr-magias-body[data-magic-mode="arcana"] .btn-cast-spell {
+    background: linear-gradient(180deg, #25221F 0%, #0F0D0C 100%);
+    border-color: var(--arcana-gold);
+    color: var(--arcana-gold);
+    box-shadow:
+        0 3px 9px rgba(26, 18, 8, 0.42),
+        inset 0 0 6px rgba(243, 169, 63, 0.18);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .btn-cast-spell:hover {
+    background: linear-gradient(180deg, var(--arcana-gold) 0%, var(--arcana-amber) 100%);
+    border-color: var(--arcana-black);
+    color: var(--arcana-black);
+    box-shadow:
+        0 4px 14px rgba(243, 169, 63, 0.55),
+        inset 0 1px 0 rgba(255, 248, 224, 0.65);
+}
+
+.btn-cast-spell:active {
+    transform: translateY(1px);
+}
+
+.btn-grimoire-slot {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
+    font-size: clamp(9.5px, 0.68vw, 11.2px);
+    color: #7D7772;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.btn-grimoire-slot:hover {
+    color: var(--magia-text-sub);
+    border-color: rgba(189, 28, 28, 0.38);
+}
+
+.btn-grimoire-slot.is-inscribed {
+    color: #C9B99A;
+}
+
+.btn-grimoire-slot.is-inscribed .slot-check-mark {
+    color: var(--magia-red-soft);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .btn-grimoire-slot {
+    color: rgba(58, 34, 7, 0.78);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .btn-grimoire-slot:hover {
+    color: var(--arcana-ink);
+    border-color: rgba(58, 34, 7, 0.45);
+    background: rgba(235, 225, 216, 0.35);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .btn-grimoire-slot.is-inscribed {
+    color: var(--arcana-ink);
+    background: rgba(26, 24, 23, 0.1);
+    border-color: rgba(58, 34, 7, 0.38);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .btn-grimoire-slot.is-inscribed .slot-check-mark {
+    color: #8A5205;
+}
+
+/* Botão Inferior Esquerdo: + ADICIONAR NOVA MAGIA */
+.add-spell-bar {
+    padding-top: clamp(6px, 0.9vh, 10px);
+    flex-shrink: 0;
+}
+
+.btn-add-spell {
+    padding: clamp(7px, 0.95vh, 10px) 16px;
+    border-radius: 4px;
+    background-color: var(--magia-black);
+    border: 1.5px solid var(--magia-red);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+    color: #E26464;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: clamp(10.5px, 0.76vw, 13px);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
+}
+
+.btn-add-spell:hover {
+    background-color: var(--magia-red);
+    color: var(--magia-text-main);
+    box-shadow: 0 4px 16px rgba(189, 28, 28, 0.45);
+    transform: translateY(-1px);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .btn-add-spell {
+    background-color: var(--arcana-black);
+    border-color: var(--arcana-gold);
+    color: var(--arcana-gold);
+    box-shadow: 0 4px 12px rgba(40, 26, 8, 0.36);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .btn-add-spell:hover {
+    background: linear-gradient(180deg, var(--arcana-gold) 0%, var(--arcana-amber) 100%);
+    border-color: var(--arcana-black);
+    color: var(--arcana-black);
+    box-shadow: 0 5px 16px rgba(243, 169, 63, 0.45);
+}
+
+.add-plus-icon {
+    font-size: 15px;
+    line-height: 1;
+}
+
+/* ==========================================================================
+   7. COLUNA DIREITA: PAINEL DO GRIMÓRIO (NEGRA & ARCANA)
+   ========================================================================== */
+.magias-right-col {
+    width: clamp(355px, 31.2vw, 575px);
+    margin-top: clamp(14px, 2.2vh, 26px);
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.grimoire-panel-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 512 / 252;
+    background: url('../assets/magias/grimorio-painel.png') no-repeat center / 100% 100%;
+    box-sizing: border-box;
+    padding: 8.2% 33% 22% 8.2%;
+    display: flex;
+    align-items: flex-start;
+}
+
+/* Painel do Grimório Arcano (471x221):
+   O ornamento dourado central da base começa em Y=62%, os pontilhados laterais estão em
+   X=5.5% e 94.5% e as estrelas ficam nos cantos inferiores. O padding mantém todo o
+   conteúdo na metade superior e central sem jamais encostar nos ornamentos! */
+body.odr-magias-body[data-magic-mode="arcana"] .grimoire-panel-card {
+    aspect-ratio: 471 / 221;
+    background-image: url('../assets/magias/grimorio-arcano-painel.png');
+    padding: 4.8% 10.2% 39.5% 10.2%;
+    justify-content: center;
+    filter: drop-shadow(0 8px 20px rgba(40, 26, 8, 0.34));
+}
+
+.grimoire-safe-content {
+    width: 100%;
+    background: radial-gradient(
+        ellipse 95% 92% at 44% 48%,
+        var(--magia-black) 64%,
+        rgba(33, 31, 30, 0.88) 84%,
+        rgba(33, 31, 30, 0) 100%
+    );
+    padding: 2px 6px 4px 2px;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(5px, 0.85vh, 10px);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grimoire-safe-content {
+    background: transparent;
+    padding: 0;
+    gap: clamp(3px, 0.55vh, 7px);
+    align-items: center;
+}
+
+.grimoire-title-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid transparent;
+    padding: 0 2px 2px;
+    color: #E05A5A;
+    font-family: var(--font-text, 'Eagle Lake', cursive);
+    font-style: italic;
+    font-size: clamp(14px, 1.15vw, 20px);
+    outline: none;
+    transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.grimoire-title-input:hover,
+.grimoire-title-input:focus {
+    border-bottom-color: rgba(189, 28, 28, 0.6);
+    color: #FF7878;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grimoire-title-input {
+    text-align: center;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-style: normal;
+    font-size: clamp(13.5px, 1.08vw, 19px);
+    letter-spacing: 0.6px;
+    color: var(--arcana-gold);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grimoire-title-input:hover,
+body.odr-magias-body[data-magic-mode="arcana"] .grimoire-title-input:focus {
+    border-bottom-color: rgba(243, 169, 63, 0.65);
+    color: #FFE09E;
+}
+
+.grimoire-stats-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3px, 0.55vh, 7px);
+}
+
+/* Em Magia Arcana, organiza a lista em 2 colunas enxutas na metade superior da caixa preta */
+body.odr-magias-body[data-magic-mode="arcana"] .grimoire-stats-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+    row-gap: clamp(2px, 0.42vh, 5px);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grim-row-schools {
+    grid-column: 1 / -1;
+}
+
+.grimoire-stat-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: clamp(10.5px, 0.78vw, 13.5px);
+    color: var(--magia-text-sub);
+    line-height: 1.3;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grimoire-stat-row {
+    font-size: clamp(10px, 0.73vw, 12.8px);
+    color: var(--arcana-parchment-light);
+    line-height: 1.25;
+}
+
+.grim-bullet {
+    color: var(--magia-red);
+    font-size: 13px;
+    line-height: 1;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grim-bullet {
+    color: var(--arcana-gold);
+}
+
+.grimoire-inline-text {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed transparent;
+    color: var(--magia-text-sub);
+    font-family: var(--font-text, 'Eagle Lake', cursive);
+    font-size: inherit;
+    padding: 0 2px;
+    outline: none;
+    transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.grimoire-inline-text:hover,
+.grimoire-inline-text:focus {
+    border-bottom-color: rgba(189, 28, 28, 0.55);
+    color: var(--magia-text-main);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grimoire-inline-text {
+    color: var(--arcana-parchment-light);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grimoire-inline-text:hover,
+body.odr-magias-body[data-magic-mode="arcana"] .grimoire-inline-text:focus {
+    border-bottom-color: rgba(243, 169, 63, 0.65);
+    color: var(--arcana-gold);
+}
+
+.grim-key {
+    color: #B4ADA6;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grim-key {
+    color: #D7CEBF;
+}
+
+.grim-val {
+    font-weight: 400;
+    color: var(--magia-text-main);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grim-val {
+    color: var(--arcana-gold);
+}
+
+.grim-mana-highlight {
+    color: #EFE5D8;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grim-mana-highlight {
+    color: var(--arcana-gold);
+}
+
+/* Legenda/Atalho abaixo do Grimório */
+.grimoire-sub-actions {
+    margin-top: 6px;
+    display: flex;
+    justify-content: center;
+}
+
+.blood-conditions-trigger {
+    background: rgba(33, 31, 30, 0.78);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 3px 14px;
+    color: var(--magia-red-soft);
+    font-family: var(--font-text, 'Eagle Lake', cursive);
+    font-size: clamp(10.5px, 0.78vw, 13px);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.blood-conditions-trigger:hover {
+    color: #FF7878;
+    border-color: rgba(189, 28, 28, 0.6);
+    background: rgba(189, 28, 28, 0.16);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .blood-conditions-trigger {
+    background: rgba(235, 225, 216, 0.72);
+    border-color: rgba(74, 48, 18, 0.38);
+    color: var(--arcana-umber);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .blood-conditions-trigger:hover {
+    background: var(--arcana-black);
+    border-color: var(--arcana-gold);
+    color: var(--arcana-gold);
+}
+
+.conditions-count-pill {
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--magia-red);
+    color: var(--magia-text-main);
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 10.5px;
+    line-height: 1.45;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .conditions-count-pill {
+    background: var(--arcana-black);
+    border: 1px solid var(--arcana-gold);
+    color: var(--arcana-gold);
+}
+
+.conditions-count-pill[hidden] {
+    display: none !important;
+}
+
+/* ==========================================================================
+   8. PÍLULA DE NAVEGAÇÃO INFERIOR DIREITA
+      - Modo Magia Negra: Aba "Magias" em #BD1C1C
+      - Modo Magia Arcana: Aba "Magias" em Dourado & Preto (#F3A93F / #171514)
+   ========================================================================== */
+.sheet-footer {
+    position: fixed;
+    right: 20px;
+    bottom: 12px;
+    z-index: 60;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.magias-segmented-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background-color: rgba(23, 21, 20, 0.92);
+    border: 1.5px solid rgba(189, 28, 28, 0.48);
+    border-radius: 999px;
+    padding: 4px 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+    transition: border-color 0.22s ease, background-color 0.22s ease;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magias-segmented-tabs {
+    background-color: rgba(23, 21, 20, 0.95);
+    border: 2px solid var(--arcana-gold);
+    box-shadow: 0 6px 18px rgba(26, 18, 8, 0.45);
+}
+
+.magias-segmented-tabs .seg-tab {
+    border: none;
+    background: transparent;
+    color: #B9B2AB;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 12.5px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    letter-spacing: 0.4px;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.magias-segmented-tabs .seg-tab:hover:not(.is-active) {
+    color: var(--magia-text-main);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magias-segmented-tabs .seg-tab:hover:not(.is-active) {
+    color: var(--arcana-gold);
+}
+
+.magias-segmented-tabs .seg-tab.is-active {
+    background-color: var(--magia-red);
+    color: var(--magia-text-main);
+    box-shadow: 0 0 12px rgba(189, 28, 28, 0.55);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magias-segmented-tabs .seg-tab.is-active {
+    background: linear-gradient(180deg, var(--arcana-gold) 0%, var(--arcana-amber) 100%);
+    color: var(--arcana-black);
+    box-shadow: 0 0 10px rgba(243, 169, 63, 0.45);
+}
+
+.seg-divider {
+    color: rgba(255, 255, 255, 0.16);
+    font-size: 12px;
+    user-select: none;
+}
+
+/* ==========================================================================
+   9. MODAIS (ADAPTAM AUTOMATICAMENTE ENTRE TEMA SOMBRIO E TEMA ARCANO)
+   ========================================================================== */
+.magia-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 240;
+    background: rgba(8, 7, 7, 0.82);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    box-sizing: border-box;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magia-modal-backdrop {
+    background: rgba(20, 14, 7, 0.72);
+}
+
+.magia-modal-backdrop[hidden] {
+    display: none !important;
+}
+
+.magia-modal-card {
+    width: 100%;
+    max-width: 630px;
+    max-height: 90vh;
+    background-color: var(--magia-black);
+    border: 2px solid var(--magia-red);
+    border-radius: 8px;
+    box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.9),
+        0 0 24px rgba(189, 28, 28, 0.22);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Modal em estética Arcana: Pergaminho, Preto e Dourado */
+body.odr-magias-body[data-magic-mode="arcana"] .magia-modal-card {
+    background-color: var(--arcana-bg);
+    background-image: radial-gradient(circle at 50% 42%, #EBE1D8 0%, #D8C89A 68%, #C2A986 100%);
+    border: 2.5px solid var(--arcana-black);
+    box-shadow:
+        inset 0 0 0 2px var(--arcana-gold),
+        0 24px 60px rgba(0, 0, 0, 0.75);
+}
+
+.blood-modal-card {
+    max-width: 560px;
+}
+
+.magia-modal-header {
+    padding: 14px 20px;
+    background: linear-gradient(90deg, rgba(189, 28, 28, 0.24) 0%, rgba(23, 21, 20, 0.96) 100%);
+    border-bottom: 1.5px solid rgba(189, 28, 28, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magia-modal-header {
+    background: var(--arcana-black);
+    border-bottom: 2px solid var(--arcana-gold);
+}
+
+.magia-modal-kicker {
+    display: block;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--magia-red-soft);
+    margin-bottom: 2px;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magia-modal-kicker {
+    color: var(--arcana-gold);
+}
+
+.magia-modal-title {
+    margin: 0;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--magia-text-main);
+}
+
+.magia-modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 5px;
+    border: 1px solid rgba(189, 28, 28, 0.5);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--magia-text-main);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.magia-modal-close:hover {
+    background: var(--magia-red);
+    border-color: var(--magia-red);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magia-modal-close {
+    border-color: rgba(243, 169, 63, 0.55);
+    color: var(--arcana-gold);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magia-modal-close:hover {
+    background: var(--arcana-gold);
+    border-color: var(--arcana-gold);
+    color: var(--arcana-black);
+}
+
+.magia-modal-form,
+.blood-modal-body {
+    padding: 16px 20px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--magia-red) var(--magia-black);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magia-modal-form,
+body.odr-magias-body[data-magic-mode="arcana"] .blood-modal-body {
+    scrollbar-color: var(--arcana-black) rgba(74, 48, 18, 0.18);
+}
+
+.magia-form-grid {
+    display: grid;
+    gap: 11px;
+}
+
+.magia-form-grid.grid-2 {
+    grid-template-columns: 1.25fr 1fr;
+}
+
+.magia-form-grid.grid-3-name {
+    grid-template-columns: 1.35fr 0.85fr 1fr;
+}
+
+.magia-form-grid.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.magia-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.magia-field[hidden] {
+    display: none !important;
+}
+
+.magia-field label {
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #D2C8BE;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magia-field label {
+    color: var(--arcana-umber);
+}
+
+.magia-field input,
+.magia-field select,
+.magia-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border-radius: 5px;
+    border: 1.4px solid rgba(189, 28, 28, 0.45);
+    background-color: var(--magia-black-deep);
+    color: var(--magia-text-main);
+    font-family: var(--font-text, 'Eagle Lake', cursive);
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magia-field input,
+body.odr-magias-body[data-magic-mode="arcana"] .magia-field select,
+body.odr-magias-body[data-magic-mode="arcana"] .magia-field textarea {
+    border-color: rgba(74, 48, 18, 0.6);
+    background-color: #F4ECE2;
+    color: var(--arcana-ink);
+}
+
+.magia-field textarea {
+    resize: vertical;
+    min-height: 58px;
+}
+
+.magia-field input::placeholder,
+.magia-field textarea::placeholder {
+    color: #77706B;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magia-field input::placeholder,
+body.odr-magias-body[data-magic-mode="arcana"] .magia-field textarea::placeholder {
+    color: #8A6D4A;
+}
+
+.magia-field input:focus,
+.magia-field select:focus,
+.magia-field textarea:focus {
+    border-color: var(--magia-red);
+    box-shadow: 0 0 0 2px rgba(189, 28, 28, 0.22);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magia-field input:focus,
+body.odr-magias-body[data-magic-mode="arcana"] .magia-field select:focus,
+body.odr-magias-body[data-magic-mode="arcana"] .magia-field textarea:focus {
+    border-color: var(--arcana-amber);
+    background-color: #FAF6F0;
+    box-shadow: 0 0 0 2px rgba(221, 136, 24, 0.22);
+}
+
+.magia-modal-footer {
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(189, 28, 28, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magia-modal-footer {
+    border-top-color: rgba(74, 48, 18, 0.3);
+}
+
+.blood-footer-end {
+    justify-content: flex-end;
+}
+
+.grimoire-check-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--magia-text-sub);
+    cursor: pointer;
+    user-select: none;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grimoire-check-wrap {
+    color: var(--arcana-umber);
+}
+
+.grimoire-check-wrap input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.grimoire-check-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1.6px solid var(--magia-red);
+    background: var(--magia-black-deep);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grimoire-check-box {
+    border-color: var(--arcana-black);
+    background: #F4ECE2;
+}
+
+.grimoire-check-wrap input:checked + .grimoire-check-box {
+    background: var(--magia-red);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grimoire-check-wrap input:checked + .grimoire-check-box {
+    background: var(--arcana-black);
+    border-color: var(--arcana-gold);
+}
+
+.grimoire-check-wrap input:checked + .grimoire-check-box::after {
+    content: "✓";
+    color: var(--magia-text-main);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .grimoire-check-wrap input:checked + .grimoire-check-box::after {
+    color: var(--arcana-gold);
+}
+
+.magia-modal-btns {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.btn-modal-cancel,
+.btn-modal-save {
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 12.5px;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.btn-modal-cancel {
+    background: transparent;
+    border: 1.4px solid rgba(255, 255, 255, 0.22);
+    color: var(--magia-text-sub);
+}
+
+.btn-modal-cancel:hover {
+    border-color: rgba(255, 255, 255, 0.48);
+    color: var(--magia-text-main);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .btn-modal-cancel {
+    border-color: rgba(74, 48, 18, 0.55);
+    color: var(--arcana-umber);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .btn-modal-cancel:hover {
+    background: rgba(74, 48, 18, 0.12);
+    border-color: var(--arcana-ink);
+    color: var(--arcana-ink);
+}
+
+.btn-modal-save {
+    background: var(--magia-red);
+    border: 1.5px solid #E03E3E;
+    color: var(--magia-text-main);
+    box-shadow: 0 4px 12px rgba(189, 28, 28, 0.4);
+}
+
+.btn-modal-save:hover {
+    background: var(--magia-red-bright);
+    transform: translateY(-1px);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .btn-modal-save {
+    background: var(--arcana-black);
+    border-color: var(--arcana-gold);
+    color: var(--arcana-gold);
+    box-shadow: 0 4px 12px rgba(26, 18, 8, 0.35);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .btn-modal-save:hover {
+    background: linear-gradient(180deg, var(--arcana-gold) 0%, var(--arcana-amber) 100%);
+    border-color: var(--arcana-black);
+    color: var(--arcana-black);
+}
+
+/* Modal 2: Foco Arcano / Sacrifício de Sangue & Condições */
+.vital-sync-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.vital-sync-box {
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--magia-black-deep);
+    border: 1px solid rgba(189, 28, 28, 0.38);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .vital-sync-box {
+    background: rgba(235, 225, 216, 0.65);
+    border-color: rgba(74, 48, 18, 0.45);
+}
+
+.vital-sync-label {
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 11px;
+    color: var(--magia-red-soft);
+    letter-spacing: 0.6px;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .vital-sync-label {
+    color: var(--arcana-umber);
+}
+
+.vital-sync-inputs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--magia-text-sub);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .vital-sync-inputs {
+    color: var(--arcana-umber);
+}
+
+.vital-sync-inputs input {
+    width: 68px;
+    padding: 5px 7px;
+    border-radius: 4px;
+    border: 1px solid rgba(189, 28, 28, 0.45);
+    background: var(--magia-black);
+    color: var(--magia-text-main);
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .vital-sync-inputs input {
+    border-color: rgba(74, 48, 18, 0.6);
+    background: #FAF6F0;
+    color: var(--arcana-ink);
+}
+
+.vital-sync-inputs input:focus {
+    border-color: var(--magia-red);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .vital-sync-inputs input:focus {
+    border-color: var(--arcana-amber);
+}
+
+.sacrifice-ritual-box,
+.conditions-section {
+    padding: 12px 13px;
+    border-radius: 6px;
+    background: rgba(23, 21, 20, 0.68);
+    border: 1px solid rgba(189, 28, 28, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .sacrifice-ritual-box,
+body.odr-magias-body[data-magic-mode="arcana"] .conditions-section {
+    background: rgba(235, 225, 216, 0.58);
+    border-color: rgba(74, 48, 18, 0.38);
+}
+
+.ritual-sub-heading {
+    margin: 0;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--magia-text-main);
+    letter-spacing: 0.5px;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .ritual-sub-heading {
+    color: var(--arcana-umber);
+}
+
+.sacrifice-controls-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto;
+    align-items: end;
+    gap: 9px;
+}
+
+.sac-arrow {
+    padding-bottom: 8px;
+    color: var(--magia-red);
+    font-size: 18px;
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .sac-arrow {
+    color: var(--arcana-umber);
+}
+
+.btn-execute-sacrifice {
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 5px;
+    background: rgba(189, 28, 28, 0.24);
+    border: 1.5px solid var(--magia-red);
+    color: #FF7878;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 11.5px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-execute-sacrifice:hover {
+    background: var(--magia-red);
+    color: var(--magia-text-main);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .btn-execute-sacrifice {
+    background: var(--arcana-black);
+    border-color: var(--arcana-gold);
+    color: var(--arcana-gold);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .btn-execute-sacrifice:hover {
+    background: linear-gradient(180deg, var(--arcana-gold) 0%, var(--arcana-amber) 100%);
+    border-color: var(--arcana-black);
+    color: var(--arcana-black);
+}
+
+.conditions-chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cond-chip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--magia-black);
+    border: 1px solid rgba(189, 28, 28, 0.38);
+    color: var(--magia-text-sub);
+    font-family: var(--font-text, 'Eagle Lake', cursive);
+    font-size: 11px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cond-chip:hover {
+    border-color: var(--magia-red);
+    color: var(--magia-text-main);
+}
+
+.cond-chip.is-active {
+    background: var(--magia-red);
+    border-color: #E23D3D;
+    color: var(--magia-text-main);
+    box-shadow: 0 0 8px rgba(189, 28, 28, 0.45);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .cond-chip {
+    background: rgba(250, 246, 240, 0.85);
+    border-color: rgba(74, 48, 18, 0.48);
+    color: var(--arcana-umber);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .cond-chip:hover {
+    border-color: var(--arcana-ink);
+    color: var(--arcana-ink);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .cond-chip.is-active {
+    background: var(--arcana-black);
+    border-color: var(--arcana-gold);
+    color: var(--arcana-gold);
+    box-shadow: 0 2px 6px rgba(26, 18, 8, 0.3);
+}
+
+/* Toast Adaptável */
+.magias-toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 260;
+    background-color: var(--magia-black-deep);
+    color: var(--magia-text-main);
+    border: 1.8px solid var(--magia-red);
+    padding: 9px 22px;
+    border-radius: 999px;
+    font-family: var(--font-title, 'Uncial Antiqua', serif);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 16px rgba(189, 28, 28, 0.35);
+}
+
+body.odr-magias-body[data-magic-mode="arcana"] .magias-toast {
+    background-color: var(--arcana-black);
+    color: var(--arcana-gold);
+    border-color: var(--arcana-gold);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 14px rgba(243, 169, 63, 0.3);
+}
+
+.magias-toast[hidden] {
+    display: none !important;
+}
+
+/* ==========================================================================
+   10. RESPONSIVIDADE (TELAS COMPACTAS, TABLETS E MOBILE)
+   ========================================================================== */
+@media (max-width: 1100px) {
+    body.odr-magias-body {
+        height: auto;
+        max-height: none;
+        min-height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .magias-top-hud {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        margin: 10px auto 0;
+        padding: 0 12px;
+    }
+
+    .magias-top-summary {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .magias-main {
+        height: auto;
+        flex-direction: column-reverse;
+        align-items: center;
+        padding: 14px 16px 76px;
+    }
+
+    .magias-right-col,
+    .magias-left-col {
+        width: min(100%, 620px);
+        margin-top: 0;
+    }
+
+    .art-captions-row {
+        margin-top: 12px;
+    }
+
+    body.odr-magias-body[data-magic-mode="arcana"] .art-captions-row {
+        display: none;
+    }
+
+    .spells-list-scroll {
+        overflow-y: visible;
+        max-height: none;
+    }
+
+    .bg-art-top {
+        opacity: 0.22;
+    }
+
+    .bg-art-skull {
+        opacity: 0.26;
+    }
+}
+
+@media (max-width: 640px) {
+    .magia-form-grid.grid-2,
+    .magia-form-grid.grid-3-name,
+    .magia-form-grid.grid-3,
+    .vital-sync-strip,
+    .sacrifice-controls-row {
+        grid-template-columns: 1fr;
+    }
+
+    .sac-arrow {
+        display: none;
+    }
+
+    .spell-card-body {
+        grid-template-columns: 1fr;
+        row-gap: 8px;
+    }
+
+    .spell-body-right {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .sheet-footer {
+        right: 50%;
+        transform: translateX(50%);
+        width: max-content;
+        max-width: calc(100vw - 16px);
+    }
+
+    .magias-segmented-tabs .seg-tab {
+        padding: 5px 10px;
+        font-size: 11.5px;
+    }
+}

@@ -6,6 +6,8 @@
     <title>ODR - Login</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Eagle+Lake&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="../../assets/odr_imagem_login.png">
     <link rel="stylesheet" href="../css/theme.css">
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/login.css">
@@ -14,11 +16,70 @@
 </head>
 <body class="login-body">
 
+    <!-- Definições SVG: Arabescos medievais (#4A3012 + #906D43) e Degradês oficiais (#EBE1D8 -> #D8C89A) -->
+    <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
+        <defs>
+            <g id="odr-corner-filigree" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Traço estrutural principal em #4A3012 -->
+                <g stroke="#4A3012">
+                    <path d="M 3,3 L 16.5,16.5" stroke-width="1.35"/>
+                    <path d="M 15,15 C 19.5,11.5 24.5,13 25.5,18.2 C 20.5,19.2 17.5,22 18.2,25.5 C 13,24.5 11.5,19.5 15,15 Z" fill="#906D43" fill-opacity="0.22" stroke-width="1.2"/>
+                    <circle cx="8.5" cy="8.5" r="2.1" fill="#4A3012" fill-opacity="0.7" stroke-width="0.8"/>
+                    <!-- Ramo principal horizontal -->
+                    <path d="M 4,3.2 C 14.5,3.2 20,11 29.5,11 C 36.5,11 40.5,5 47.5,5 C 52.5,5 55.5,8 55.5,11.5 C 55.5,14.5 52.2,16 49.6,14.5 C 47.6,13.2 48.6,10.5 51.2,10.5" stroke-width="1.35"/>
+                    <!-- Ramo principal vertical (simétrico) -->
+                    <path d="M 3.2,4 C 3.2,14.5 11,20 11,29.5 C 11,36.5 5,40.5 5,47.5 C 5,52.5 8,55.5 11.5,55.5 C 14.5,55.5 16,52.2 14.5,49.6 C 13.2,47.6 10.5,48.6 10.5,51.2" stroke-width="1.35"/>
+                </g>
+                <!-- Folhagens, volutas secundárias e botões em #906D43 -->
+                <g stroke="#906D43">
+                    <path d="M 20.5,20.5 C 25.5,19.2 29.5,21.2 30.8,25.5 M 20.5,20.5 C 19.2,25.5 21.2,29.5 25.5,30.8" stroke-width="1.1"/>
+                    <!-- Folhas e espirais superiores -->
+                    <path d="M 18,7.2 C 21.5,3.2 27.5,3.2 30.8,7.2 C 32.2,9.2 30.2,11.8 28.2,10.2" stroke-width="1.15"/>
+                    <path d="M 32.5,10.8 C 35.2,15 40.5,16 44.2,12.8 C 40.8,12 38,10.2 36.2,8.5" fill="#906D43" fill-opacity="0.18" stroke-width="1.05"/>
+                    <path d="M 55.5,5.8 C 59.8,5.8 63.5,4.6 66.8,3.2" stroke-width="1.05"/>
+                    <circle cx="42.5" cy="5.2" r="1.1" fill="#906D43" stroke="none"/>
+                    <circle cx="60.5" cy="9.2" r="1" fill="#906D43" stroke="none"/>
+                    <!-- Folhas e espirais laterais -->
+                    <path d="M 7.2,18 C 3.2,21.5 3.2,27.5 7.2,30.8 C 9.2,32.2 11.8,30.2 10.2,28.2" stroke-width="1.15"/>
+                    <path d="M 10.8,32.5 C 15,35.2 16,40.5 12.8,44.2 C 12,40.8 10.2,38 8.5,36.2" fill="#906D43" fill-opacity="0.18" stroke-width="1.05"/>
+                    <path d="M 5.8,55.5 C 5.8,59.8 4.6,63.5 3.2,66.8" stroke-width="1.05"/>
+                    <circle cx="5.2" cy="42.5" r="1.1" fill="#906D43" stroke="none"/>
+                    <circle cx="9.2" cy="60.5" r="1" fill="#906D43" stroke="none"/>
+                </g>
+            </g>
+
+            <!-- Degradê oficial das faixas de input (#EBE1D8 -> #D8C89A) -->
+            <linearGradient id="odr-ribbon-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#EBE1D8"/>
+                <stop offset="55%" stop-color="#E3D6BA"/>
+                <stop offset="100%" stop-color="#D8C89A"/>
+            </linearGradient>
+
+            <linearGradient id="odr-ribbon-fill-focus" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F1E9E1"/>
+                <stop offset="52%" stop-color="#EBE1D8"/>
+                <stop offset="100%" stop-color="#DFCFA5"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
     <main class="login-container">
 
-        <!-- Moldura externa bege/creme envolvendo o cartão de pergaminho -->
-        <section class="login-card-mat" aria-label="Acesso ao sistema ODR">
-            <div class="login-box">
+        <!-- Máscara invisível no tom exato da parede da pintura (#594329) cobrindo o placeholder cinza do PNG -->
+        <div class="login-slot-mask" aria-hidden="true"></div>
+
+        <!-- Card central de pergaminho iluminado oficial -->
+        <section class="login-card" aria-label="Acesso ao sistema ODR">
+
+            <!-- Moldura dupla interna (#4A3012 / #906D43) com ornamentos nos 4 cantos -->
+            <div class="login-card-frame" aria-hidden="true">
+                <svg class="card-corner corner-tl" viewBox="0 0 70 70"><use href="#odr-corner-filigree"/></svg>
+                <svg class="card-corner corner-tr" viewBox="0 0 70 70"><use href="#odr-corner-filigree"/></svg>
+                <svg class="card-corner corner-bl" viewBox="0 0 70 70"><use href="#odr-corner-filigree"/></svg>
+                <svg class="card-corner corner-br" viewBox="0 0 70 70"><use href="#odr-corner-filigree"/></svg>
+            </div>
+
+            <div class="login-card-content">
                 <img src="../../assets/ODR3.png" alt="Logo ODR" class="login-logo">
 
                 <h1 class="login-title">
@@ -28,21 +89,43 @@
 
                 <!-- Formulário de autenticação preservando action, IDs e validações -->
                 <form action="index.html" class="login-form">
-                    <div class="input-group">
+                    <div class="form-group input-group">
                         <label for="email">USUÁRIO</label>
                         <div class="ribbon-wrap">
-                            <input type="text" id="email" name="usuario" class="ribbon-input" placeholder="Seu usuário ou e-mail..." autocomplete="username" required>
+                            <svg class="ribbon-bg-svg" viewBox="0 0 460 66" preserveAspectRatio="none" aria-hidden="true">
+                                <path class="ribbon-outer-path" d="M 2,2 L 458,2 L 442,33 L 458,64 L 2,64 L 18,33 Z" vector-effect="non-scaling-stroke"/>
+                                <path class="ribbon-inner-path" d="M 8,6.5 L 452,6.5 L 438,33 L 452,59.5 L 8,59.5 L 22,33 Z M 2,2 L 8,6.5 M 2,64 L 8,59.5 M 18,33 L 22,33 M 458,2 L 452,6.5 M 458,64 L 452,59.5 M 442,33 L 438,33" vector-effect="non-scaling-stroke"/>
+                            </svg>
+                            <input type="text" id="email" name="usuario" class="input-ribbon ribbon-input" placeholder="Seu usuário ou e-mail..." autocomplete="username" required>
                         </div>
                     </div>
 
-                    <div class="input-group">
+                    <div class="form-group input-group">
                         <label for="senha">SENHA</label>
                         <div class="ribbon-wrap">
-                            <input type="password" id="senha" name="senha" class="ribbon-input" placeholder="••••••••" autocomplete="current-password" required>
+                            <svg class="ribbon-bg-svg" viewBox="0 0 460 66" preserveAspectRatio="none" aria-hidden="true">
+                                <path class="ribbon-outer-path" d="M 2,2 L 458,2 L 442,33 L 458,64 L 2,64 L 18,33 Z" vector-effect="non-scaling-stroke"/>
+                                <path class="ribbon-inner-path" d="M 8,6.5 L 452,6.5 L 438,33 L 452,59.5 L 8,59.5 L 22,33 Z M 2,2 L 8,6.5 M 2,64 L 8,59.5 M 18,33 L 22,33 M 458,2 L 452,6.5 M 458,64 L 452,59.5 M 442,33 L 438,33" vector-effect="non-scaling-stroke"/>
+                            </svg>
+                            <input type="password" id="senha" name="senha" class="input-ribbon ribbon-input" placeholder="••••••••" autocomplete="current-password" required>
                         </div>
                     </div>
 
-                    <button type="submit" class="login-btn">ENTRAR NA TAVERNA</button>
+                    <button type="submit" class="btn-submit login-btn">
+                        <!-- Moldura dupla chanfrada medieval (#D8C89A + detalhes dourados #F3A93F / #DD8818) -->
+                        <svg class="btn-plaque-svg" viewBox="0 0 460 74" preserveAspectRatio="none" aria-hidden="true">
+                            <!-- Filete interno chanfrado em #D8C89A -->
+                            <polygon class="btn-inner-bevel" points="14,6 446,6 454,14 454,60 446,68 14,68 6,60 6,14" fill="none" stroke="#D8C89A" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+                            <!-- Encaixes medievais dourados nos 4 cantos (#F3A93F / #DD8818) -->
+                            <g class="btn-corner-mounts" fill="#F3A93F" stroke="#DD8818" stroke-width="0.9" vector-effect="non-scaling-stroke">
+                                <polygon points="3,3 15,3 6,12 3,15"/>
+                                <polygon points="457,3 445,3 454,12 457,15"/>
+                                <polygon points="3,71 15,71 6,62 3,59"/>
+                                <polygon points="457,71 445,71 454,62 457,59"/>
+                            </g>
+                        </svg>
+                        <span class="btn-submit-text">ENTRAR NA TAVERNA</span>
+                    </button>
                 </form>
 
                 <div class="login-links">
@@ -51,6 +134,7 @@
                     <a href="#">Criar conta</a>
                 </div>
             </div>
+
         </section>
 
     </main>

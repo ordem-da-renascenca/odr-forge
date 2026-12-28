@@ -59,7 +59,7 @@ body.odr-sheet-body::before {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 0;
+    z-index: -1;
     overflow: hidden;
 }
 
@@ -83,7 +83,7 @@ body.odr-sheet-body::before {
     height: 82px;
     opacity: 0.055;
     pointer-events: none;
-    z-index: 0;
+    z-index: -1;
 }
 
 /* ==========================================================================
@@ -1084,7 +1084,7 @@ body.odr-sheet-body::before {
    ========================================================================== */
 .ficha-content.sheet-layout {
     position: relative;
-    z-index: 2;
+    z-index: auto;
     flex: 1;
     height: calc(100vh - var(--navbar-height));
     width: 100%;
@@ -1120,12 +1120,17 @@ body.odr-sheet-body::before {
     min-width: clamp(118px, 15.6vh, 148px);
     flex-shrink: 0;
     padding: 8px;
-    background-color: #dfd0b5;
+    background-color: transparent;
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 3px 4px 10px rgba(26, 21, 18, 0.28);
+    box-shadow: none;
+}
+
+.ficha-avatar-box.sketch-box:has(#avatar-img:not(.is-default-avatar)) {
+    background-color: #dfd0b5;
+    box-shadow: 3px 4px 10px rgba(26, 21, 18, 0.24);
 }
 
 .ficha-avatar-box.sketch-box::after {
@@ -1143,6 +1148,10 @@ body.odr-sheet-body::before {
     height: 100%;
     display: block;
     position: relative;
+    overflow: visible;
+}
+
+.avatar-label:has(#avatar-img:not(.is-default-avatar)) {
     overflow: hidden;
 }
 
@@ -1150,12 +1159,24 @@ body.odr-sheet-body::before {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
+    display: block;
     transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+/* Retrato padrão mago_feio.png (442x461): preserva o topo do chapéu sem corte
+   e funde o fundo bege diretamente ao pergaminho real da ficha via multiply */
+#avatar-img.is-default-avatar {
+    object-fit: contain;
+    object-position: center bottom;
+    mix-blend-mode: multiply;
+    filter: brightness(1.34) contrast(1.52);
 }
 
 .avatar-hover-hint {
     position: absolute;
     inset: auto 0 0 0;
+    z-index: 2;
     background: rgba(26, 21, 18, 0.82);
     color: var(--odr-parchment-tag);
     font-family: var(--font-medieval);
@@ -1175,6 +1196,11 @@ body.odr-sheet-body::before {
 .avatar-label:hover #avatar-img {
     transform: scale(1.04);
     filter: brightness(0.9);
+}
+
+.avatar-label:hover #avatar-img.is-default-avatar {
+    transform: scale(0.98);
+    filter: brightness(1.32) contrast(1.52);
 }
 
 .ficha-names {
@@ -2173,9 +2199,9 @@ body.odr-sheet-body::before {
     background: transparent;
     color: var(--color-parchment-light);
     font-family: var(--font-title);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400;
-    padding: 7px 22px;
+    padding: 6px 15px;
     border-radius: 999px;
     cursor: pointer;
     letter-spacing: 0.4px;

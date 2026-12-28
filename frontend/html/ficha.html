@@ -211,6 +211,7 @@
                 <a href="personagens.html" class="nav-dropdown-link">Personagens</a>
                 <a href="ficha.html" class="nav-dropdown-link is-current" data-keep-query="true">Ficha do Personagem</a>
                 <a href="inventario.html" class="nav-dropdown-link" data-keep-query="true">Inventário</a>
+                <a href="magias.html" class="nav-dropdown-link" data-keep-query="true">Magias</a>
             </nav>
         </div>
 
@@ -353,14 +354,15 @@
         <!-- ========================================== -->
         <aside class="sidebar-left" aria-label="Identidade e Status Vitais">
 
-            <!-- Retrato (Mago Ilustrado em Nanquim SVG) + Nome do Jogador e Personagem -->
+            <!-- Retrato Padrão (mago_feio.png integrado ao pergaminho) + Nome do Jogador e Personagem -->
             <section class="ficha-header">
                 <div class="ficha-avatar-box sketch-box" title="Clique para trocar o retrato do personagem">
                     <label for="avatar-upload" class="avatar-label">
                         <img
                             id="avatar-img"
+                            class="is-default-avatar"
                             alt="Avatar do Personagem"
-                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23dfd0b5'/%3E%3Ccircle cx='80' cy='86' r='64' fill='%23d3c09d' opacity='0.45'/%3E%3Cg stroke='%231a1512' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6,160 C9,125 22,106 47,98 L80,118 L113,98 C138,106 151,125 154,160 Z' fill='%23d5c29f' stroke-width='3.5'/%3E%3Cpath d='M45,99 L63,146 M115,99 L97,146' fill='none' stroke-width='2.7'/%3E%3Cpath d='M23,121 C20,135 18,147 16,160 M35,112 C34,130 32,145 30,160 M137,121 C140,135 142,147 144,160 M125,112 C126,130 128,145 130,160' fill='none' stroke-width='2.1'/%3E%3Cpath d='M47,42 C35,57 31,80 32,106 C39,104 46,102 52,98 C50,78 51,58 55,43 Z' fill='%23e8dbc3' stroke-width='2.9'/%3E%3Cpath d='M113,42 C125,57 129,80 128,106 C121,104 114,102 108,98 C110,78 109,58 105,43 Z' fill='%23e8dbc3' stroke-width='2.9'/%3E%3Cpath d='M41,51 C37,69 37,86 38,103 M47,55 C45,71 45,85 46,100 M119,51 C123,69 123,86 122,103 M113,55 C115,71 115,85 114,100' fill='none' stroke-width='1.6'/%3E%3Cpath d='M54,43 L55,75 L105,75 L106,43 Z' fill='%23e6d6b9' stroke-width='2.5'/%3E%3Cpath d='M58,51 C64,48 71,50 75,53 M102,51 C96,48 89,50 85,53' fill='none' stroke-width='2.9'/%3E%3Cellipse cx='66' cy='56.5' rx='4.2' ry='2.3' fill='%231a1512'/%3E%3Cellipse cx='94' cy='56.5' rx='4.2' ry='2.3' fill='%231a1512'/%3E%3Cpath d='M61,60.5 Q66,62.5 71,60.5 M89,60.5 Q94,62.5 99,60.5' fill='none' stroke-width='1.3'/%3E%3Cpath d='M80,52 L77,67 C78,70 82,70 84,67' fill='none' stroke-width='2.3'/%3E%3Cpath d='M53,70 C49,90 53,115 66,135 C72,143 77,149 80,152 C83,149 88,143 94,135 C107,115 111,90 107,70 Z' fill='%23efe3cc' stroke-width='3.2'/%3E%3Cpath d='M80,71 C70,69 61,74 55,84 C63,83 72,79 80,76.5 C88,79 97,83 105,84 C99,74 90,69 80,71 Z' fill='%23e3d3b6' stroke-width='2.4'/%3E%3Cpath d='M75,81 Q80,84 85,81' fill='none' stroke-width='2.1'/%3E%3Cpath d='M62,85 C60,102 64,119 71,136 M71,83 C70,104 73,124 77,144 M80,84 L80,149 M89,83 C90,104 87,124 83,144 M98,85 C100,102 96,119 89,136' fill='none' stroke-width='1.7'/%3E%3Cpath d='M47,41 C54,26 63,14 77,8 C84,5 94,7 103,13 C94,13.5 88,16 84,20 C94,25 104,32 113,41 Z' fill='%231a1512' stroke-width='2.8'/%3E%3Cpath d='M48,39 Q80,33 112,39 L114,43 Q80,37 46,43 Z' fill='%23c8a365' stroke-width='2'/%3E%3Cpath d='M14,47 C45,35 115,35 146,45 C120,42 98,42 80,43 C58,44 36,45 14,47 Z' fill='%231a1512' stroke-width='3.2'/%3E%3C/g%3E%3C/svg%3E"
+                            src="../../assets/mago_feio.png"
                         >
                         <span class="avatar-hover-hint">Alterar Retrato</span>
                     </label>
@@ -735,6 +737,8 @@
             <div class="segmented-tabs" role="tablist" aria-label="Alternar visualização da ficha">
                 <button type="button" role="tab" aria-selected="true" class="seg-tab is-active" data-view="ficha">Ficha</button>
                 <button type="button" role="tab" aria-selected="false" class="seg-tab" data-view="inventario">Inventário</button>
+                <button type="button" role="tab" aria-selected="false" class="seg-tab" data-view="magias">Magias</button>
+                <button type="button" role="tab" aria-selected="false" class="seg-tab" data-view="habilidades">Habilidades</button>
             </div>
         </div>
     </footer>
@@ -984,7 +988,11 @@
                     });
 
                     const avatarEl = document.getElementById('avatar-img');
-                    const avatarSrc = avatarEl ? avatarEl.getAttribute('src') : '';
+                    const avatarSrc = avatarEl ? (avatarEl.getAttribute('src') || '') : '';
+                    const isDefaultAvatar = !avatarSrc ||
+                        (avatarEl && avatarEl.classList.contains('is-default-avatar')) ||
+                        avatarSrc.indexOf('mago_feio') !== -1 ||
+                        avatarSrc.indexOf('data:image/svg+xml') === 0;
 
                     const payload = {
                         fields: fields,
@@ -994,7 +1002,7 @@
                             mana: characterStats.mana,
                             xp: characterStats.xp
                         } : null,
-                        avatar: (avatarSrc && avatarSrc.indexOf('data:image/svg+xml') !== 0) ? avatarSrc : ''
+                        avatar: isDefaultAvatar ? '' : avatarSrc
                     };
                     localStorage.setItem(SHEET_STORAGE_KEY, JSON.stringify(payload));
                 } catch (err) {
@@ -1040,9 +1048,12 @@
                         });
                     }
 
-                    if (saved.avatar) {
+                    if (saved.avatar && saved.avatar.indexOf('data:image/svg+xml') !== 0 && saved.avatar.indexOf('mago_feio') === -1) {
                         const avatarEl = document.getElementById('avatar-img');
-                        if (avatarEl) avatarEl.src = saved.avatar;
+                        if (avatarEl) {
+                            avatarEl.src = saved.avatar;
+                            avatarEl.classList.remove('is-default-avatar');
+                        }
                     }
                 } catch (err) {
                     // Ignora estado inválido
@@ -1079,6 +1090,12 @@
             }
 
             window.addEventListener('beforeunload', saveSheetSnapshot);
+            window.addEventListener('pageshow', restoreSheetSnapshot);
+            window.addEventListener('storage', function (e) {
+                if (e.key === SHEET_STORAGE_KEY) {
+                    restoreSheetSnapshot();
+                }
+            });
 
             // Preservar parâmetros de URL nos links do menu
             document.querySelectorAll('a[data-keep-query="true"]').forEach(function (link) {
@@ -1088,25 +1105,30 @@
                 }
             });
 
-            // Seletor inferior direito: Ficha / Inventário
+            // Seletor inferior direito: Ficha | Inventário | Magias | Habilidades
             document.querySelectorAll('.seg-tab').forEach(function (tab) {
                 tab.addEventListener('click', function () {
                     const view = tab.getAttribute('data-view');
-                    if (view === 'inventario') {
+                    if (view === 'ficha') return;
+
+                    if (view === 'habilidades') {
+                        showToast('A aba de Habilidades será habilitada na próxima etapa.');
+                        return;
+                    }
+
+                    const routeMap = {
+                        inventario: 'inventario.html',
+                        magias: 'magias.html'
+                    };
+                    if (routeMap[view]) {
                         saveSheetSnapshot();
-                        const nextUrl = 'inventario.html' + (window.location.search || '');
+                        const nextUrl = routeMap[view] + (window.location.search || '');
                         if (typeof window.odrNavigateTo === 'function') {
                             window.odrNavigateTo(nextUrl);
                         } else {
                             window.location.href = nextUrl;
                         }
-                        return;
                     }
-                    document.querySelectorAll('.seg-tab').forEach(function (t) {
-                        const active = t === tab;
-                        t.classList.toggle('is-active', active);
-                        t.setAttribute('aria-selected', String(active));
-                    });
                 });
             });
 

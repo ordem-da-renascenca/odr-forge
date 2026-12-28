@@ -621,7 +621,7 @@ body.odr-inv-body::before {
     user-select: none;
 }
 
-/* Ícone temático gravado à esquerda (rotaciona ao expandir como na referência) */
+/* Ícone temático à esquerda em pergaminho claro (#EBE1D8) com realce dourado (#F3A93F) */
 .inv-card-icon {
     width: 54px;
     height: 50px;
@@ -629,15 +629,29 @@ body.odr-inv-body::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #120c07;
-    filter: drop-shadow(0 1px 0 rgba(235, 192, 118, 0.25));
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+    color: var(--color-parchment-light, #EBE1D8);
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.62));
+    transition:
+        color 0.22s ease,
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.24s ease;
 }
 
 .inv-card-icon svg {
     width: 48px;
     height: 48px;
     display: block;
+    fill: currentColor;
+    shape-rendering: geometricPrecision;
+}
+
+.inv-card:hover .inv-card-icon,
+.inv-card.is-equipped .inv-card-icon,
+.inv-card:has(.inv-equip-btn.is-checked) .inv-card-icon {
+    color: var(--color-gold, #F3A93F);
+    filter:
+        drop-shadow(0 1px 2px rgba(0, 0, 0, 0.68))
+        drop-shadow(0 0 6px rgba(243, 169, 63, 0.34));
 }
 
 .inv-card.is-expanded .inv-card-icon.rotatable-icon {
@@ -646,7 +660,6 @@ body.odr-inv-body::before {
 
 .inv-card.is-expanded .inv-card-icon:not(.rotatable-icon) {
     transform: scale(1.06);
-    filter: drop-shadow(0 1px 2px rgba(246, 198, 92, 0.34));
 }
 
 /* Bloco central: Nome (+ Modificações ao expandir) + Linha de atributos sublinhados */
@@ -1287,9 +1300,9 @@ body.odr-inv-body::before {
     background: transparent;
     color: var(--color-parchment-light);
     font-family: var(--font-title);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400;
-    padding: 7px 22px;
+    padding: 6px 15px;
     border-radius: 999px;
     cursor: pointer;
     letter-spacing: 0.4px;

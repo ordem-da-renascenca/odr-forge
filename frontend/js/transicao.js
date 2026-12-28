@@ -1,12 +1,16 @@
 // ==========================================================================
-// ODR FORGE — TRANSIÇÃO MEDIEVAL SUAVE ENTRE PÁGINAS (transicao.js)
-// Gerencia entrada/saída suave (360ms–380ms), links, botões JS e bfcache.
+// ODR FORGE — TRANSIÇÃO SIMPLES ENTRE PÁGINAS (transicao.js)
+// Fade ultra simples e rápido de opacidade (160ms saída / 185ms entrada),
+// preservando exceções de links, botão Voltar (bfcache) e acessibilidade.
 // ==========================================================================
 
-(function initOdrPageTransition() {
+(function initOdrSimpleFadeTransition() {
     'use strict';
 
-    const EXIT_DELAY_MS = 365;
+    const FADE_OUT_MS = 160;
+    const FADE_IN_MS = 185;
+
+    const root = document.documentElement;
 
     function prefersReducedMotion() {
         return Boolean(
@@ -15,75 +19,62 @@
         );
     }
 
-    // Ativa cortina pré-DOM imediata no <html> para evitar flash claro na entrada
-    if (!prefersReducedMotion()) {
-        document.documentElement.classList.add('odr-preload-curtain');
+    // Inicia invisível apenas quando animação está permitida (evita flash na entrada)
+    if (root && !prefersReducedMotion()) {
+        root.classList.add('odr-fade-init');
     }
 
-    let overlayEl = null;
     let isNavigating = false;
     let navTimer = null;
+    let enterTimer = null;
 
-    function buildOverlayMarkup() {
-        const div = document.createElement('div');
-        div.className = 'odr-transition-overlay';
-        div.id = 'odr-transition-overlay';
-        div.setAttribute('aria-hidden', 'true');
-        div.innerHTML =
-            '<div class="odr-transition-seal">' +
-                '<div class="odr-transition-diamond">' +
-                    '<svg class="odr-transition-logo" viewBox="0 0 132 44" aria-hidden="true">' +
-                        '<g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">' +
-                            '<path d="M24,6 L38,22 L24,38 L10,22 Z"/>' +
-                            '<circle cx="6" cy="35" r="1.4" fill="currentColor" stroke="none"/>' +
-                            '<path d="M50,8 L50,36 M48,8 C66,7 74,14 74,22 C74,31 65,37 48,36"/>' +
-                            '<path d="M88,8 L88,36 M87,9 C103,7 110,11 110,17 C110,22 101,25 88,24 M97,24 L117,35"/>' +
-                        '</g>' +
-                    '</svg>' +
-                '</div>' +
-                '<span class="odr-transition-divider"></span>' +
-            '</div>';
-        return div;
-    }
-
-    function ensureOverlayMounted() {
-        if (overlayEl && document.body && document.body.contains(overlayEl)) {
-            return overlayEl;
-        }
-        if (!document.body) return null;
-        overlayEl = document.getElementById('odr-transition-overlay') || buildOverlayMarkup();
-        if (!overlayEl.parentNode) {
-            document.body.appendChild(overlayEl);
-        }
-        return overlayEl;
-    }
-
-    function revealCurrentPage() {
-        isNavigating = false;
+    function clearTimers() {
         if (navTimer) {
             clearTimeout(navTimer);
             navTimer = null;
         }
+        if (enterTimer) {
+            clearTimeout(enterTimer);
+            enterTimer = null;
+        }
+    }
 
-        if (prefersReducedMotion()) {
-            document.documentElement.classList.remove('odr-preload-curtain');
-            if (overlayEl) {
-                overlayEl.classList.remove('is-closing');
-                overlayEl.classList.add('is-hidden');
-            }
+    function resetFadeClasses() {
+        if (!root) return;
+        root.classList.remove('odr-fade-init', 'odr-fade-in', 'odr-fade-out');
+    }
+
+    function revealCurrentPage() {
+        isNavigating = false;
+        clearTimers();
+
+        // Remove qualquer overlay legado caso exista
+        const legacyOverlay = document.getElementById('odr-transition-overlay');
+        if (legacyOverlay) {
+            legacyOverlay.remove();
+        }
+
+        if (!root || prefersReducedMotion()) {
+            resetFadeClasses();
             return;
         }
 
-        const el = ensureOverlayMounted();
-        document.documentElement.classList.remove('odr-preload-curtain');
-        if (!el) return;
+        root.classList.remove('odr-fade-out');
 
-        el.classList.remove('is-closing');
-        requestAnimationFrame(function () {
-            requestAnimationFrame(function () {
-                el.classList.add('is-hidden');
-            });
-        });
+        if (document.body) {
+            // Garante que o estado inicial opacity: 0 foi registrado antes do fade-in
+            void document.body.offsetHeight;
+        }
+
+        root.classList.add('odr-fade-in');
+        root.classList.remove('odr-fade-init');
+
+        enterTimer = setTimeout(function () {
+            enterTimer = null;
+            if (!isNavigating) {
+                resetFadeClasses();
+            }
+        }, FADE_IN_MS + 20);
     }
 
     function isInternalDestination(rawTarget) {
@@ -95,6 +86,7 @@
             /^javascript:/i.test(trimmed) ||
             /^mailto:/i.test(trimmed) ||
             /^tel:/i.test(trimmed) ||
+            /^blob:/i.test(trimmed) ||
             /^data:/i.test(trimmed)
         ) {
             return null;
@@ -114,7 +106,7 @@
 
         if (!sameScope) return null;
 
-        // Ignora âncoras na mesma página (mesmo path + mesma query)
+        // Ignora âncoras ou ações na própria página atual
         const sameDocument =
             parsed.pathname === window.location.pathname &&
             parsed.search === window.location.search;
@@ -129,74 +121,55 @@
 
         const validHref = isInternalDestination(targetUrl);
         if (!validHref) {
-            // Caso seja a própria página atual sem mudança, evita loop desnecessário
             try {
                 const candidate = new URL(targetUrl, window.location.href);
                 if (candidate.href === window.location.href) return;
             } catch (err) {
-                // Continua fallback padrão
+                // Continua fallback nativo
             }
             window.location.href = targetUrl;
             return;
         }
 
-        if (prefersReducedMotion()) {
+        if (prefersReducedMotion() || !root) {
             window.location.href = validHref;
             return;
         }
 
         if (isNavigating) return;
         isNavigating = true;
+        clearTimers();
 
-        const el = ensureOverlayMounted();
-        if (!el) {
-            window.location.href = validHref;
-            return;
-        }
-
-        el.classList.remove('is-hidden');
-        // Força reflow para garantir disparo suave da transição CSS de saída
-        void el.offsetWidth;
-        el.classList.add('is-closing');
+        root.classList.remove('odr-fade-init', 'odr-fade-in');
+        root.classList.add('odr-fade-out');
 
         navTimer = setTimeout(function () {
+            navTimer = null;
             window.location.href = validHref;
-        }, EXIT_DELAY_MS);
+        }, FADE_OUT_MS);
     }
 
-    // API global para botões com navegação programática (ex: Ficha <-> Inventário)
+    // API global usada pelos botões de navegação (ex: Ficha | Inventário | Magias)
     window.odrNavigateTo = navigateWithTransition;
 
-    // 1. Entrada ao carregar DOM + Failsafe de segurança
+    // 1. Entrada ao carregar o DOM + Failsafe rápido para nunca travar invisível
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', revealCurrentPage, { once: true });
     } else {
         revealCurrentPage();
     }
 
-    // Garantia extra contra travamento caso algum recurso externo atrase
     setTimeout(function () {
         if (!isNavigating) {
-            document.documentElement.classList.remove('odr-preload-curtain');
-            if (overlayEl && !overlayEl.classList.contains('is-hidden')) {
-                overlayEl.classList.add('is-hidden');
-            }
+            resetFadeClasses();
         }
-    }, 680);
+    }, 450);
 
-    // 2. Tratamento obrigatório do botão Voltar / Avançar do navegador (bfcache)
+    // 2. Botão "Voltar" / "Avançar" do navegador (bfcache): restaura visibilidade imediata
     window.addEventListener('pageshow', function () {
         isNavigating = false;
-        if (navTimer) {
-            clearTimeout(navTimer);
-            navTimer = null;
-        }
-        document.documentElement.classList.remove('odr-preload-curtain');
-        const el = ensureOverlayMounted();
-        if (el) {
-            el.classList.remove('is-closing');
-            el.classList.add('is-hidden');
-        }
+        clearTimers();
+        resetFadeClasses();
     });
 
     // 3. Interceptação de elementos com onclick inline de redirecionamento
@@ -206,35 +179,36 @@
         if (!e.target || typeof e.target.closest !== 'function') return;
 
         const inlineNavEl = e.target.closest('[onclick*="window.location.href"]');
-        if (!inlineNavEl) return;
+        if (!inlineNavEl || inlineNavEl.hasAttribute('data-no-transition')) return;
 
         const onclickCode = inlineNavEl.getAttribute('onclick') || '';
         const match = onclickCode.match(/window\.location\.href\s*=\s*['"]([^'"]+)['"]/);
         if (!match || !match[1]) return;
 
+        const resolved = isInternalDestination(match[1]);
+        if (!resolved) return;
+
         e.preventDefault();
         e.stopImmediatePropagation();
-
-        const resolved = isInternalDestination(match[1]);
-        if (resolved) {
-            navigateWithTransition(resolved);
-        }
+        navigateWithTransition(resolved);
     }, true);
 
-    // 4. Interceptação de links <a> internos
+    // 4. Interceptação de links <a> internos (respeitando todas as exceções)
     document.addEventListener('click', function (e) {
         if (e.defaultPrevented) return;
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         if (!e.target || typeof e.target.closest !== 'function') return;
 
         const link = e.target.closest('a[href]');
-        if (!link) return;
+        if (!link || link.hasAttribute('data-no-transition')) return;
 
         const targetAttr = (link.getAttribute('target') || '').trim();
         if (targetAttr && targetAttr.toLowerCase() !== '_self') return;
         if (link.hasAttribute('download')) return;
 
         const rawHref = link.getAttribute('href');
+        if (!rawHref || rawHref.trim().charAt(0) === '#') return;
+
         const validHref = isInternalDestination(rawHref);
         if (!validHref) return;
 
@@ -242,11 +216,11 @@
         navigateWithTransition(validHref);
     });
 
-    // 5. Interceptação suave de formulários GET internos (ex: Login -> Menu Principal)
+    // 5. Interceptação de formulários GET internos (ex: Login -> Menu Principal)
     document.addEventListener('submit', function (e) {
         if (e.defaultPrevented) return;
         const form = e.target;
-        if (!form || form.tagName !== 'FORM') return;
+        if (!form || form.tagName !== 'FORM' || form.hasAttribute('data-no-transition')) return;
 
         const method = (form.getAttribute('method') || 'get').toLowerCase();
         if (method !== 'get') return;

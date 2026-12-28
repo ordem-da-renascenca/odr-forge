@@ -1,37 +1,48 @@
 /* ==========================================================================
    ODR FORGE — TELA DE LOGIN (login.css)
-   Paleta e Tipografia Oficiais herdadas de theme.css
+   Estética de Pergaminho Iluminado Medieval com Paleta e Fontes Oficiais:
+   - Títulos, Labels e Botão: 'Uncial Antiqua', serif
+   - Subtítulo, Inputs e Links: 'Eagle Lake', cursive
+   - Pergaminho Oficial: #EBE1D8 -> #D8C89A -> #C2A986
+   - Molduras e Madeiras: #4A3012, #906D43, #947147, #3A2207
+   - Destaques Dourados: #F3A93F, #DD8818, #D8C89A
+   - Textos: #3A2207 e #282423
    ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Eagle+Lake&family=Uncial+Antiqua&display=swap');
 
 /* ==========================================================================
-   A. FUNDO DA PÁGINA (ESCURO SÓLIDO — PREPARADO PARA ARTE OFICIAL FUTURA)
+   A. FUNDO DA PÁGINA (ARTE OFICIAL COM OS PERSONAGENS)
    ========================================================================== */
+body,
 body.login-body {
-    margin: 0;
-    padding: 0;
-    height: 100vh;
-    max-height: 100vh;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-values);
-    color: var(--odr-ink);
+    /* Escala real do background-size: cover para a arte 1920x1080 (16:9) */
+    --bg-w: max(100vw, calc(100vh * 16 / 9));
+    --bg-h: max(100vh, calc(100vw * 9 / 16));
 
-    /* Cor escura sólida enquanto a ilustração oficial está em produção */
-    background-color: var(--odr-charcoal);
-
-    /* ======================================================================
-       ARTE OFICIAL DE FUNDO (Quando a ilustração da artista estiver pronta,
-       basta descomentar a propriedade background-image abaixo e ajustar o nome):
-       ====================================================================== */
-    /* background-image: url('../../assets/arte-login.png'); */
+    background-image: url('../../assets/odr_imagem_login.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    background-color: #000000;
+
+    min-height: 100vh;
+    height: 100vh;
+    max-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Eagle Lake', cursive;
+    color: #282423;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
 
-/* Desativa a textura global do global.css sobre o fundo escuro do login */
+/* Desativa sobreposição global para preservar a nitidez da ilustração */
 body.login-body::before {
     display: none;
 }
@@ -42,249 +53,464 @@ body.login-body::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 0;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* Cobre de forma invisível o placeholder cinza do PNG no tom exato da parede da pintura (#594329),
+   permitindo que o card seja verticalmente mais enxuto e exiba margem limpa no topo e rodapé */
+.login-slot-mask {
+    position: absolute;
+    width: calc(728 / 1920 * var(--bg-w));
+    height: calc(1002 / 1080 * var(--bg-h));
+    transform: translate(
+        calc(-40.5 / 1920 * var(--bg-w)),
+        calc(4 / 1080 * var(--bg-h))
+    );
+    background-color: #594329;
+    pointer-events: none;
+    z-index: 1;
 }
 
 /* ==========================================================================
-   B. CARD CENTRAL DE LOGIN (MOLDURA CREME + INTERIOR EM PERGAMINHO)
+   B. CARD CENTRAL (PERGAMINHO CLARO OFICIAL + SOMBRA PROFUNDA + MOLDURA DUPLA)
    ========================================================================== */
-.login-card-mat {
-    width: 100%;
-    max-width: clamp(365px, 31vw, 445px);
-    padding: clamp(10px, 1.35vh, 14px);
-    background: linear-gradient(180deg, var(--color-parchment-light) 0%, var(--color-beige-gold) 100%);
-    border-radius: 3px;
-    box-shadow:
-        inset 0 0 10px rgba(74, 48, 18, 0.24),
-        0 24px 60px rgba(0, 0, 0, 0.8),
-        0 6px 18px rgba(0, 0, 0, 0.55);
-}
-
-.login-box {
+.login-card {
     position: relative;
-    width: 100%;
-    border-radius: 16px;
-    padding: clamp(22px, 3.4vh, 34px) clamp(24px, 2.8vw, 38px) clamp(20px, 3vh, 30px);
-    text-align: center;
-    background-color: var(--odr-bg-parchment-base, var(--color-beige-gold));
-    background-image: var(--odr-bg-parchment-gradient);
+    z-index: 10;
+    flex-shrink: 0;
+
+    /* Enquadramento entre os personagens com margem visível no topo e rodapé da tela */
+    width: calc(728 / 1920 * var(--bg-w));
+    height: min(calc(980 / 1080 * var(--bg-h)), 90vh);
+    transform: translate(
+        calc(-40.5 / 1920 * var(--bg-w)),
+        calc(2 / 1080 * var(--bg-h))
+    );
+
+    box-sizing: border-box;
+    border-radius: 4px;
+    /* Moldura externa escura oficial em #4A3012 */
+    border: 3px solid #4A3012;
+
+    /* Degradê radial oficial de pergaminho claro: #EBE1D8 -> #D8C89A -> #C2A986 */
+    background-color: #C2A986;
+    background-image:
+        radial-gradient(
+            ellipse 76% 72% at 50% 46%,
+            #EBE1D8 0%,
+            #EBE1D8 18%,
+            #D8C89A 62%,
+            #C2A986 100%
+        );
+
+    /* Vinheta interna sutil + sombra projetada externa reforçada em #000000 */
     box-shadow:
-        inset 0 0 22px rgba(74, 48, 18, 0.2),
-        0 1px 4px rgba(40, 36, 35, 0.28);
+        inset 0 0 34px rgba(74, 48, 18, 0.24),
+        inset 0 0 10px rgba(148, 113, 71, 0.28),
+        0 26px 68px rgba(0, 0, 0, 0.84),
+        0 10px 26px rgba(0, 0, 0, 0.68),
+        0 2px 8px rgba(0, 0, 0, 0.54);
+
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
 }
 
-/* Textura sutil de pergaminho antigo (mesma da Ficha) */
-.login-box::before {
+/* Textura leve e orgânica de papel envelhecido por cima do degradê */
+.login-card::before {
     content: "";
     position: absolute;
     inset: 0;
     background-image: url('../../assets/paperfundo.png');
     background-size: cover;
     background-position: center;
-    opacity: var(--odr-paper-texture-opacity, 0.18);
+    opacity: 0.18;
     mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Moldura interna fina (#906D43 / #947147) com pequeno respiro em relação à borda #4A3012 */
+.login-card-frame {
+    position: absolute;
+    inset: clamp(8px, 1.05vh, 11px);
+    border: 1.8px solid #906D43;
+    box-shadow:
+        inset 0 0 0 3px rgba(235, 225, 216, 0.38),
+        inset 0 0 0 4px rgba(148, 113, 71, 0.62);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Arabescos medievais SVG (#4A3012 + #906D43) encaixados simetricamente nos 4 cantos */
+.card-corner {
+    position: absolute;
+    width: clamp(48px, 6.8vh, 72px);
+    height: clamp(48px, 6.8vh, 72px);
+    pointer-events: none;
+}
+
+.corner-tl {
+    top: 3px;
+    left: 3px;
+}
+
+.corner-tr {
+    top: 3px;
+    right: 3px;
+    transform: scaleX(-1);
+}
+
+.corner-bl {
+    bottom: 3px;
+    left: 3px;
+    transform: scaleY(-1);
+}
+
+.corner-br {
+    bottom: 3px;
+    right: 3px;
+    transform: scale(-1, -1);
+}
+
+/* Conteúdo interno mais compacto verticalmente, abraçando os elementos sem sobras excessivas */
+.login-card-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    padding: clamp(20px, 3.3vh, 36px) clamp(28px, 2.9vw, 54px) clamp(20px, 3.4vh, 38px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* ==========================================================================
+   C. CABEÇALHO E HIERARQUIA TIPOGRÁFICA (ALTA NITIDEZ, ZERO TEXT-SHADOW CLARO)
+   ========================================================================== */
+.login-logo {
+    height: clamp(70px, 12.2vh, 130px);
+    width: auto;
+    margin-top: 0;
+    margin-bottom: clamp(10px, 1.7vh, 18px);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
+}
+
+.login-title {
+    font-family: 'Uncial Antiqua', serif;
+    font-size: clamp(26px, 4.65vh, 50px);
+    font-weight: 400;
+    color: #3A2207;
+    line-height: 1.18;
+    letter-spacing: 0.4px;
+    margin: 0 0 clamp(8px, 1.3vh, 14px);
+    text-shadow: none;
+}
+
+.destaque-titulo {
+    color: #3A2207;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+}
+
+.login-subtitle {
+    font-family: 'Eagle Lake', cursive;
+    font-size: clamp(13.5px, 1.98vh, 21px);
+    font-weight: 400;
+    line-height: 1.38;
+    color: #282423;
+    margin: 0 0 clamp(18px, 3.2vh, 34px);
+    letter-spacing: 0.15px;
+    text-shadow: none;
+}
+
+/* ==========================================================================
+   D. CAMPOS DE INPUT (FAIXAS DE PAPEL RECORTADAS EM "V" — #EBE1D8 -> #D8C89A)
+   ========================================================================== */
+.login-form {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    width: 100%;
+    margin-bottom: clamp(14px, 2.45vh, 26px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.form-group label {
+    font-family: 'Uncial Antiqua', serif;
+    font-size: clamp(13.5px, 1.9vh, 20.5px);
+    font-weight: 400;
+    color: #3A2207;
+    letter-spacing: 1px;
+    margin-bottom: clamp(5px, 0.8vh, 8px);
+    padding-left: 2px;
+    text-transform: uppercase;
+    text-shadow: none;
+}
+
+.ribbon-wrap {
+    position: relative;
+    width: 100%;
+    /* Altura levemente ampliada para mais presença e conforto de leitura */
+    height: clamp(46px, 6.8vh, 72px);
+    filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.2));
+    transition: transform 0.18s ease, filter 0.2s ease;
+}
+
+.ribbon-bg-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
     z-index: 0;
 }
 
-/* Garante que o conteúdo fique acima da textura de papel */
-.login-box > * {
-    position: relative;
-    z-index: 1;
+.ribbon-outer-path {
+    fill: url(#odr-ribbon-fill);
+    stroke: #906D43;
+    stroke-width: 1.65px;
+    transition: stroke 0.2s ease, fill 0.2s ease;
 }
 
-/* Cabeçalho do Card: Logo + Título Gótico + Subtítulo */
-.login-logo {
-    height: clamp(62px, 8.6vh, 82px);
-    width: auto;
-    margin-bottom: clamp(6px, 1.1vh, 12px);
-    filter: drop-shadow(0 2px 3px rgba(26, 21, 18, 0.32));
+.ribbon-inner-path {
+    fill: none;
+    stroke: rgba(148, 113, 71, 0.45);
+    stroke-width: 1px;
+    transition: stroke 0.2s ease;
 }
 
-.login-title {
-    font-family: var(--font-title);
-    font-size: clamp(23px, 3.25vh, 31px);
-    font-weight: 400;
-    color: var(--color-text-primary);
-    line-height: 1.2;
-    margin-bottom: clamp(5px, 0.8vh, 8px);
-    text-shadow: 0 1px 0 rgba(235, 225, 216, 0.5);
-}
-
-.destaque-titulo {
-    color: var(--color-gold);
-    -webkit-text-stroke: 1.1px var(--color-text-primary);
-    paint-order: stroke fill;
-    text-shadow: 1px 1px 0 rgba(40, 36, 35, 0.45);
-}
-
-.login-subtitle {
-    font-family: var(--font-text);
-    font-size: clamp(12px, 1.55vh, 14px);
-    font-weight: 400;
-    line-height: 1.38;
-    color: var(--color-text-tertiary);
-    margin-bottom: clamp(16px, 2.5vh, 24px);
-    letter-spacing: 0.2px;
-}
-
-/* ==========================================================================
-   C. FORMULÁRIO & INPUTS EM FORMATO DE FAIXA / BANDEIROLA (RECORTES EM "V")
-   ========================================================================== */
-.login-form {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(13px, 2vh, 19px);
-}
-
-.input-group {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-}
-
-.input-group label {
-    font-family: var(--font-title);
-    font-size: clamp(12.5px, 1.6vh, 14.5px);
-    font-weight: 400;
-    color: var(--color-text-tertiary);
-    letter-spacing: 1px;
-    margin-bottom: 5px;
-    padding-left: 2px;
-    text-transform: uppercase;
-}
-
-.ribbon-wrap {
-    width: 100%;
-    filter: drop-shadow(0 2px 3px rgba(42, 26, 12, 0.18));
-    transition: filter 0.2s ease, transform 0.18s ease;
-}
-
+/* Estado :focus com realce discreto em #DD8818 */
 .ribbon-wrap:focus-within {
     transform: translateY(-1px);
     filter:
-        drop-shadow(0 0 1px rgba(26, 21, 18, 0.75))
-        drop-shadow(0 3px 9px rgba(242, 169, 59, 0.38));
+        drop-shadow(0 4px 9px rgba(0, 0, 0, 0.22))
+        drop-shadow(0 0 6px rgba(221, 136, 24, 0.28));
 }
 
-.ribbon-input {
+.ribbon-wrap:focus-within .ribbon-outer-path {
+    fill: url(#odr-ribbon-fill-focus);
+    stroke: #DD8818;
+    stroke-width: 2px;
+}
+
+.ribbon-wrap:focus-within .ribbon-inner-path {
+    stroke: rgba(221, 136, 24, 0.52);
+}
+
+.input-ribbon {
+    position: relative;
+    z-index: 1;
     width: 100%;
-    height: clamp(42px, 5.3vh, 48px);
-    background: linear-gradient(180deg, var(--color-parchment-light) 0%, var(--color-beige-gold) 100%);
+    height: 100%;
+    background: transparent;
     border: none;
-    /* Recorte em "V" (bandeirola) nas extremidades esquerda e direita */
-    clip-path: polygon(0 0, 100% 0, calc(100% - 15px) 50%, 100% 100%, 0 100%, 15px 50%);
-    padding: 0 28px;
-    font-family: var(--font-text);
-    font-size: clamp(13px, 1.75vh, 15px);
-    font-weight: 400;
-    color: var(--color-text-primary);
     outline: none;
-    transition: background 0.2s ease;
-}
-
-.ribbon-input::placeholder {
-    color: var(--odr-ink-placeholder);
-    font-family: var(--font-text);
+    box-sizing: border-box;
+    padding: 0 clamp(24px, 2.6vw, 36px);
+    font-family: 'Eagle Lake', cursive;
+    font-size: clamp(13.5px, 1.95vh, 20.5px);
     font-weight: 400;
-    font-size: clamp(12px, 1.6vh, 14px);
+    color: #282423;
+    /* Mantém autofill perfeitamente recortado dentro da bandeira em V */
+    clip-path: polygon(0.6% 5%, 99.4% 5%, 96.1% 50%, 99.4% 95%, 0.6% 95%, 3.9% 50%);
 }
 
-.ribbon-input:focus {
-    background: linear-gradient(180deg, #f5efe8 0%, var(--color-parchment-light) 70%, var(--color-beige-gold) 100%);
+.input-ribbon::placeholder {
+    color: #947147;
+    opacity: 1;
+    font-family: 'Eagle Lake', cursive;
+    font-size: clamp(12.5px, 1.78vh, 18.5px);
 }
 
-/* Preserva a estética de pergaminho claro no preenchimento automático do navegador */
-.ribbon-input:-webkit-autofill,
-.ribbon-input:-webkit-autofill:hover,
-.ribbon-input:-webkit-autofill:focus,
-.ribbon-input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 50px var(--color-parchment-light) inset !important;
-    -webkit-text-fill-color: var(--color-text-primary) !important;
-    font-family: var(--font-text) !important;
+.input-ribbon:-webkit-autofill,
+.input-ribbon:-webkit-autofill:hover,
+.input-ribbon:-webkit-autofill:focus,
+.input-ribbon:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 50px #E5D9BF inset !important;
+    -webkit-text-fill-color: #282423 !important;
+    font-family: 'Eagle Lake', cursive !important;
 }
 
 /* ==========================================================================
-   D. BOTÃO PRINCIPAL ("ENTRAR NA TAVERNA") E LINKS DE RODAPÉ
+   E. BOTÃO "ENTRAR NA TAVERNA" (PLACA TRABALHADA EM MADEIRA/COURO E OURO)
    ========================================================================== */
-.login-btn {
+.btn-submit {
+    position: relative;
     width: 100%;
-    margin-top: clamp(6px, 1vh, 10px);
-    padding: clamp(11px, 1.55vh, 14px) 20px;
-    border-radius: 5px;
-    background: linear-gradient(180deg, var(--color-brown-mid) 0%, var(--color-brown-dark) 56%, var(--color-text-tertiary) 100%);
-    border: 2.5px solid var(--color-text-primary);
+    /* Ligeiramente mais alto e imponente */
+    height: clamp(50px, 7.3vh, 78px);
+    margin-top: clamp(6px, 1vh, 12px);
+    padding: 0 24px;
+    border-radius: 3px;
+
+    /* Gradiente rico de madeira/couro escuro: ponto de luz superior #906D43 -> #4A3012 -> #3A2207 */
+    background-color: #4A3012;
+    background-image:
+        radial-gradient(ellipse 82% 90% at 50% 6%, rgba(144, 109, 67, 0.72) 0%, rgba(74, 48, 18, 0) 68%),
+        linear-gradient(180deg, #5D3D19 0%, #4A3012 46%, #3A2207 100%);
+
+    /* Borda externa dourada trabalhada (#DD8818 / #F3A93F) */
+    border: 2px solid #DD8818;
     box-shadow:
-        inset 0 0 0 1.5px rgba(243, 169, 63, 0.45),
-        0 4px 10px rgba(0, 0, 0, 0.45);
-    color: var(--color-parchment-light);
-    font-family: var(--font-title);
-    font-size: clamp(14px, 1.85vh, 16.5px);
-    font-weight: 400;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+        0 7px 16px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(243, 169, 63, 0.42),
+        inset 0 0 14px rgba(0, 0, 0, 0.32);
+
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
     transition:
-        background 0.22s ease,
-        color 0.22s ease,
+        background-image 0.22s ease,
+        border-color 0.22s ease,
         transform 0.16s ease,
         box-shadow 0.22s ease;
 }
 
-.login-btn:hover {
-    background: linear-gradient(180deg, var(--odr-gold-bright) 0%, var(--odr-gold-primary) 58%, var(--odr-gold-deep) 100%);
-    color: var(--odr-ink);
-    text-shadow: 0 1px 0 rgba(255, 248, 226, 0.55);
-    transform: translateY(-2px);
-    box-shadow:
-        inset 0 2px 2px rgba(255, 248, 225, 0.8),
-        0 6px 14px rgba(26, 18, 10, 0.5);
+.btn-plaque-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
 }
 
-.login-btn:active {
+.btn-inner-bevel {
+    opacity: 0.85;
+    transition: stroke 0.22s ease, opacity 0.22s ease;
+}
+
+.btn-corner-mounts {
+    opacity: 0.92;
+    transition: opacity 0.22s ease, filter 0.22s ease;
+}
+
+.btn-submit-text {
+    position: relative;
+    z-index: 2;
+    font-family: 'Uncial Antiqua', serif;
+    font-size: clamp(15px, 2.25vh, 24px);
+    font-weight: 400;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #EBE1D8;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.72);
+    transition: color 0.22s ease;
+}
+
+.btn-submit:hover {
+    background-image:
+        radial-gradient(ellipse 86% 95% at 50% 6%, rgba(144, 109, 67, 0.92) 0%, rgba(74, 48, 18, 0) 72%),
+        linear-gradient(180deg, #6B471F 0%, #4A3012 48%, #3A2207 100%);
+    border-color: #F3A93F;
+    transform: translateY(-1.5px);
+    box-shadow:
+        0 9px 20px rgba(0, 0, 0, 0.56),
+        0 0 14px rgba(243, 169, 63, 0.34),
+        inset 0 1px 0 rgba(243, 169, 63, 0.68),
+        inset 0 0 12px rgba(0, 0, 0, 0.24);
+}
+
+.btn-submit:hover .btn-inner-bevel {
+    stroke: #F3A93F;
+    opacity: 1;
+}
+
+.btn-submit:hover .btn-corner-mounts {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px rgba(243, 169, 63, 0.55));
+}
+
+.btn-submit:active {
     transform: translateY(1px);
 }
 
-/* Links inferiores: "Esqueci a senha · Criar conta" */
+/* ==========================================================================
+   F. LINKS DE RODAPÉ ("Esqueci a senha · Criar conta")
+   ========================================================================== */
 .login-links {
-    margin-top: clamp(13px, 2vh, 20px);
+    margin-top: clamp(16px, 2.7vh, 28px);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
-    font-family: var(--font-text);
-    font-size: clamp(12px, 1.55vh, 13.5px);
+    font-family: 'Eagle Lake', cursive;
+    font-size: clamp(13px, 1.84vh, 19.5px);
     font-weight: 400;
-    color: var(--color-text-tertiary);
+    color: #3A2207;
+    text-shadow: none;
 }
 
 .login-links a {
-    color: var(--color-text-tertiary);
+    color: #3A2207;
     text-decoration: none;
     border-bottom: 1.5px solid transparent;
     padding-bottom: 1px;
+    text-shadow: none;
     transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .login-links a:hover {
-    color: var(--odr-crimson-base);
-    border-bottom-color: var(--odr-crimson-base);
+    color: #A51A1C;
+    border-bottom-color: #A51A1C;
 }
 
 .links-sep {
-    color: var(--odr-brown-muted);
-    font-weight: 900;
+    color: #3A2207;
+    font-size: 1.2em;
+    font-weight: 700;
+    line-height: 1;
     user-select: none;
 }
 
 /* ==========================================================================
-   RESPONSIVIDADE (TELAS MUITO BAIXAS E CELULARES)
+   G. RESPONSIVIDADE (TELAS VERTICAIS / MOBILE E ALTURAS REDUZIDAS)
    ========================================================================== */
-@media (max-height: 550px) {
+@media (max-aspect-ratio: 4/5), (max-width: 680px) {
+    .login-slot-mask {
+        display: none;
+    }
+
+    .login-container {
+        padding: 16px;
+        background: radial-gradient(
+            circle at center,
+            #4A3012 0%,
+            #3A2207 58%,
+            #000000 100%
+        );
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 440px;
+        height: auto;
+        transform: none;
+    }
+
+    .login-card-content {
+        height: auto;
+        padding: 32px 24px 28px;
+    }
+}
+
+@media (max-height: 560px) {
+    body,
     body.login-body {
         height: auto;
         max-height: none;
@@ -295,21 +521,20 @@ body.login-body::before {
     .login-container {
         height: auto;
         min-height: 100vh;
-        padding: 24px 16px;
+        padding: 20px 0;
+    }
+
+    .login-card {
+        height: auto;
     }
 }
 
-@media (max-width: 460px) {
-    .login-card-mat {
-        max-width: 100%;
-        padding: 9px;
+@media (max-height: 560px) and (max-width: 680px) {
+    .login-container {
+        padding: 20px 16px;
     }
 
-    .login-box {
-        padding: 22px 20px 20px;
-    }
-
-    .ribbon-input {
-        padding: 0 24px;
+    .login-card {
+        transform: none;
     }
 }
